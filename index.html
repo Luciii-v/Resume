@@ -1,166 +1,1562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vivaan Veer Mahatha - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer — Vivaan Veer Mahatha</title>
+<meta name="description" content="Vivaan Veer Mahatha — full-stack and machine learning developer. NeuroForge, DevBook, Mouleeta and other projects, benchmarked and reproducible.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pad-x: clamp(20px, 6.95vw, 120px);
+    --bg-rgb: 0,0,0; --fg-rgb: 255,255,255;
+    --bg: rgb(var(--bg-rgb)); --fg: rgb(var(--fg-rgb));
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --bg-rgb: 255,255,255; --fg-rgb: 10,10,10;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box;}
+  html{ scroll-behavior:smooth; }
+  html, body{ height:100%; margin:0; background:var(--bg); color:var(--fg); font-family:'Poppins',sans-serif; -webkit-font-smoothing:antialiased; transition:background .4s ease, color .4s ease; }
+  ::selection{ background:var(--fg); color:var(--bg); }
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--fg); outline-offset:3px; border-radius:2px; }
+
+  /* ---------- film-grain overlay ---------- */
+  #grain{
+    position:fixed; inset:0; z-index:500; pointer-events:none;
+    opacity:.07; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:160px 160px;
+  }
+  #cursorGlow{
+    position:fixed; top:0; left:0; width:460px; height:460px; border-radius:50%;
+    background:rgba(var(--fg-rgb), .09); filter:blur(80px);
+    pointer-events:none; z-index:1; mix-blend-mode:screen;
+    transform:translate3d(-9999px,-9999px,0) translate(-50%,-50%);
+    opacity:0; transition:opacity .5s ease;
+    will-change:transform;
+  }
+  #cursorGlow.active{ opacity:1; }
+  [data-theme="light"] #cursorGlow{ mix-blend-mode:multiply; background:rgba(var(--fg-rgb), .06); }
+
+  /* ---------- opening intro ---------- */
+  .intro-curtain{ position:fixed; top:0; bottom:0; width:50%; background:var(--bg); z-index:998; transition:transform .9s cubic-bezier(.76,0,.24,1); will-change:transform; }
+  .intro-curtain--l{ left:0; }
+  .intro-curtain--r{ right:0; }
+  .intro-inner{ position:fixed; inset:0; z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:transparent; transition:opacity .5s ease, transform .9s cubic-bezier(.76,0,.24,1); pointer-events:none; }
+  .intro-cube{ position:relative; width:64px; height:64px; margin-bottom:10px; perspective:340px; }
+  .intro-cube-inner{ position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(-18deg) rotateY(32deg); }
+  .intro-face{ position:absolute; inset:0; border:1.5px solid var(--fg); border-radius:6px; background:rgba(var(--fg-rgb),.05); backface-visibility:hidden; will-change:transform,opacity; }
+  .intro-counter{ font-size:clamp(48px,8vw,96px); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; color:var(--fg); }
+  .intro-label{ font-size:12px; letter-spacing:.3em; text-transform:uppercase; opacity:.55; color:var(--fg); }
+  body.intro-done .intro-curtain--l{ transform:translateX(-100%); }
+  body.intro-done .intro-curtain--r{ transform:translateX(100%); }
+  body.intro-done .intro-inner{ opacity:0; transform:scale(1.06); }
+  body.intro-active{ overflow:hidden; height:100%; }
+
+  /* ---------- shared section chrome (continues the hero's numbered wayfinding) ---------- */
+  section.block{ position:relative; background:var(--bg); padding:clamp(80px,12vh,144px) var(--pad-x); overflow:hidden; }
+  .block-number{
+    position:absolute; top:clamp(24px,6vh,56px); right:var(--pad-x);
+    font-size:clamp(80px,13vw,200px); font-weight:700; line-height:1;
+    color:transparent; -webkit-text-stroke:1.5px rgba(var(--fg-rgb),.14);
+    user-select:none; pointer-events:none; z-index:0;
+  }
+  .block-inner{ position:relative; z-index:1; max-width:1280px; margin:0 auto; }
+  .block-label{ font-size:13px; letter-spacing:.2em; text-transform:uppercase; opacity:.55; margin-bottom:16px; }
+  .block-title{ font-size:clamp(32px,5vw,56px); font-weight:700; letter-spacing:-0.01em; margin:0 0 56px; }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- work ---------- */
+  .project{ border-top:1px solid rgba(var(--fg-rgb),.18); padding:40px 24px; margin:0 -24px; border-radius:10px; display:grid; grid-template-columns:72px 1fr 240px; gap:32px; transition:background .25s ease, border-color .25s ease; }
+  .project:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
+  .project.open{ background:rgba(var(--fg-rgb),.03); border-top-color:rgba(var(--fg-rgb),.4); }
+  @media (max-width:860px){ .project{ grid-template-columns:1fr; gap:16px; } }
+  .project .pi{ font-size:14px; opacity:.5; padding-top:6px; }
+  .project h3{ font-size:clamp(22px,3vw,32px); font-weight:600; margin:0 0 6px; }
+  .project .meta{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.5; margin-bottom:16px; }
+  .project .result{ font-weight:500; margin-bottom:14px; }
+  .proj-toggle{
+    appearance:none; -webkit-appearance:none; background:none; border:none; cursor:pointer; padding:0 0 16px; margin:0;
+    display:flex; align-items:center; gap:8px; font:inherit; font-size:13px; font-weight:600; letter-spacing:.03em;
+    color:rgba(var(--fg-rgb),.75); text-align:left;
+  }
+  .proj-toggle:hover{ color:var(--fg); }
+  .proj-toggle-icon{ display:inline-block; width:16px; height:16px; line-height:14px; text-align:center; border:1px solid rgba(var(--fg-rgb),.4); border-radius:50%; font-size:13px; transition:transform .3s ease; flex:none; }
+  .proj-toggle[aria-expanded="true"] .proj-toggle-icon{ transform:rotate(135deg); }
+  .project ul{
+    list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; max-width:62ch;
+    max-height:0; opacity:0; overflow:hidden; transition:max-height .45s ease, opacity .3s ease;
+  }
+  .project.open ul{ max-height:600px; opacity:1; }
+  .project li{ font-size:15px; opacity:.85; padding-left:16px; position:relative; }
+  .project li::before{ content:'—'; position:absolute; left:0; opacity:.5; }
+  .project .side{ display:flex; flex-direction:column; gap:14px; }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{ font-size:11px; border:1px solid rgba(var(--fg-rgb),.3); border-radius:999px; padding:5px 12px; opacity:.8; }
+  .gh{ font-size:13px; border-bottom:1px solid var(--fg); padding-bottom:2px; display:inline-block; width:fit-content; text-decoration:none; }
+  .gh:hover{ opacity:.7; }
+  .gh::after{ content:' ↗'; }
+  .gh-stats{ font-size:11px; opacity:.5; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+
+  /* ---------- stats ---------- */
+  .stats-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  @media (max-width:760px){ .stats-grid{ grid-template-columns:1fr; gap:40px; } }
+  .stat-label{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.5; border-bottom:1px solid rgba(var(--fg-rgb),.2); padding-bottom:16px; margin-bottom:20px; }
+  .stat-value{ font-size:clamp(48px,6vw,88px); font-weight:700; line-height:1; letter-spacing:-0.02em; }
+  .stat-note{ font-size:13px; opacity:.5; margin-top:10px; max-width:32ch; }
+  .proof-line{ font-size:15px; opacity:.7; border-left:2px solid var(--fg); padding-left:18px; margin:-20px 0 48px; max-width:62ch; }
+
+  /* ---------- capabilities ---------- */
+  .cap-row{ display:grid; grid-template-columns:72px 1fr 2fr; gap:32px; border-top:1px solid rgba(var(--fg-rgb),.18); padding:32px 0; align-items:baseline; }
+  .cap-row:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
+  @media (max-width:760px){ .cap-row{ grid-template-columns:1fr; gap:10px; } }
+  .cap-row .ci{ font-size:13px; opacity:.5; }
+  .cap-row h3{ font-size:clamp(22px,2.6vw,30px); font-weight:600; margin:0; }
+  .cap-row p{ font-size:15px; opacity:.75; line-height:1.6; margin:0; max-width:60ch; }
+
+  /* ---------- faq ---------- */
+  .faq-item{ border-top:1px solid rgba(var(--fg-rgb),.18); }
+  .faq-item:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:26px 0; display:flex; align-items:center; justify-content:space-between; gap:24px; font-size:clamp(16px,1.8vw,19px); font-weight:500; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary .plus{ font-size:20px; font-weight:300; flex:none; transition:transform .25s ease; }
+  .faq-item[open] summary .plus{ transform:rotate(45deg); }
+  .faq-item .faq-body{ padding:0 0 28px; font-size:14.5px; line-height:1.7; opacity:.75; max-width:70ch; }
+
+  /* ---------- skills ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
+  @media (max-width:700px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-cat .cat-label{ font-size:12px; text-transform:uppercase; letter-spacing:.1em; opacity:.5; margin-bottom:14px; }
+  .skill-cat .items{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-cat .items span{ font-size:13px; border:1px solid rgba(var(--fg-rgb),.3); padding:6px 14px; border-radius:999px; opacity:.85; }
+
+  /* ---------- education ---------- */
+  .edu-row{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; border-top:1px solid rgba(var(--fg-rgb),.18); border-bottom:1px solid rgba(var(--fg-rgb),.18); padding:36px 0; }
+  .edu-row + .edu-row{ border-top:none; }
+
+  .term{
+    border:1.5px solid rgba(var(--fg-rgb),.22); border-radius:12px; overflow:hidden;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+    background:rgba(var(--fg-rgb),.025);
+  }
+  .term-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px; border-bottom:1px solid rgba(var(--fg-rgb),.18);
+    font-size:12px; opacity:.6; letter-spacing:.02em;
+  }
+  .term-hint b{ font-weight:600; opacity:1; }
+  .term-body{
+    height:260px; overflow-y:auto; padding:20px; font-size:14px; line-height:1.7;
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .term-body::-webkit-scrollbar{ width:8px; }
+  .term-body::-webkit-scrollbar-thumb{ background:rgba(var(--fg-rgb),.2); border-radius:8px; }
+  .term-line{ margin:0 0 4px; }
+  .term-line.cmd{ opacity:.85; }
+  .term-line.cmd::before{ content:'> '; opacity:.5; }
+  .term-line.err{ opacity:.6; font-style:italic; }
+  .term-inputrow{ display:flex; align-items:center; gap:10px; padding:14px 20px; border-top:1px solid rgba(var(--fg-rgb),.18); }
+  .term-prompt{ opacity:.5; font-size:14px; }
+  .term-input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--fg);
+    font-family:inherit; font-size:14px; padding:4px 0;
+  }
+  .edu-row h3{ font-size:clamp(20px,2.6vw,28px); font-weight:600; margin:0; }
+  .edu-row .meta{ font-size:12px; opacity:.55; margin-top:8px; letter-spacing:.04em; }
+  .edu-row .grad{ font-size:13px; opacity:.85; text-align:right; white-space:nowrap; }
+
+  /* ---------- contact ---------- */
+  #contact .block-title{ font-size:clamp(40px,8vw,104px); margin-bottom:40px; }
+  .contact-links{ display:flex; flex-wrap:wrap; gap:40px; font-size:15px; align-items:center; }
+  .contact-links a{ text-decoration:none; border-bottom:1px solid rgba(var(--fg-rgb),.3); padding-bottom:4px; }
+  .contact-links a:hover{ border-color:var(--fg); }
+  .resume-btn{ appearance:none; background:transparent; font-family:inherit; color:var(--fg); border:1.5px solid var(--fg); border-radius:6px; padding:12px 20px; font-size:14px; font-weight:500; cursor:pointer; transition:background .25s,color .25s; }
+  .resume-btn:hover{ background:var(--fg); color:var(--bg); }
+  .resume-btn:disabled{ opacity:.4; cursor:default; }
+  footer.site-footer{ margin-top:72px; padding-top:24px; border-top:1px solid rgba(var(--fg-rgb),.18); display:flex; justify-content:space-between; font-size:12px; opacity:.5; flex-wrap:wrap; gap:8px; }
+
+  .hero{ position:relative; width:100%; height:100vh; height:100svh; min-height:520px; overflow:hidden; background:var(--bg); }
+  #scene{ position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+  #scene.dragging{ cursor:grabbing; }
+  .ui{ position:absolute; inset:0; pointer-events:none; z-index:2; }
+  .ui a, .ui button{ pointer-events:auto; }
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:600;
+    padding:clamp(18px,3.4vh,28px) var(--pad-x);
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    background:rgba(var(--bg-rgb),.62); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(var(--fg-rgb),.08);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  .hero .ui{ padding-top:clamp(74px,11vh,96px); }
+  .block, .hero{ scroll-margin-top:84px; }
+  .logo{ display:flex; align-items:center; gap:8px; color:var(--fg); text-decoration:none; font-size:15px; letter-spacing:-0.01em; }
+  .logo-mark{ width:20px; height:40px; background:var(--fg); border-radius:0 20px 20px 0; flex:none; }
+  .logo b{ font-weight:700; } .logo span{ font-weight:400; }
+  .logo b{
+    display:inline-block; clip-path:inset(0 100% 0 0); transform:translateX(-6px);
+    transition:clip-path 1.7s cubic-bezier(.19,1,.22,1) .3s, transform 1.7s cubic-bezier(.19,1,.22,1) .3s;
+    will-change:clip-path, transform;
+  }
+  body.intro-done .logo b{ clip-path:inset(0 0 0 0); transform:translateX(0); }
+  .nav-links{ display:flex; gap:clamp(20px,4.1vw,60px); list-style:none; margin:0; padding:0; }
+  .nav-links a{ color:var(--fg); text-decoration:none; font-size:15px; font-weight:500; position:relative; opacity:.55; transition:opacity .3s ease; }
+  .nav-links a::after{ content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .35s ease; }
+  .nav-links a:hover{ opacity:1; }
+  .nav-links a:hover::after, .nav-links a.active::after{ transform:scaleX(1); transform-origin:left; }
+  .nav-links a.active{ opacity:1; }
+  .nav-right{ display:flex; align-items:center; gap:18px; }
+  .nav-clock{ font-size:12px; letter-spacing:.08em; opacity:.55; white-space:nowrap; color:var(--fg); }
+  @media (max-width:900px){ .nav-clock{ display:none; } }
+  .theme-toggle{ width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(var(--fg-rgb),.5); background:transparent; color:var(--fg); display:grid; place-items:center; cursor:pointer; transition:background .25s, color .25s; flex:none; }
+  .theme-toggle:hover{ background:var(--fg); color:var(--bg); }
+  .theme-toggle svg{ width:15px; height:15px; }
+  .theme-toggle .sun{ display:none; }
+  :root[data-theme="light"] .theme-toggle .moon{ display:none; }
+  :root[data-theme="light"] .theme-toggle .sun{ display:block; }
+
+  .arrows{ position:absolute; top:18.9%; left:76.7%; display:flex; gap:32px; transform:translate(-19px,-50%); }
+  .arrow{ width:38px; height:38px; border-radius:50%; border:2.5px solid var(--fg); background:transparent; color:var(--fg); display:grid; place-items:center; cursor:pointer; transition:background .25s, color .25s; }
+  .arrow svg{ width:18px; height:18px; }
+  .arrow:hover{ background:var(--fg); color:var(--bg); }
+
+  .dots{ position:absolute; right:calc(var(--pad-x) - 7px); top:49.4%; transform:translateY(-50%); display:flex; flex-direction:column; gap:33px; margin:0; padding:0; list-style:none; }
+  .dot{ appearance:none; -webkit-appearance:none; position:relative; width:14px; height:14px; border-radius:50%; border:2px solid var(--fg); background:var(--fg); cursor:pointer; transition:background .25s; padding:0; }
+  .dot:not(.active){ background:transparent; }
+  .dot::after{
+    content:attr(data-tooltip); position:absolute; right:26px; top:50%; transform:translateY(-50%) translateX(6px);
+    font-size:11px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; font-weight:500;
+    color:var(--fg); background:var(--bg); border:1px solid rgba(var(--fg-rgb),.25); border-radius:5px; padding:5px 9px;
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+  }
+  .dot:hover::after, .dot:focus-visible::after{ opacity:1; transform:translateY(-50%) translateX(0); }
+  .hero-caption{ position:absolute; left:var(--pad-x); bottom:clamp(40px,7.5vh,70px); display:flex; flex-direction:column; gap:14px; }
+  .nav-hint{
+    pointer-events:none;
+    display:flex; align-items:center; gap:9px; width:fit-content;
+    font-size:11px; letter-spacing:.07em; text-transform:uppercase; font-weight:500;
+    color:rgba(var(--fg-rgb),.62); opacity:0; transform:translateY(6px); max-height:40px;
+    transition:opacity .7s ease, transform .7s ease, color .4s ease;
+  }
+  .nav-hint.show{ opacity:1; transform:translateY(0); }
+  .nav-hint.faded{ opacity:.3; }
+  .nav-hint-dot{ width:6px; height:6px; border-radius:50%; background:currentColor; flex:none; animation:navHintPulse 1.7s ease-in-out infinite; }
+  .nav-hint.faded .nav-hint-dot{ animation:none; }
+  @keyframes navHintPulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.7); opacity:.35; } }
+
+  .tagline{ font-size:clamp(24px,2.65vw,44px); line-height:1.2; font-weight:300; letter-spacing:-0.01em; margin:0; color:var(--fg); }
+  .tagline strong{ font-weight:700; display:block; }
+
+  .cta-row{ position:absolute; left:45.6%; right:-1vw; top:88.7%; transform:translateY(-50%); display:flex; align-items:center; }
+  .cta{ flex:none; padding:0 15px; height:48px; display:inline-flex; align-items:center; border:1.5px solid rgba(var(--fg-rgb),.85); border-radius:6px; background:rgba(var(--bg-rgb),.15); color:var(--fg); font-size:14px; font-weight:400; text-decoration:none; cursor:pointer; transition:background .25s, color .25s; }
+  .cta:hover{ background:var(--fg); color:var(--bg); }
+  .cta-line{ flex:1; height:1.5px; background:rgba(var(--fg-rgb),.8); min-width:40px; }
+  .count{ flex:none; font-size:clamp(140px,19.8vw,360px); font-weight:400; line-height:1; letter-spacing:-0.02em; color:transparent; -webkit-text-stroke:1.5px rgba(var(--fg-rgb),.9); transform:translateY(6%); user-select:none; }
+
+  .loader{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; transition:opacity .6s; color:var(--fg); }
+  .loader.done{ opacity:0; }
+
+  @media (max-width:900px), (max-aspect-ratio:1/1) {
+    .arrows{ left:auto; right:var(--pad-x); top:15%; transform:translateY(-50%); gap:14px; }
+    .hero-caption{ bottom:clamp(150px,20vh,220px); }
+    .cta-row{ left:var(--pad-x); right:-3vw; top:auto; bottom:24px; transform:none; }
+    .count{ font-size:clamp(120px,22vw,200px); }
+  }
+  @media (max-width:640px) {
+    .nav-links{ gap:16px; }
+    .nav-links a, .logo{ font-size:13px; }
+    .dots{ gap:20px; right:16px; }
+    .dot{ width:10px; height:10px; }
+    .cta-row{ right:-8vw; }
+    .count{ font-size:120px; }
+  }
+  @media (max-width:420px) {
+    .nav{ gap:10px; }
+    .nav-links{ gap:11px; }
+    .nav-links a, .logo b{ font-size:12px; }
+    .nav-clock{ display:none; }
+  }
+</style>
 </head>
-<body>
-    <div class="floating-elements" id="floatingElements"></div>
-    
-    <div class="container">
-        <section class="hero">
-            <div class="profile-container">
-                <div class="profile-img">
-                    <img src="profile.jpeg" alt="Vivaan Veer Mahatha">
-                </div>
-            </div>
-            
-            <h1>Vivaan Veer Mahatha</h1>
-            <p class="subtitle">CSE Student & Aspiring Entrepreneur</p>
-            
-            <div class="contact-links">
-                <a href="tel:+917428687759" class="contact-link">
-                    <i class="fas fa-phone"></i>
-                    +91 7428687759
-                </a>
-                <a href="mailto:mahathavivaanveer@gmail.com" class="contact-link">
-                    <i class="fas fa-envelope"></i>
-                    Email
-                </a>
-                <a href="https://www.linkedin.com/in/vivaan-veer-mahatha-021a93244/" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <i class="fab fa-linkedin"></i>
-                    LinkedIn
-                </a>
-                <a href="https://github.com/Luciii-v" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-                <a href="https://www.instagram.com/mahathavivaanveer/?next=%2F" target="_blank" rel="noopener noreferrer" class="contact-link">
-                    <i class="fab fa-instagram"></i>
-                    Instagram
-                </a>
-            </div>
-            
-            <a href="resume.pdf" class="download-btn" download>
-                <i class="fas fa-download"></i>
-                Download Resume
-            </a>
-        </section>
+<body class="intro-active">
 
-        <div class="main-content">
-            <div class="sidebar">
-                <div class="card">
-                    <h2><i class="fas fa-user"></i>Contact</h2>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <span>+91 7428687759</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <span>mahathavivaanveer@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <a href="https://www.linkedin.com/in/vivaan-veer-mahatha-021a93244/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;"><span>vivaan-veer-mahatha</span></a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <a href="https://github.com/Luciii-v" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;"><span>Luciii-v</span></a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-instagram"></i>
-                        <a href="https://www.instagram.com/mahathavivaanveer/?next=%2F" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;"><span>mahathavivaanveer</span></a>
-                    </div>
-                </div>
+<div id="grain" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
 
-                <div class="card">
-                    <h2><i class="fas fa-code"></i>Skills</h2>
-                    <div class="skills-grid">
-                        <div class="skill-item">HTML</div>
-                        <div class="skill-item">CSS</div>
-                        <div class="skill-item">Python</div>
-                        <div class="skill-item">SQL</div>
-                        <div class="skill-item">Excel</div>
-                        <div class="skill-item">Leadership</div>
-                        <div class="skill-item">Photography</div>
-                    </div>
-                </div>
+<div class="intro-inner" aria-hidden="true">
+  <div class="intro-cube" id="introCube">
+    <div class="intro-cube-inner">
+      <span class="intro-face intro-face--front"></span>
+      <span class="intro-face intro-face--top"></span>
+      <span class="intro-face intro-face--right"></span>
+    </div>
+  </div>
+  <div class="intro-counter" id="introCounter">0</div>
+  <div class="intro-label">Vivaan Veer Mahatha</div>
+</div>
+<div class="intro-curtain intro-curtain--l" aria-hidden="true"></div>
+<div class="intro-curtain intro-curtain--r" aria-hidden="true"></div>
 
-                <div class="card">
-                    <h2><i class="fas fa-trophy"></i>Achievements</h2>
-                    <div class="achievements-grid">
-                        <div class="achievement-item">
-                            <strong>Team Leader</strong><br>
-                                 SIH Hackathon 2025
-                        </div>
-                        <div class="achievement-item">
-                            <strong>Community Impact</strong><br>
-                                  OSCI Contributor 2025
-                        </div>
-                    </div>
-                </div>
-            </div>
+<header class="nav" id="siteNav">
+  <a href="#" class="logo"><i class="logo-mark"></i><b>Portfolio</b></a>
+  <ul class="nav-links"><li><a href="#hero">Home</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="nav-right">
+    <span class="nav-clock" id="navClock" aria-hidden="true"></span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
 
-            <div class="main-sections">
-                <div class="card">
-                    <h2><i class="fas fa-graduation-cap"></i>Education</h2>
-                    <div class="experience-item">
-                        <div class="experience-title">Bachelor of Technology (CSE Program)</div>
-                        <div class="experience-company">Bennett University</div>
-                        <div class="experience-date">Ongoing</div>
-                        <div class="experience-desc">
-                            Specialization in Computer Science Engineering & Entrepreneurship
-                        </div>
-                    </div>
-                    <div class="experience-item">
-                        <div class="experience-title">Senior Secondary Education</div>
-                        <div class="experience-company">Guru Harkrishan Public School</div>
-                        <div class="experience-date">New Delhi</div>
-                    </div>
-                </div>
+<section class="hero" id="hero">
+  <canvas id="scene" aria-label="Rotatable glass cube. Drag to rotate."></canvas>
+  <div class="ui">
+    <h1 class="sr-only">Vivaan Veer Mahatha — Full-Stack &amp; Machine Learning Developer</h1>
+    <div class="arrows">
+      <button class="arrow" id="prev" aria-label="Rotate left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="arrow" id="next" aria-label="Rotate right">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <ul class="dots" id="faceDots">
+      <li><button class="dot active" data-i="0" data-tooltip="Home" aria-label="Go to Home"></button></li>
+      <li><button class="dot" data-i="1" data-tooltip="Work" aria-label="Go to Work"></button></li>
+      <li><button class="dot" data-i="2" data-tooltip="Skills" aria-label="Go to Skills"></button></li>
+      <li><button class="dot" data-i="3" data-tooltip="Contact" aria-label="Go to Contact"></button></li>
+    </ul>
+    <div class="hero-caption">
+      <div class="nav-hint" id="navHint" aria-hidden="true"><span class="nav-hint-dot"></span>Click or drag the cube to explore</div>
+      <p class="tagline">Engineering Systems<br>That Prove <strong>Themselves.</strong></p>
+    </div>
+    <div class="cta-row">
+      <a href="https://github.com/Luciii-v" target="_blank" rel="noopener" class="cta">View GitHub</a>
+      <span class="cta-line"></span>
+      <span class="count" aria-hidden="true">01</span>
+    </div>
+    <div class="loader" id="loader">Loading model</div>
+  </div>
+</section>
 
-                <div class="card">
-                    <h2><i class="fas fa-briefcase"></i>Experience</h2>
-                    <div class="experience-item">
-                        <div class="experience-title">Social Media Advisor</div>
-                        <div class="experience-company">Mouleeta Clothing Brand</div>
-                        <div class="experience-date">2025 — Present | Noida</div>
-                        <div class="experience-desc">
-                            <ul>
-                                <li>Developed and implemented social media strategies across Instagram and Facebook</li>
-                                <li>Increased online engagement through content planning and analytics</li>
-                                <li>Created brand visuals and marketing reels for enhanced brand presence</li>
-                                <li>Worked in different languages like Python, HTML, CSS, Js(basics), SQL(basics) </li>
-            
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+<section class="block" id="stats">
+  <div class="block-number">02</div>
+  <div class="block-inner">
+    <div class="block-label reveal">By the numbers</div>
+    <h2 class="block-title reveal">What the work adds up to</h2>
+    <p class="proof-line reveal">No padded numbers. Every figure below is logged against a real baseline and traceable to a committed benchmark run — not a round estimate.</p>
+    <div class="stats-grid">
+      <div class="reveal">
+        <div class="stat-label">Shipped, benchmarked projects</div>
+        <div class="stat-value">5</div>
+        <div class="stat-note">From a NAS research studio to a live e-commerce frontend</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-label">Params cut vs. ResNet-18 (NeuroForge)</div>
+        <div class="stat-value">64%</div>
+        <div class="stat-note">4.05M vs 11.2M, at a higher Oxford-IIIT Pet test accuracy</div>
+      </div>
+      <div class="reveal">
+        <div class="stat-label">Accuracy lead on ESC-50 audio</div>
+        <div class="stat-value">+8.7pt</div>
+        <div class="stat-note">Over the strongest frozen-backbone baseline tested</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="card">
-                    <h2><i class="fas fa-project-diagram"></i>Projects</h2>
-                    <div class="project-item">
-                        <div class="experience-title">As a Deeveloper</div>
-                        <div class="experience-desc">
-                           I have developed multiple Python-based projects, including an interactive chatbot, a Tic-Tac-Toe game, Flappy Bird, and a calculator. I am now focusing on enhancing my web development expertise by working on real-world projects, with plans to build full-scale clones of platforms such as Spotify, Amazon, and Netflix.
-                        </div>
-                    </div>
-                    <div class="project-item">
-                        <div class="experience-title">MOULEETA Brand Development</div>
-                        <div class="experience-desc">
-                            Designed complete brand identity including visuals, promotional reels, and marketing strategy for personal clothing brand venture.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="block" id="capabilities">
+  <div class="block-number">03</div>
+  <div class="block-inner">
+    <div class="block-label reveal">What I work with</div>
+    <h2 class="block-title reveal">Capabilities</h2>
+
+    <div class="cap-row reveal">
+      <div class="ci">01</div>
+      <h3>Full-Stack Web Development</h3>
+      <p>Building complete products end to end — React and Next.js frontends on FastAPI or Node backends, from database schema to deployed UI, not just the parts that demo well.</p>
+    </div>
+    <div class="cap-row reveal">
+      <div class="ci">02</div>
+      <h3>Machine Learning &amp; Computer Vision</h3>
+      <p>PyTorch, CNNs, transfer learning and OpenCV pipelines — trained and evaluated against real baselines (ResNet-18, EfficientNet-B0, MobileNet-V3) rather than reported in isolation.</p>
+    </div>
+    <div class="cap-row reveal">
+      <div class="ci">03</div>
+      <h3>Neural Architecture Search &amp; Benchmarking</h3>
+      <p>Built NeuroForge, a NAS studio that evolves architectures under a strict train/valid/test protocol. I don't trust a result until it survives that protocol — which is how I caught and fixed my own test-leakage bug before it shipped.</p>
+    </div>
+    <div class="cap-row reveal">
+      <div class="ci">04</div>
+      <h3>Tooling &amp; Deployment</h3>
+      <p>Git/GitHub workflows, Vercel deployments, and experimentation in Google Colab and Kaggle — the connective tissue that gets a project from notebook to something others can use.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="block-number">04</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Selected Work</div>
+    <h2 class="block-title reveal">Projects</h2>
+
+    <div class="project reveal">
+      <div class="pi">01</div>
+      <div>
+        <h3>NeuroForge</h3>
+        <div class="meta">Sept 2026 — Present · Neural Architecture Search studio</div>
+        <div class="result">94.7% test accuracy on Oxford-IIIT Pet — beat ResNet-18 by 2.8 pts with 64% fewer parameters</div>
+        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
+        <ul>
+          <li>Built a local NAS studio that evolves CNN architectures for image &amp; audio classification, with full search-lineage tracking and a reproducible train/valid/test protocol.</li>
+          <li>On ESC-50 audio (2,000 clips, 50 classes), the search-selected model beat the strongest frozen-backbone baseline by 8–8.7 points (66.5% vs 58.2% mean test accuracy).</li>
+          <li>Enforced a strict 70/15/15 split with checkpoint locking — caught and fixed a test-leakage bug that had inflated an earlier result by 3.7 points.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
+        <a class="gh" href="https://github.com/Luciii-v/NEUROFORGE" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
 
-    <script src="script.js"></script>
+    <div class="project reveal">
+      <div class="pi">02</div>
+      <div>
+        <h3>Devbook</h3>
+        <div class="meta">February 2026 · Built at Phantasia Hackathon, Bennett University</div>
+        <div class="result">Cut the time to trace an unfamiliar codebase's call flow by an estimated 40%</div>
+        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
+        <ul>
+          <li>Engineered an AI-native code exploration platform that converts source code into interactive, hierarchical mind maps — built within a 36-hour window.</li>
+          <li>Architected a decoupled full-stack system (React + TypeScript, FastAPI) integrating Groq's Llama 3.1 to dynamically generate execution-flow diagrams from parsed source.</li>
+          <li>Built AI-driven analysis pipelines surfacing call hierarchies across multi-file repositories, reducing reliance on manual documentation.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Groq / Llama 3.1</span></div>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="pi">03</div>
+      <div>
+        <h3>Mouleeta</h3>
+        <div class="meta">May 2026 · Cinematic e-commerce frontend</div>
+        <div class="result">A fully static, type-safe storefront for a sustainable fashion brand</div>
+        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
+        <ul>
+          <li>Designed and built a cinematic e-commerce frontend — parallax hero, scroll-responsive navigation, 12-column editorial product grid.</li>
+          <li>Built an interactive product page with state-managed color/size swatches, expanding accordions, and a subscription form.</li>
+          <li>Shipped with Next.js 16 (App Router) and React 19 on Tailwind CSS v4.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind v4</span></div>
+        <a class="gh" href="https://github.com/Luciii-v/Mouleeta" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="pi">04</div>
+      <div>
+        <h3>Air Canvas AI</h3>
+        <div class="meta">April — May 2026 · Virtual sketchpad</div>
+        <div class="result">Draws on a live camera feed with zero physical input hardware</div>
+        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
+        <ul>
+          <li>Developed a real-time computer vision app that lets users draw digitally using hand and stylus gestures.</li>
+          <li>Built the hand-tracking and stroke-rendering pipeline in Java and OpenCV — contour detection, motion smoothing, ~25–30 FPS.</li>
+          <li>Engineered the end-to-end pipeline from raw camera frames to rendered canvas output.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="tags"><span class="tag">Java</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span></div>
+        <a class="gh" href="https://github.com/Luciii-v/air-canvas-ai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project reveal">
+      <div class="pi">05</div>
+      <div>
+        <h3>Steganography Security Tool</h3>
+        <div class="meta">November — December 2025 · LSB image encoding</div>
+        <div class="result">Zero perceptible image-quality loss across every encoded image</div>
+        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
+        <ul>
+          <li>Built a Python tool to securely encode and extract hidden messages in digital images using LSB steganography.</li>
+          <li>Implemented a dual-mode CLI for message embedding and decoding, producing a reproducible pipeline.</li>
+          <li>Applied Python image-manipulation libraries to build a repeatable encoding standard.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <div class="tags"><span class="tag">Python</span><span class="tag">LSB Encoding</span><span class="tag">Image Processing</span></div>
+        <a class="gh" href="https://github.com/Luciii-v/Steganography-Tool" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="block-number">05</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Toolbox</div>
+    <h2 class="block-title reveal">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <div class="cat-label">Languages</div>
+        <div class="items"><span>Python</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>Java</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Verilog</span></div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="cat-label">Frameworks &amp; Libraries</div>
+        <div class="items"><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span><span>FastAPI</span><span>PyTorch</span><span>OpenCV</span></div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="cat-label">AI / ML</div>
+        <div class="items"><span>Neural Architecture Search</span><span>CNNs</span><span>Computer Vision</span><span>Transfer Learning</span><span>RAG</span><span>ChromaDB</span><span>Groq API (Llama 3.1)</span><span>Ollama</span></div>
+      </div>
+      <div class="skill-cat reveal">
+        <div class="cat-label">Tools &amp; Platforms</div>
+        <div class="items"><span>Git</span><span>GitHub</span><span>Vercel</span><span>Google Colab</span><span>Kaggle</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="block-number">06</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Good to know</div>
+    <h2 class="block-title reveal">A few things, up front</h2>
+
+    <details class="faq-item reveal" open>
+      <summary>What is Vivaan currently looking for?<span class="plus">+</span></summary>
+      <div class="faq-body">A Software Engineering or Web Developer internship. He ships production code and backs it with benchmarks instead of stopping at a demo — that standard applies whether it's a resume line or a pull request.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Is NeuroForge a class assignment or a real research project?<span class="plus">+</span></summary>
+      <div class="faq-body">It's real, ongoing work — a NAS studio with its own benchmark suite, evaluated against standard baselines (ResNet-18, EfficientNet-B0, MobileNet-V3, ShuffleNet-V2) on real datasets. It outgrew its coursework origin months ago and is still actively developed.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary>Can I see the code?<span class="plus">+</span></summary>
+      <div class="faq-body">Yes. Every project above links directly to its GitHub repository — real, running code you can read and clone, not a locked demo or a screenshot.</div>
+    </details>
+    <details class="faq-item reveal">
+      <summary>What's the best way to reach him?<span class="plus">+</span></summary>
+      <div class="faq-body">Email or LinkedIn, both linked below — he reads both directly, no recruiter inbox or scheduling layer in between.</div>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="block-number">07</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Background</div>
+    <h2 class="block-title reveal">Education</h2>
+    <div class="edu-row reveal">
+      <div>
+        <h3>Bennett University, Greater Noida</h3>
+        <div class="meta">B.Tech, Computer Science &amp; Engineering · Relevant Coursework: Data Structures &amp; Algorithms (C++)</div>
+      </div>
+      <div class="grad">Expected May 2029</div>
+    </div>
+    <div class="edu-row reveal">
+      <div>
+        <h3>Guru Harkrishan Public School, New Delhi</h3>
+        <div class="meta">Senior Secondary School</div>
+      </div>
+      <div class="grad">Graduated Aug 2024</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="terminal">
+  <div class="block-number">08</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Poke around</div>
+    <h2 class="block-title reveal">Try the terminal.</h2>
+    <div class="term reveal" id="termBox">
+      <div class="term-bar">
+        <span>vivaan@portfolio</span>
+        <span class="term-hint">type <b>help</b></span>
+      </div>
+      <div class="term-body" id="termOutput" tabindex="-1"></div>
+      <div class="term-inputrow">
+        <span class="term-prompt">&gt;</span>
+        <input id="termInput" class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="block-number">09</div>
+  <div class="block-inner">
+    <div class="block-label reveal">Get in touch</div>
+    <h2 class="block-title reveal">Let's build<br>something real.</h2>
+    <div class="contact-links reveal">
+      <a href="mailto:mahathavivaanveer@gmail.com">mahathavivaanveer@gmail.com</a>
+      <a href="tel:+917428687759">+91 74286 87759</a>
+      <a href="https://www.linkedin.com/in/vivaan-veer-mahatha" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Luciii-v" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" class="resume-btn" id="resumeBtn">Download Resume (PDF)</button>
+    </div>
+    <footer class="site-footer">
+      <span>© 2026 Vivaan Veer Mahatha</span>
+      <span>Greater Noida, India</span>
+    </footer>
+  </div>
+</section>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('scene');
+const loaderEl = document.getElementById('loader');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
+renderer.setClearColor(0x000000, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const camera = new THREE.PerspectiveCamera(30, window.innerWidth/window.innerHeight, 0.1, 100);
+camera.position.set(0,0,10);
+camera.lookAt(0,0,0);
+
+// ---------- background headline (drawn to an offscreen 2D canvas -> CanvasTexture) ----------
+const bgCanvas = document.createElement('canvas');
+const bgCtx = bgCanvas.getContext('2d');
+const bgTexture = new THREE.CanvasTexture(bgCanvas);
+bgTexture.colorSpace = THREE.SRGBColorSpace;
+bgTexture.minFilter = THREE.LinearFilter;
+bgTexture.magFilter = THREE.LinearFilter;
+bgTexture.generateMipmaps = false;
+
+const LINES = ['Vivaan','Veer','Mahatha'];
+
+function isMobile(){ return window.innerWidth < 768 || window.innerWidth/window.innerHeight < 1; }
+function isLightTheme(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
+
+function logoOrigin(){
+  const mark = document.querySelector('.logo-mark');
+  if (mark) {
+    const r = mark.getBoundingClientRect();
+    if (r.width > 0) return { x: r.left + r.width/2, y: r.top + r.height/2 };
+  }
+  return { x: 64, y: 48 };
+}
+function easeOutCubic(t){ return 1 - Math.pow(1-t, 3); }
+
+// progress: 0 = letters haven't appeared yet, 1 = fully assembled (final layout).
+// origin: screen point (CSS px) the lines animate out from — the nav logo mark,
+// so the headline reads as if it unfolds from the same mark shown in the header.
+// Cached per-layout metrics: resizing the canvas backing store and
+// re-measuring text is real work (a full reallocation + a full-res GPU
+// texture re-upload). Doing that on every animation frame — 60+ times in
+// a 1.3s intro, stacked on top of the two-pass glass render and the CSS
+// curtain transition — is what made the reveal feel janky. Recompute only
+// when the viewport/theme/mobile state actually changes; every animation
+// frame just re-paints with the cached numbers.
+let HM = null;
+function headlineMetrics(){
+  const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio,2);
+  const light = isLightTheme(), mob = isMobile();
+  if (HM && HM.W===W && HM.H===H && HM.dpr===dpr && HM.light===light && HM.mob===mob) return HM;
+
+  bgCanvas.width = Math.round(W*dpr);
+  bgCanvas.height = Math.round(H*dpr);
+  bgCtx.setTransform(dpr,0,0,dpr,0,0);
+
+  let fs = Math.min(H*0.21, W*(mob?0.21:0.118));
+  bgCtx.font = `800 ${fs}px Poppins, sans-serif`;
+  let widest = 0;
+  for (const l of LINES) widest = Math.max(widest, bgCtx.measureText(l).width);
+  const maxW = W*(mob?0.9:0.5);
+  if (widest > maxW) fs = fs * (maxW/widest);
+
+  HM = {
+    W, H, dpr, light, mob, fs,
+    cx: W*(mob?0.5:0.505),
+    cy: H*(mob?0.45:0.468),
+    gap: fs*1.07,
+    cap: fs*0.7,
+    startFs: Math.max(10, fs*0.2),
+  };
+  return HM;
+}
+
+function drawHeadline(progress = 1, origin = null){
+  const m = headlineMetrics();
+  const { W, H, light, fs, cx, cy, gap, cap, startFs } = m;
+
+  bgCtx.fillStyle = light ? '#ffffff' : '#000000';
+  bgCtx.fillRect(0,0,W,H);
+  renderer.setClearColor(light ? 0xffffff : 0x000000, 1);
+
+  // Rim/fresnel color must invert with theme too — a white rim is invisible
+  // against a white page, so the glass edges need to go dark in light mode.
+  const rim = light ? 0 : 1;
+  frontMat.uniforms.uRimColor.value.set(rim, rim, rim);
+  backMat.uniforms.uRimColor.value.set(rim, rim, rim);
+
+  bgCtx.fillStyle = light ? '#1a1a1a' : '#e9e9e9';
+  bgCtx.textAlign = 'center';
+  bgCtx.textBaseline = 'alphabetic';
+
+  const p = Math.max(0, Math.min(1, progress));
+  const from = origin || logoOrigin();
+
+  LINES.forEach((line,i)=>{
+    const endX = cx, endY = cy + cap/2 + (i-1)*gap;
+    if (p >= 1) {
+      bgCtx.font = `800 ${fs}px Poppins, sans-serif`;
+      bgCtx.globalAlpha = 1;
+      bgCtx.fillText(line, endX, endY);
+      return;
+    }
+    // each line starts a little later than the one before, so they assemble
+    // in sequence rather than all popping in at once
+    const stagger = i*0.16;
+    const lp = Math.max(0, Math.min(1, (p - stagger) / (1 - stagger)));
+    if (lp <= 0) return;
+    const eased = easeOutCubic(lp);
+    const curFs = startFs + (fs - startFs)*eased;
+    const curX = from.x + (endX - from.x)*eased;
+    const curY = from.y + (endY - from.y)*eased;
+    bgCtx.font = `800 ${curFs}px Poppins, sans-serif`;
+    bgCtx.globalAlpha = Math.min(1, eased*1.25);
+    bgCtx.fillText(line, curX, curY);
+  });
+  bgCtx.globalAlpha = 1;
+  bgTexture.needsUpdate = true;
+}
+window.__drawHeadline = drawHeadline;
+
+// Plays once: the headline flies in from the nav logo mark and assembles into
+// place. Triggered the moment the intro curtain starts wiping away, so the
+// name appears to unfold from the same mark that's settling into the header.
+let headlineIntroPlayed = false;
+function playHeadlineIntro(){
+  if (headlineIntroPlayed) return;
+  headlineIntroPlayed = true;
+  const origin = logoOrigin();
+  const dur = 1300, start = performance.now();
+  function step(t){
+    const p = Math.min(1, (t - start) / dur);
+    drawHeadline(p, origin);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+(function watchIntro(){
+  if (!document.body.classList.contains('intro-active')) { playHeadlineIntro(); return; }
+  if (document.body.classList.contains('intro-done')) { playHeadlineIntro(); return; }
+  const obs = new MutationObserver(()=>{
+    if (document.body.classList.contains('intro-done')) {
+      obs.disconnect();
+      playHeadlineIntro();
+    }
+  });
+  obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
+  // safety net: never wait forever if the class never flips for some reason
+  setTimeout(()=>{ obs.disconnect(); playHeadlineIntro(); }, 6000);
+})();
+
+const bgScene = new THREE.Scene();
+const bgMat = new THREE.ShaderMaterial({
+  uniforms: { uTex: { value: bgTexture } },
+  depthTest:false, depthWrite:false,
+  vertexShader:`
+    varying vec2 vUv;
+    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+  `,
+  fragmentShader:`
+    varying vec2 vUv;
+    uniform sampler2D uTex;
+    void main(){
+      gl_FragColor = texture2D(uTex, vUv);
+      #include <colorspace_fragment>
+    }
+  `
+});
+const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2,2), bgMat);
+bgQuad.frustumCulled = false;
+bgScene.add(bgQuad);
+
+// ---------- cube scene graph ----------
+const scene = new THREE.Scene();
+const pivot = new THREE.Group();
+const spinner = new THREE.Group();
+scene.add(pivot);
+pivot.add(spinner);
+
+function glassMaterial(backside){
+  return new THREE.ShaderMaterial({
+    side: backside ? THREE.BackSide : THREE.FrontSide,
+    uniforms: {
+      uTexture: { value: null },
+      uResolution: { value: new THREE.Vector2(1,1) },
+      uIorR: { value: 1.15 }, uIorY: { value: 1.16 }, uIorG: { value: 1.18 },
+      uIorC: { value: 1.22 }, uIorB: { value: 1.22 }, uIorP: { value: 1.22 },
+      uRefractPower: { value: backside ? 0.22 : 0.30 },
+      uChromatic: { value: 0.5 },
+      uSaturation: { value: 1.08 },
+      uShininess: { value: 90.0 },
+      uDiffuseness: { value: 0.02 },
+      uFresnelPower: { value: 5.0 },
+      uLight: { value: new THREE.Vector3(-1,1,1) },
+      uBackside: { value: backside ? 1.0 : 0.0 },
+      uRimColor: { value: new THREE.Vector3(1,1,1) }
+    },
+    vertexShader:`
+      varying vec3 vNormal;
+      varying vec3 vEye;
+      void main(){
+        vec4 worldPos = modelMatrix * vec4(position,1.0);
+        vec4 mvPos = viewMatrix * worldPos;
+        gl_Position = projectionMatrix * mvPos;
+        vNormal = normalize(normalMatrix * normal);
+        vEye = normalize(mvPos.xyz);
+      }
+    `,
+    fragmentShader:`
+      varying vec3 vNormal;
+      varying vec3 vEye;
+      uniform sampler2D uTexture;
+      uniform vec2 uResolution;
+      uniform float uIorR, uIorY, uIorG, uIorC, uIorB, uIorP;
+      uniform float uRefractPower, uChromatic, uSaturation;
+      uniform float uShininess, uDiffuseness, uFresnelPower;
+      uniform vec3 uLight;
+      uniform float uBackside;
+      uniform vec3 uRimColor;
+
+      float specular(vec3 light, vec3 n, vec3 eye, float shininess, float diffuseness){
+        vec3 lightVec = normalize(light);
+        vec3 halfVec = normalize(lightVec - eye);
+        float spec = pow(max(dot(n, halfVec), 0.0), shininess);
+        float diff = max(0.0, dot(n, lightVec)) * diffuseness;
+        return spec + diff;
+      }
+
+      void main(){
+        vec2 uv = gl_FragCoord.xy / uResolution;
+        vec3 n = normalize(vNormal);
+        if (uBackside > 0.5) n = -n;
+        vec3 eye = normalize(vEye);
+
+        const int LOOP = 16;
+        vec3 accum = vec3(0.0);
+        for (int i=0; i<LOOP; i++){
+          float slide = float(i) / float(LOOP) * 0.045;
+
+          vec3 refrR = refract(eye, n, 1.0/uIorR);
+          vec3 refrY = refract(eye, n, 1.0/uIorY);
+          vec3 refrG = refract(eye, n, 1.0/uIorG);
+          vec3 refrC = refract(eye, n, 1.0/uIorC);
+          vec3 refrB = refract(eye, n, 1.0/uIorB);
+          vec3 refrP = refract(eye, n, 1.0/uIorP);
+
+          float r = texture2D(uTexture, uv + refrR.xy*(uRefractPower + slide*1.0)*uChromatic).x * 0.5;
+          vec3 ty = texture2D(uTexture, uv + refrY.xy*(uRefractPower + slide*2.0)*uChromatic).xyz;
+          float y = (ty.x*2.0 + ty.y*2.0 - ty.z)/6.0;
+          float g = texture2D(uTexture, uv + refrG.xy*(uRefractPower + slide*2.0)*uChromatic).y * 0.5;
+          vec3 tc = texture2D(uTexture, uv + refrC.xy*(uRefractPower + slide*2.5)*uChromatic).xyz;
+          float c = (tc.y*2.0 + tc.z*2.0 - tc.x)/6.0;
+          float b = texture2D(uTexture, uv + refrB.xy*(uRefractPower + slide*3.0)*uChromatic).z * 0.5;
+          vec3 tp = texture2D(uTexture, uv + refrP.xy*(uRefractPower + slide*1.0)*uChromatic).xyz;
+          float p = (tp.z*2.0 + tp.x*2.0 - tp.y)/6.0;
+
+          float R = r + (2.0*p + 2.0*y - c)/3.0;
+          float G = g + (2.0*y + 2.0*c - p)/3.0;
+          float B = b + (2.0*c + 2.0*p - y)/3.0;
+          accum += vec3(R,G,B);
+        }
+        accum /= float(LOOP);
+
+        float luma = dot(accum, vec3(0.2125, 0.7154, 0.0721));
+        accum = mix(vec3(luma), accum, uSaturation);
+
+        float spec1 = specular(uLight, n, eye, uShininess, uDiffuseness);
+        float spec2 = specular(vec3(1.0,1.0,-1.0), n, eye, uShininess*0.6, uDiffuseness*0.5);
+        float spec = spec1 + 0.6*spec2;
+        accum += spec * (uBackside > 0.5 ? 0.35 : 1.0);
+
+        float fresnel = pow(1.0 + dot(eye, n), uFresnelPower);
+        accum = mix(accum, uRimColor, fresnel * (uBackside > 0.5 ? 0.25 : 0.55));
+
+        accum += vec3(0.004, 0.005, 0.007);
+        gl_FragColor = vec4(accum, 1.0);
+        #include <colorspace_fragment>
+      }
+    `
+  });
+}
+
+const frontMat = glassMaterial(false);
+const backMat = glassMaterial(true);
+
+let cubeGeo = new RoundedBoxGeometry(1,1,1,8,0.12);
+let cubeBack = new THREE.Mesh(cubeGeo, backMat);
+let cubeFront = new THREE.Mesh(cubeGeo, frontMat);
+spinner.add(cubeBack, cubeFront);
+spinner.rotation.set(-0.42, 0.62, 0.18);
+loaderEl.classList.add('done');
+// Tell the opening intro the real cube now actually exists, so its curtain
+// never pulls back onto an empty hero.
+window.__cubeReady = true;
+window.dispatchEvent(new Event('cube-ready'));
+
+// ---------- layout ----------
+function layout(){
+  const W = window.innerWidth, H = window.innerHeight;
+  renderer.setSize(W,H,false);
+  camera.aspect = W/H;
+  camera.updateProjectionMatrix();
+
+  const dpr = renderer.getPixelRatio();
+  const bw = Math.round(W*dpr), bh = Math.round(H*dpr);
+  rtBack.setSize(bw,bh);
+  rtFront.setSize(bw,bh);
+  frontMat.uniforms.uResolution.value.set(bw,bh);
+  backMat.uniforms.uResolution.value.set(bw,bh);
+
+  const mob = isMobile();
+  const fov = camera.fov * Math.PI/180;
+  const visH = 2*Math.tan(fov/2)*10;
+  const visW = visH*camera.aspect;
+
+  const sx = mob ? 0.5 : 0.517;
+  const sy = mob ? 0.45 : 0.488;
+  pivot.position.set((sx-0.5)*visW, (0.5-sy)*visH, 0);
+
+  const px = Math.min(H*0.44, W*(mob?0.45:0.29));
+  const scale = (px/H)*visH;
+  pivot.scale.setScalar(scale);
+
+  drawHeadline();
+}
+
+const rtBack = new THREE.WebGLRenderTarget(1,1,{ type:THREE.HalfFloatType, colorSpace:THREE.NoColorSpace });
+const rtFront = new THREE.WebGLRenderTarget(1,1,{ type:THREE.HalfFloatType, colorSpace:THREE.NoColorSpace });
+backMat.uniforms.uTexture.value = rtBack.texture;
+frontMat.uniforms.uTexture.value = rtFront.texture;
+
+layout();
+window.addEventListener('resize', layout);
+document.fonts && document.fonts.ready && document.fonts.ready.then(drawHeadline);
+
+// ---------- interaction: drag to rotate, inertia, idle drift ----------
+let dragging = false, lastX=0, lastY=0, velX=0, velY=0;
+let lastDragTime = -Infinity, spinTarget = 0, spinning = false;
+// yaw is the single source of truth for "which way is the cube facing" —
+// every Y-axis rotation (drag, inertia, idle drift, scripted spins) adds to
+// it, so a face can always be read back out of it, however the cube got there.
+let yaw = 0;
+
+let downX=0, downY=0, downT=0;
+canvas.addEventListener('pointerdown', (e)=>{
+  dragging = true;
+  lastX = e.clientX; lastY = e.clientY;
+  downX = e.clientX; downY = e.clientY; downT = performance.now();
+  canvas.setPointerCapture(e.pointerId);
+  canvas.classList.add('dragging');
+  // Taking hold of the cube cancels any snap still catching up from the last
+  // release — otherwise its leftover, never-applied rotation would silently
+  // bias every rotation after it.
+  spinning = false; spinTarget = 0;
+  if (!__cubeInteracted) { __cubeInteracted = true; window.dispatchEvent(new CustomEvent('cube-nav')); }
+});
+canvas.addEventListener('pointermove', (e)=>{
+  if (!dragging) return;
+  const dx = (e.clientX - lastX)*0.008;
+  const dy = (e.clientY - lastY)*0.008;
+  lastX = e.clientX; lastY = e.clientY;
+  yaw += dx;
+  const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), dx);
+  const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), dy);
+  spinner.quaternion.premultiply(qy).premultiply(qx);
+  velX = dx; velY = dy;
+});
+function endDrag(e){
+  if (!dragging) return;
+  dragging = false;
+  canvas.classList.remove('dragging');
+  lastDragTime = performance.now();
+  if (e && e.clientX != null) {
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    const elapsed = performance.now() - downT;
+    // A quick, barely-moved press is a click, not a drag — advance to the
+    // next face and navigate there, same as clicking the next dot.
+    if (moved < 6 && elapsed < 350) goToFace((currentFaceIndex() + 1) % FACES.length);
+    // An actual drag: whichever face you let go of is the one you meant —
+    // snap the cube the rest of the way to it and navigate there.
+    else snapToNearestFace();
+  }
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+let __cubeInteracted = false;
+function spinBy(delta){
+  dragging = false; velX = velY = 0;
+  spinTarget += delta; spinning = true;
+  yaw += delta;
+  if (!__cubeInteracted) { __cubeInteracted = true; window.dispatchEvent(new CustomEvent('cube-nav')); }
+}
+document.getElementById('prev').addEventListener('click', ()=> spinBy(-Math.PI/2));
+document.getElementById('next').addEventListener('click', ()=> spinBy(Math.PI/2));
+window.addEventListener('keydown', (e)=>{
+  if (e.key === 'ArrowLeft') { spinBy(-Math.PI/2); e.preventDefault(); }
+  else if (e.key === 'ArrowRight') { spinBy(Math.PI/2); e.preventDefault(); }
+});
+
+// ---------- cube faces as navigation ----------
+// The cube itself is a click target: a quick press (not a drag) turns it to
+// the next face and, once it's had a moment to visibly land there, scrolls
+// to the matching section. The dots do the same, jumping straight to a face.
+// Dragging also navigates: whichever face you release the cube closest to
+// is read back out of `yaw` (updated by every rotation, drag included) and
+// the cube snaps the rest of the way there, same as a click would.
+const FACES = [
+  { label:'Home', id:'hero' },
+  { label:'Work', id:'work' },
+  { label:'Skills', id:'skills' },
+  { label:'Contact', id:'contact' },
+];
+let faceIndex = 0;
+function currentFaceIndex(){
+  const steps = Math.round(yaw / (Math.PI/2));
+  return (((steps % FACES.length) + FACES.length) % FACES.length);
+}
+function setDotActive(i){
+  faceIndex = i;
+  document.querySelectorAll('#faceDots .dot').forEach(d=>{
+    d.classList.toggle('active', Number(d.dataset.i) === i);
+  });
+}
+function landOnFace(i){
+  setDotActive(i);
+  const target = FACES[i];
+  if (target.id === 'hero') return;
+  setTimeout(()=>{
+    const el = document.getElementById(target.id);
+    if (el) el.scrollIntoView({ behavior:'smooth' });
+  }, 480);
+}
+function goToFace(i){
+  i = ((i % FACES.length) + FACES.length) % FACES.length;
+  const steps = (i - currentFaceIndex() + FACES.length) % FACES.length;
+  if (steps > 0) spinBy(steps * (Math.PI/2));
+  landOnFace(i);
+}
+function snapToNearestFace(){
+  const quarter = Math.PI/2;
+  const steps = Math.round(yaw / quarter);
+  const delta = steps * quarter - yaw;
+  if (Math.abs(delta) > 0.0005) spinBy(delta);
+  landOnFace(((steps % FACES.length) + FACES.length) % FACES.length);
+}
+// Scroll-reactive: as the page scrolls past a section on its own (no click or
+// drag involved), turn the cube to face it too — by the shortest direction,
+// since this is ambient, not a deliberate "go to next" step — but never fight
+// a hand that's actively on the cube.
+function setFaceVisual(i){
+  i = ((i % FACES.length) + FACES.length) % FACES.length;
+  if (dragging || i === faceIndex) return;
+  const quarter = Math.PI/2;
+  let diff = (i - currentFaceIndex() + FACES.length) % FACES.length;
+  if (diff > FACES.length/2) diff -= FACES.length;
+  if (diff !== 0) spinBy(diff * quarter);
+  setDotActive(i);
+}
+document.querySelectorAll('#faceDots .dot').forEach(dot=>{
+  dot.addEventListener('click', ()=> goToFace(Number(dot.dataset.i)));
+});
+window.__goToFace = goToFace;
+window.__FACES = FACES;
+window.__setFaceVisual = setFaceVisual;
+
+// ---------- render loop ----------
+let lastT = performance.now();
+function animate(now){
+  requestAnimationFrame(animate);
+  let dt = (now - lastT)/1000;
+  dt = Math.min(dt, 0.05);
+  lastT = now;
+
+  if (!dragging) {
+    if (spinning) {
+      const remaining = spinTarget;
+      const step = remaining * Math.min(1, 0.09*dt*60);
+      spinner.rotateOnWorldAxis(new THREE.Vector3(0,1,0), step);
+      spinTarget -= step;
+      if (Math.abs(spinTarget) < 0.0005) spinning = false;
+    } else {
+      // inertia
+      const damp = Math.pow(0.94, dt*60);
+      if (Math.abs(velX) > 0.00005 || Math.abs(velY) > 0.00005) {
+        yaw += velX;
+        const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), velX);
+        const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), velY);
+        spinner.quaternion.premultiply(qy).premultiply(qx);
+        velX *= damp; velY *= damp;
+      }
+      // idle drift, 0.6s after release, ramps in over 1s
+      const sinceRelease = (now - lastDragTime)/1000;
+      if (sinceRelease > 0.6) {
+        const blend = Math.min(1, (sinceRelease-0.6)/1.0);
+        yaw += 0.0035*blend;
+        const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), 0.0035*blend);
+        const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), 0.0012*blend);
+        spinner.quaternion.premultiply(qy).premultiply(qx);
+      }
+    }
+  }
+
+  renderer.setRenderTarget(rtBack);
+  renderer.clear();
+  renderer.render(bgScene, camera);
+
+  renderer.setRenderTarget(rtFront);
+  renderer.clear();
+  renderer.render(bgScene, camera);
+  renderer.autoClear = false;
+  cubeBack.visible = true; cubeFront.visible = false;
+  renderer.render(scene, camera);
+  renderer.autoClear = true;
+
+  renderer.setRenderTarget(null);
+  renderer.clear();
+  renderer.render(bgScene, camera);
+  renderer.autoClear = false;
+  renderer.clearDepth();
+  cubeBack.visible = false; cubeFront.visible = true;
+  renderer.render(scene, camera);
+  renderer.autoClear = true;
+}
+requestAnimationFrame(animate);
+</script>
+
+<script>
+  // ---------- opening intro: counter + curtain wipe ----------
+  // Runs first and unconditionally. If any feature below throws, the intro
+  // must still finish — a stuck curtain would blank the whole page.
+  (function(){
+    const counterEl = document.getElementById('introCounter');
+    const faceEls = document.querySelectorAll('.intro-face');
+    if (!counterEl) { document.body.classList.remove('intro-active'); return; }
+    const dur = 1100, startT = performance.now();
+    // Three real CSS-3D panels — front, top, right — fly in along their own
+    // face normals (translateZ in each face's own rotated space, the
+    // standard way a CSS cube is built) and settle into an actual cube
+    // corner, viewed in perspective — a miniature of the glass cube itself,
+    // so what you watch load is the piece, not a generic spinner.
+    const faceSpec = [
+      { orient:'',               fromZ:116, toZ:32 }, // front
+      { orient:'rotateX(90deg) ', fromZ:138, toZ:32 }, // top
+      { orient:'rotateY(-90deg) ', fromZ:150, toZ:32 }, // right
+    ];
+    function setFaces(p){
+      const inv = 1 - p;
+      faceEls.forEach((el,i)=>{
+        const f = faceSpec[i];
+        if (!f) return;
+        const z = f.toZ + (f.fromZ - f.toZ) * inv;
+        el.style.transform = f.orient + 'translateZ(' + z.toFixed(2) + 'px)';
+        el.style.opacity = String(0.35 + 0.65 * p);
+      });
+    }
+    setFaces(0);
+    function finish(){
+      document.body.classList.remove('intro-active');
+      document.body.classList.add('intro-done');
+      setTimeout(()=>{
+        document.querySelectorAll('.intro-curtain, .intro-inner').forEach(el=>el.remove());
+      }, 1000);
+    }
+    // The counter reaching 100 is a minimum, not a guarantee the real cube is
+    // up — wait for its own ready signal (dispatched once the module script
+    // has actually built the scene) before pulling the curtain back, so the
+    // reveal never beats the thing it's revealing.
+    function waitForCubeThenFinish(){
+      if (window.__cubeReady) { finish(); return; }
+      window.addEventListener('cube-ready', finish, { once:true });
+    }
+    function step(t){
+      try {
+        const p = Math.min(1, (t - startT) / dur);
+        counterEl.textContent = Math.floor(p * 100);
+        setFaces(p);
+        if (p < 1) { requestAnimationFrame(step); return; }
+      } catch(e) { /* fall through to finish regardless */ }
+      setTimeout(waitForCubeThenFinish, 150);
+    }
+    requestAnimationFrame(step);
+    // Absolute safety net: whatever else happens, never leave the curtain up
+    // for more than 4s (covers a thrown error, a stalled rAF, a cube that
+    // never signals ready — anything).
+    setTimeout(()=>{ if (document.body.classList.contains('intro-active')) finish(); }, 4000);
+  })();
+
+  function safe(label, fn){
+    try { fn(); } catch(e) { console.error('[' + label + ']', e); }
+  }
+
+  safe('nav-hint', () => {
+    const hint = document.getElementById('navHint');
+    if (!hint) return;
+    function reveal(){ hint.classList.add('show'); }
+    if (document.body.classList.contains('intro-done')) reveal();
+    else {
+      const obs = new MutationObserver(()=>{
+        if (document.body.classList.contains('intro-done')) { reveal(); obs.disconnect(); }
+      });
+      obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
+    }
+    window.addEventListener('cube-nav', ()=> hint.classList.add('faded'), { once:true });
+    // If nobody's touched it after a while, fade it on its own rather than nagging forever.
+    setTimeout(()=> hint.classList.add('faded'), 9000);
+  });
+
+  safe('reveal', () => {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold:0.15 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  });
+
+  safe('clock', () => {
+    const clockEl = document.getElementById('navClock');
+    const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
+    function tickClock(){ if (clockEl) clockEl.textContent = 'IST ' + clockFmt.format(new Date()); }
+    tickClock();
+    setInterval(tickClock, 1000);
+  });
+
+  safe('theme', () => {
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(t){
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('vvm-theme', t); } catch(e) {}
+      try { if (window.__drawHeadline) window.__drawHeadline(); } catch(e) {}
+    }
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('vvm-theme'); } catch(e) {}
+    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', ()=>{
+        applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+      });
+    }
+  });
+
+  safe('resume-download', () => {
+    const btn = document.getElementById('resumeBtn');
+    if (!btn) return;
+    let downloads = null;
+    try {
+      if (window.claude && typeof window.claude.use === 'function') {
+        Promise.resolve(window.claude.use('downloads'))
+          .then(ns => { downloads = ns; if (!ns) btn.disabled = true; })
+          .catch(() => { btn.disabled = true; });
+      } else {
+        btn.disabled = true;
+      }
+    } catch(e) { btn.disabled = true; }
+    btn.addEventListener('click', async ()=>{
+      if (!downloads) return;
+      const original = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Preparing…';
+      try {
+        const res = await fetch('./resume.pdf');
+        const blob = await res.blob();
+        await downloads.save({ filename: 'Vivaan Veer Mahatha - Resume.pdf', data: blob });
+      } catch (e) {
+        // viewer declined, or the save failed — fail quietly, no retry loop
+      } finally {
+        btn.disabled = false; btn.textContent = original;
+      }
+    });
+  });
+
+  safe('scroll-spy', () => {
+    const sectionToNav = {
+      hero:'#hero', stats:'#work', capabilities:'#work', work:'#work',
+      skills:'#contact', faq:'#contact', education:'#contact', terminal:'#contact', contact:'#contact'
+    };
+    // Which cube face each section belongs to — finer-grained than the nav
+    // grouping above, since the cube has a distinct Skills face the nav
+    // folds into Contact.
+    const sectionToFace = {
+      hero:0, stats:0, capabilities:0,
+      work:1,
+      skills:2,
+      faq:3, education:3, terminal:3, contact:3
+    };
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+    function setActiveNav(href){
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === href));
+    }
+    const spySections = Object.keys(sectionToNav).map(id => document.getElementById(id)).filter(Boolean);
+    const spyObserver = new IntersectionObserver((entries)=>{
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) {
+        setActiveNav(sectionToNav[visible.target.id]);
+        const face = sectionToFace[visible.target.id];
+        if (face !== undefined && window.__setFaceVisual) window.__setFaceVisual(face);
+      }
+    }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+    // Don't start observing while the intro curtain is still up: body carries
+    // `overflow:hidden; height:100%` during intro-active, which can distort
+    // the very first layout pass enough that the opening read picks the
+    // wrong section — and since IntersectionObserver only fires again on a
+    // real change, a bogus first read (eg. "Work" highlighted while sitting
+    // on Hero) can stick silently until the next scroll. Wait for the real,
+    // settled layout before taking that first reading.
+    function startSpying(){ spySections.forEach(sec => spyObserver.observe(sec)); }
+    if (document.body.classList.contains('intro-done')) startSpying();
+    else {
+      const obs = new MutationObserver(()=>{
+        if (document.body.classList.contains('intro-done')) { startSpying(); obs.disconnect(); }
+      });
+      obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
+    }
+  });
+
+  safe('expandable-projects', () => {
+    document.querySelectorAll('.proj-toggle').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const row = btn.closest('.project');
+        const open = row.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.firstChild.textContent = open ? 'Hide details ' : 'Case study ';
+      });
+    });
+  });
+
+  safe('exit-intent', () => {
+    // If the cursor heads for the tab bar / address bar, the cube turns to
+    // face Contact — once per visit, and never while the intro is still
+    // running or before the cube itself is actually up.
+    let fired = false;
+    document.addEventListener('mouseleave', (e)=>{
+      if (fired) return;
+      if (e.clientY > 4) return; // only a true exit toward the top of the viewport
+      if (document.body.classList.contains('intro-active')) return;
+      if (!window.__setFaceVisual) return;
+      fired = true;
+      window.__setFaceVisual(3);
+    });
+  });
+
+  safe('github-stats', () => {
+    // Pull real star counts and last-push dates for the linked repos, so the
+    // case studies show current numbers instead of static text. Fails silent
+    // (no network, rate-limited, offline) — a missing stat line is invisible.
+    function timeAgo(date){
+      const days = Math.floor((Date.now() - date.getTime()) / 86400000);
+      if (days <= 0) return 'today';
+      if (days === 1) return '1d ago';
+      if (days < 30) return days + 'd ago';
+      const months = Math.floor(days / 30);
+      if (months < 12) return months + 'mo ago';
+      return Math.floor(months / 12) + 'y ago';
+    }
+    document.querySelectorAll('.project .side .gh').forEach(link=>{
+      const m = link.getAttribute('href').match(/github\.com\/([^\/]+)\/([^\/?#]+)/i);
+      if (!m) return;
+      const owner = m[1], repo = m[2];
+      const key = 'gh-stats:' + owner + '/' + repo;
+      const stat = document.createElement('span');
+      stat.className = 'gh-stats';
+      link.insertAdjacentElement('afterend', stat);
+
+      function render(data){
+        if (!data || typeof data.stargazers_count !== 'number') return;
+        const parts = ['★ ' + data.stargazers_count];
+        if (data.pushed_at) parts.push('Updated ' + timeAgo(new Date(data.pushed_at)));
+        stat.textContent = parts.join(' · ');
+      }
+      let cached = null;
+      try { cached = JSON.parse(sessionStorage.getItem(key)); } catch(e) {}
+      if (cached) { render(cached); return; }
+
+      fetch('https://api.github.com/repos/' + owner + '/' + repo, { headers:{ 'Accept':'application/vnd.github+json' } })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          render(data);
+          try { sessionStorage.setItem(key, JSON.stringify(data)); } catch(e) {}
+        })
+        .catch(()=>{});
+    });
+  });
+
+  safe('magnetic-hover', () => {
+    document.querySelectorAll('.arrow, .cta, .theme-toggle').forEach(el=>{
+      el.addEventListener('mousemove', (e)=>{
+        const r = el.getBoundingClientRect();
+        const mx = e.clientX - (r.left + r.width/2);
+        const my = e.clientY - (r.top + r.height/2);
+        el.style.transform = `translate(${mx*0.25}px, ${my*0.25}px)`;
+      });
+      el.addEventListener('mouseleave', ()=>{ el.style.transform = ''; });
+    });
+  });
+
+  safe('cursor-glow', () => {
+    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+    const glow = document.getElementById('cursorGlow');
+    if (!glow) return;
+    let tx = 0, ty = 0, raf = null;
+    function paint(){
+      raf = null;
+      glow.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
+    }
+    window.addEventListener('mousemove', (e)=>{
+      tx = e.clientX; ty = e.clientY;
+      glow.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive:true });
+    window.addEventListener('mouseleave', ()=> glow.classList.remove('active'));
+  });
+
+  safe('terminal', () => {
+    const out = document.getElementById('termOutput');
+    const input = document.getElementById('termInput');
+    const box = document.getElementById('termBox');
+    if (!out || !input) return;
+
+    function line(text, cls){
+      const p = document.createElement('p');
+      p.className = 'term-line' + (cls ? ' ' + cls : '');
+      p.textContent = text;
+      out.appendChild(p);
+      out.scrollTop = out.scrollHeight;
+    }
+    function flash(el){
+      if (!el) return;
+      el.style.transition = 'none';
+      el.style.background = 'rgba(var(--fg-rgb),.12)';
+      requestAnimationFrame(()=>{
+        el.style.transition = 'background .6s ease';
+        el.style.background = '';
+      });
+    }
+
+    const projects = Array.from(document.querySelectorAll('#work .project'));
+
+    const COMMANDS = {
+      help(){
+        line('Available: whoami, skills, projects, open <n>, contact, resume, theme [light|dark], cube [home|work|skills|contact], github, linkedin, clear');
+      },
+      whoami(){
+        line('Vivaan Veer Mahatha — B.Tech CS @ Bennett University. Full-stack + ML developer.');
+        line('Building NeuroForge, DevBook and a few other things you can see in Work.');
+      },
+      skills(){
+        document.querySelectorAll('#skills .skill-cat').forEach(cat=>{
+          const label = cat.querySelector('.cat-label')?.textContent || '';
+          const items = Array.from(cat.querySelectorAll('.items span')).map(s=>s.textContent).join(', ');
+          line(label + ': ' + items);
+        });
+      },
+      projects(){
+        projects.forEach((p,i)=>{
+          const name = p.querySelector('h3')?.textContent || ('Project ' + (i+1));
+          const result = p.querySelector('.result')?.textContent || '';
+          line((i+1) + '. ' + name + (result ? ' — ' + result : ''));
+        });
+        line('type "open <n>" to jump to one');
+      },
+      open(arg){
+        const n = parseInt(arg, 10);
+        if (!n || !projects[n-1]) { line('usage: open <project number> — try "projects" first', 'err'); return; }
+        const el = projects[n-1];
+        el.scrollIntoView({ behavior:'smooth', block:'center' });
+        flash(el);
+        el.classList.add('open');
+        const toggle = el.querySelector('.proj-toggle');
+        if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.firstChild.textContent = 'Hide details '; }
+        line('opened ' + (el.querySelector('h3')?.textContent || ('project ' + n)));
+      },
+      contact(){
+        document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
+        line('scrolling to contact…');
+      },
+      resume(){
+        const btn = document.getElementById('resumeBtn');
+        if (btn) { btn.click(); line('preparing resume download…'); }
+        else line('resume button not found', 'err');
+      },
+      theme(arg){
+        const root = document.documentElement;
+        const cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = (arg === 'light' || arg === 'dark') ? arg : (cur === 'light' ? 'dark' : 'light');
+        if (next !== cur) document.getElementById('themeToggle')?.click();
+        line('theme → ' + next);
+      },
+      cube(arg){
+        if (!window.__goToFace || !window.__FACES) { line('cube is still warming up — try again in a second', 'err'); return; }
+        const names = window.__FACES.map(f=>f.label.toLowerCase());
+        const i = names.indexOf((arg||'').toLowerCase());
+        if (i === -1) { line('usage: cube [home|work|skills|contact]', 'err'); return; }
+        window.__goToFace(i);
+        line('cube → ' + window.__FACES[i].label);
+      },
+      github(){ window.open('https://github.com/Luciii-v', '_blank', 'noopener'); line('opening GitHub…'); },
+      linkedin(){ window.open('https://www.linkedin.com/in/vivaan-veer-mahatha', '_blank', 'noopener'); line('opening LinkedIn…'); },
+      sudo(){ line("permission denied — I don't even have root on this one.", 'err'); },
+      clear(){ out.innerHTML = ''; },
+    };
+
+    line('type "help" to see what this does');
+
+    const history = [];
+    let historyPos = -1;
+    input.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter') {
+        const raw = input.value.trim();
+        input.value = '';
+        if (!raw) return;
+        history.push(raw); historyPos = history.length;
+        line(raw, 'cmd');
+        const [cmd, ...rest] = raw.split(/\s+/);
+        const fn = COMMANDS[cmd.toLowerCase()];
+        if (fn) { try { fn(rest.join(' ')); } catch(err){ line('error running that command', 'err'); } }
+        else line('command not found: ' + cmd + ' — try "help"', 'err');
+      } else if (e.key === 'ArrowUp') {
+        if (historyPos > 0) { historyPos--; input.value = history[historyPos]; e.preventDefault(); }
+      } else if (e.key === 'ArrowDown') {
+        if (historyPos < history.length - 1) { historyPos++; input.value = history[historyPos]; }
+        else { historyPos = history.length; input.value = ''; }
+        e.preventDefault();
+      }
+    });
+    box?.addEventListener('click', ()=> input.focus());
+  });
+</script>
+
 </body>
 </html>
-
