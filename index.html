@@ -65,6 +65,7 @@ window.ink={all,set,get now(){return now}};let was=null;try{was=localStorage.get
   h2{font:600 clamp(42px,5.1vw,90px)/.98 "Funnel Display",sans-serif;letter-spacing:-.035em;color:var(--head)}
   .big{font:400 clamp(21px,1.85vw,29px)/1.3 "Funnel Display",sans-serif;color:var(--fire);max-width:27ch;text-wrap:pretty}
   .tx p{max-width:47ch}
+  .tx .full{font:500 clamp(17px,1.55vw,25px)/1.25 "Funnel Display",sans-serif;color:var(--head);margin-top:-8px;text-wrap:balance}
   .tx ul{list-style:none;padding:0;display:grid;gap:10px;max-width:47ch}
   li,dd{text-wrap:pretty}h2{text-wrap:balance}.tx p a{white-space:nowrap}
   b{font-weight:650;color:var(--head)}
@@ -95,7 +96,7 @@ window.ink={all,set,get now(){return now}};let was=null;try{was=localStorage.get
     section:not(#top) .tx::before{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,var(--rest) 18%)}
     #top .tx{width:100%;padding-bottom:24px}h1{font-size:54px}
     #top .lobes{position:absolute}.lobes a{font-size:16px;padding:5px 9px 6px}.lobes small{font-size:14px}
-    h2{font-size:40px}
+    h2{font-size:40px}.tx .full{font-size:min(19px,4.7vw);margin-top:-6px}
     .mail{font-size:min(5.2vw,28px)}
     #steganography .tx::before{height:49%}#steganography h2{font-size:min(8.8vw,40px)}
     #skills .tx::before{height:74%}#skills dl{gap:8px;font-size:16px}#skills h2,#upfront h2{font-size:32px}#upfront .tx::before{height:70%}#terminal .tx::before{height:58%}#terminal h2{font-size:32px}#terminal .big{font-size:19px}.term{font-size:13px}.out{height:21vh;padding:12px 14px}.ask{padding:10px 14px}.out .two{gap:0 8px}#upfront dl{gap:9px;font-size:16px}
@@ -157,13 +158,14 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
   </div></section>
   <section id="lace"><div class="tx">
     <h2>L.A.C.E</h2>
+    <p class="full">Local Automation &amp; Control Engine</p>
     <p class="big">Hold a key, say what you need, and your Mac does it.</p>
     <ul>
       <li><b>107 instant commands</b> that run without calling any AI.</li>
       <li><b>166 automated tests</b> covering its commands, voice and safety checks.</li>
-      <li><b>No audio leaves the Mac.</b> Speech is recognised on the device, and it asks before anything you can’t undo.</li>
+      <li><b>No audio leaves the Mac,</b> and it asks before doing anything you can’t undo.</li>
     </ul>
-    <p>Swift and Python, with a choice of Claude, GPT or Gemini for the harder requests. The code is private for now.</p>
+    <p>It began at the Hackaccino 4.0 hackathon, where I was a core developer on a team of five using local AI models. Now it’s a Swift and Python app that can use Claude, GPT or Gemini for harder requests.</p>
   </div></section>
   <section id="devbook"><div class="tx">
     <h2>DevBook</h2>
