@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vivaan Veer Mahatha, freelance full-stack and machine learning developer</title>
-<meta name="description" content="Vivaan Veer Mahatha is a freelance full-stack and machine learning developer. Work includes NeuroForge, Lucifer, DevBook, the Mouleeta store and Air Canvas AI.">
+<meta name="description" content="Vivaan Veer Mahatha is a freelance full-stack and machine learning developer. Work includes NeuroForge, L.A.C.E, DevBook, the Mouleeta store and Air Canvas AI.">
 <meta property="og:title" content="Vivaan Veer Mahatha">
 <meta property="og:description" content="Freelance full-stack and machine learning developer. Scroll, and the neurons rewire themselves into each project.">
 <meta property="og:type" content="website">
@@ -141,7 +141,7 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
     <h1>Vivaan Veer Mahatha</h1>
     <p class="foot">Freelance full-stack and machine learning developer. Each project lights up the part of the brain that does its job.<span class="cue"> Drag the brain to turn it.</span> <a href="mailto:mahathavivaanveer@gmail.com">Email me about a project</a></p>
     <ul class="lobes">
-      <li><a href="#neuroforge">NeuroForge <small>planning</small></a></li><li><a href="#lucifer">Lucifer <small>speech</small></a></li><li><a href="#devbook">DevBook <small>sense of direction</small></a></li>
+      <li><a href="#neuroforge">NeuroForge <small>planning</small></a></li><li><a href="#lace">L.A.C.E <small>speech</small></a></li><li><a href="#devbook">DevBook <small>sense of direction</small></a></li>
       <li><a href="#mouleeta">Mouleeta <small>sense of beauty</small></a></li><li><a href="#aircanvas">Air Canvas AI <small>hand movement</small></a></li><li><a href="#steganography">Steganography tool <small>vision</small></a></li>
     </ul>
   </div></section>
@@ -155,8 +155,8 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
     </ul>
     <p>Python, PyTorch, FastAPI, React and Three.js. <a href="https://github.com/Luciii-v/NEUROFORGE">NeuroForge on GitHub</a></p>
   </div></section>
-  <section id="lucifer"><div class="tx">
-    <h2>Lucifer</h2>
+  <section id="lace"><div class="tx">
+    <h2>L.A.C.E</h2>
     <p class="big">Hold a key, say what you need, and your Mac does it.</p>
     <ul>
       <li><b>107 instant commands</b> that run without calling any AI.</li>
@@ -252,8 +252,8 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
 /* The terminal. It talks to the neurons through window.neurons, and still works when the 3D is off */
 (()=>{
   const $=q=>document.querySelector(q),sec=$('#terminal'),form=$('.term'),out=$('.out'),input=$('.ask input'),past=[];let at=0;sec.hidden=false;
-  const work=[['neuroforge','NeuroForge','designs neural networks'],['lucifer','Lucifer','runs your Mac by voice'],['devbook','DevBook','maps a codebase'],['mouleeta','Mouleeta','online fashion store'],['aircanvas','Air Canvas AI','draws with your hand'],['steganography','Steganography tool','hides messages in photos']];
-  const shapes={brain:'top',network:'neuroforge',laptop:'lucifer',map:'devbook',dress:'mouleeta',hand:'aircanvas',photo:'steganography',hills:'skills',cards:'upfront',neurons:'contact'},also={me:'photo',vivaan:'photo',face:'photo',portrait:'photo',store:'dress',mac:'laptop',ai:'network'};
+  const work=[['neuroforge','NeuroForge','designs neural networks'],['lace','L.A.C.E','runs your Mac by voice'],['devbook','DevBook','maps a codebase'],['mouleeta','Mouleeta','online fashion store'],['aircanvas','Air Canvas AI','draws with your hand'],['steganography','Steganography tool','hides messages in photos']];
+  const shapes={brain:'top',network:'neuroforge',laptop:'lace',map:'devbook',dress:'mouleeta',hand:'aircanvas',photo:'steganography',hills:'skills',cards:'upfront',neurons:'contact'},also={me:'photo',vivaan:'photo',face:'photo',portrait:'photo',store:'dress',mac:'laptop',ai:'network'};
   const flat=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),go=id=>{input.blur();$('#'+id).scrollIntoView()};
   /* text only, never HTML, so nothing a visitor types can run. {like this} becomes a command to press */
   const fill=(p,t)=>{t.split(/(\{[^}]+\})/).forEach(b=>{if(b[0]==='{'){const k=document.createElement('button');k.type='button';k.textContent=b.slice(1,-1);k.onclick=()=>run(k.dataset.run||k.textContent);p.append(k)}else p.append(b)});return p};
@@ -261,7 +261,7 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
   const row=(a,b,cmd)=>{const p=document.createElement('p'),l=document.createElement('span'),r=document.createElement('span');p.className='two';fill(l,a);r.textContent=b;p.append(l,r);out.append(p);if(cmd)l.querySelector('button').dataset.run=cmd};
   const N=()=>document.documentElement.classList.contains('plain')?null:window.neurons,big=t=>N()&&N().say(t);
   const cmds={
-    help(){row('{projects}','see what I have built');row('{open lucifer}','go to a project, by name or number');row('{services}','what I can build for you');if(N()){row('{say hello}','the neurons write your words');row('{show}','turn the neurons into something')}row('{theme}','change the colours');say('Also {whoami}, {contact}, {resume}, {github}, {linkedin} and {clear}.');big('help')},
+    help(){row('{projects}','see what I have built');row('{open lace}','go to a project, by name or number');row('{services}','what I can build for you');if(N()){row('{say hello}','the neurons write your words');row('{show}','turn the neurons into something')}row('{theme}','change the colours');say('Also {whoami}, {contact}, {resume}, {github}, {linkedin} and {clear}.');big('help')},
     whoami(){say('Vivaan Veer Mahatha, freelance full-stack and machine learning developer in New Delhi.');say('I build websites, AI tools and machine learning models. Try {projects} or {contact}.');big('Hi, I’m Vivaan')},
     projects(){work.forEach((w,i)=>row(`{${i+1}. ${w[1].replace(' tool','')}}`,w[2],'open '+(i+1)));big('6 projects')},
     open(q){const k=flat(q),w=work[parseInt(q,10)-1]||(k&&work.find(w=>k.length>2?flat(w[1]).includes(k):flat(w[1]).startsWith(k)));if(!w)return say(q?`I have no project called "${q}". Try {projects}.`:'Which one? Try {projects} for the list.','no');say(`Going to ${w[1]}.`);go(w[0])},
@@ -514,20 +514,20 @@ function descend(dt,hit){ for(const r of runs){r.wait-=dt;if(r.age>3.4&&r.wait<=
     live(s,t,o){if(s.free)return;const f=((t*17)%112)-20,w=Math.exp(-Math.pow((s.u-f)/2.6,2));o.a+=w*.6;o.s*=1+w*.55}});
 }
 
-/* ---------- Lucifer: a voice moves the windows on a Mac ---------- */
+/* ---------- L.A.C.E: a voice moves the windows on a Mac ---------- */
 {
   const P=[],E=[],q=small?.72:1,SW=27,SH=16.4,Y0=9.6,face=(x,y,z)=>[x,Y0+SH/2+y,-5+z-(y+SH/2)*.16];
   const line=(a,b,st,o,k)=>{const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/st*q));for(let i=0;i<=n;i++){P.push({p:a.map((v,d)=>mix(v,b[d],i/n)),...o});if(i)E.push([P.length-2,P.length-1,k])}};
   /* screen edge, twice, for a little thickness */
   for(const z of [0,-.7]){const c=[[-SW/2,-SH/2],[SW/2,-SH/2],[SW/2,SH/2],[-SW/2,SH/2]].map(([x,y])=>face(x,y,z));for(let i=0;i<4;i++)line(c[i],c[(i+1)%4],.42,{s:z?.34:.46,a:z?.3:.62},1.6)}
-  /* Lucifer's app icon, floating over the windows. The mark follows the outline in the app's own logo file, a 100 by 140 box */
-  const TS=small?12:11.4,TR=TS*.226,TZ=3.2,TY=.1,MK=TS*.78/130,at=(x,y)=>face(x,TY+y,TZ);
-  {const loop=(c,st,o,k)=>{for(let i=0;i<c.length;i++)line(at(...c[i]),at(...c[(i+1)%c.length]),st,o,k)},h=TS/2-TR,tile=[];
-    for(const [x,y,a] of [[h,h,0],[-h,h,1],[-h,-h,2],[h,-h,3]])for(let i=0;i<=6;i++){const w=(a+i/6)*Math.PI/2;tile.push([x+TR*Math.cos(w),y+TR*Math.sin(w)])}
-    loop(tile,.4,{s:.42,a:.5,icon:1},1.6);
-    const n=P.length;loop([[44.5,5],[55.5,5],[55.5,95],[76,95],[76,106],[55.5,106],[55.5,135],[44.5,135],[44.5,106],[24,106],[24,95],[44.5,95]].map(([x,y])=>[(x-50)*MK,(70-y)*MK]),small?.22:.235,{s:small?.4:.36,a:.95,icon:2},1.5);
-    /* the logo is slightly worn, so a few neurons along it are smaller */
-    for(let i=n;i<P.length;i++)if(i*37%19<3)P[i].s*=.6}
+  /* the assistant's name, on a panel that floats over the windows */
+  const PW=17.4,PH=7.6,PR=2.3,TZ=3.2,TY=.1,at=(x,y)=>face(x,TY+y,TZ);
+  {const run=(c,st,o,k,shut)=>{for(let i=0;i<c.length-(shut?0:1);i++)line(at(...c[i]),at(...c[(i+1)%c.length]),st,o,k)},rim=[];
+    for(const [x,y,a] of [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]])for(let i=0;i<=5;i++){const w=(a+i/5)*Math.PI/2;rim.push([x*(PW/2-PR)+PR*Math.cos(w),y*(PH/2-PR)+PR*Math.sin(w)])}
+    run(rim,.4,{s:.42,a:.5,sign:1},1.6,1);
+    const H=3.7,B=-H/2,T=H/2,st=small?.26:.33,o={s:small?.56:.5,a:.95,sign:2},arc=Array.from({length:17},(_,i)=>{const w=(.22+i/16*1.56)*Math.PI;return [1.42+1.42*Math.cos(w)*1.05,T*Math.sin(w)]});
+    const letters=[[2,[[0,T],[0,B],[2,B]]],[3,[[0,B],[1.5,T],[3,B]],[[.62,B+1.25],[2.38,B+1.25]]],[2.6,arc],[2.05,[[2.05,T],[0,T],[0,B],[2.05,B]],[[0,0],[1.7,0]]]],gap=.82;
+    let x=-(letters.reduce((a,l)=>a+l[0],0)+gap*6)/2;letters.forEach(([w,...c],n)=>{c.forEach(q=>run(q.map(([u,v])=>[x+u,v]),st,o,1.5));x+=w+gap;if(n<3){P.push({p:at(x,B),...o,s:o.s*1.25});x+=gap}})}
   /* the keyboard half: outline, keys, and the one key being held */
   const deck=[[-SW/2,-5],[SW/2,-5],[SW/2+1.3,8.6],[-SW/2-1.3,8.6]];for(const y of [9.2,8.5])for(let i=0;i<4;i++){const a=deck[i],b=deck[(i+1)%4];line([a[0],y,a[1]],[b[0],y,b[1]],.46,{s:.4,a:y>9?.5:.28},1.4)}
   const kx=small?11:15,kz=5;for(let j=0;j<kz;j++)for(let i=0;i<kx;i++)P.push({p:[(i/(kx-1)-.5)*(SW-2.6),9.5,-3.4+j*1.5],s:.72,a:.3,key:j===3&&i===(kx>>1)+1?1:2});
@@ -538,12 +538,12 @@ function descend(dt,hit){ for(const r of runs){r.wait-=dt;if(r.age>3.4&&r.wait<=
   /* the voice */
   const bars=small?44:72,tall=small?7:9;for(let i=0;i<bars;i++)for(let r=0;r<tall;r++){const x=i/(bars-1)-.5;P.push({p:[x*32,3,9.5+2.5*(1-4*x*x)],bx:x,bv:r/(tall-1)*2-1,s:.42,a:.6});if(r)E.push([P.length-2,P.length-1,1.8])}
   const talk=q=>ss(q/.35)*(1-ss((q-2.1)/.45));
-  add('lucifer',P,E,{hw:18.6,hh:14.2,cy:13,az:-.4,el:.13,sx:.225,sy:-.01,aw:.56,ah:.82,elastic:1,wire:.42,glow:.5,spin:t=>Math.sin(t*.3)*.14,
+  add('lace',P,E,{hw:18.6,hh:14.2,cy:13,az:-.4,el:.13,sx:.225,sy:-.01,aw:.56,ah:.82,elastic:1,wire:.42,glow:.5,spin:t=>Math.sin(t*.3)*.14,
     live(s,t,o){if(s.free)return;const c=still?1:t/6.4,n=Math.floor(c)%3,q=still?6:c%1*6.4,m=ss((q-2.9-(s.win||0)*.18)/1),rise=still?0:Math.exp(-Math.pow((o.p.y-(2+(q-2.2)*22))/2.2,2)),say=still?.5:talk(q);
       if(s.fr){const a=s.fr[n],b=s.fr[(n+1)%3],x=mix(a[0],b[0],m)+s.cu*mix(a[2],b[2],m),y=mix(a[1],b[1],m)+s.cv*mix(a[3],b[3],m);o.p.set(x,Y0+SH/2+y,-5+s.z-(y+SH/2)*.16+Math.sin(m*Math.PI)*2.4);o.a+=Math.sin(m*Math.PI)*.3;
-        /* windows pass behind the icon */
-        o.v=ss((Math.hypot(Math.max(Math.abs(x)-TS/2+TR,0),Math.max(Math.abs(y-TY)-TS/2+TR,0))-TR-.3)/.8)}
-      else if(s.icon){o.p.z+=still?0:Math.sin(t*1.1)*.25;if(s.icon>1){o.a=.84+.16*say;o.s=s.s*(1+.22*say)}else o.a=.42+.3*say}
+        /* windows pass behind the panel */
+        o.v=ss((Math.hypot(Math.max(Math.abs(x)-PW/2+PR,0),Math.max(Math.abs(y-TY)-PH/2+PR,0))-PR-.3)/.8)}
+      else if(s.sign){o.p.z+=still?0:Math.sin(t*1.1)*.25;if(s.sign>1){o.a=.84+.16*say;o.s=s.s*(1+.22*say)}else o.a=.42+.3*say}
       else if(s.bv!==undefined){const e=Math.cos(s.bx*Math.PI),h=(.12+say*(.35+.65*Math.abs(Math.sin(s.bx*31+t*7.3)*Math.sin(s.bx*13-t*4.1)+.35*Math.sin(s.bx*57+t*11))))*e;o.p.y=3.2+s.bv*3.6*h;o.a=.34+.6*say*(1-.5*Math.abs(s.bv));o.s=.26+.24*say*e}
       else if(s.key===1){o.a=.3+.7*say;o.s=.72+.8*say;o.p.y-=.25*say}
       o.a+=rise*.5}});
