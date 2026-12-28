@@ -8,19 +8,29 @@
 <meta property="og:title" content="Vivaan Veer Mahatha">
 <meta property="og:description" content="Freelance full-stack and machine learning developer. Scroll, and the neurons rewire themselves into each project.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a0620">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0620'/%3E%3Cpath d='M7 8l9 16 9-16' fill='none' stroke='%23de4968' stroke-width='2.5'/%3E%3Cg fill='%23fcfdbf'%3E%3Ccircle cx='7' cy='8' r='3.6'/%3E%3Ccircle cx='25' cy='8' r='3.6'/%3E%3Ccircle cx='16' cy='24' r='4.4'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0e10'/%3E%3Cpath d='M7 8l9 16 9-16' fill='none' stroke='%23efb67c' stroke-width='2.5'/%3E%3Cg fill='%23fcfdbf'%3E%3Ccircle cx='7' cy='8' r='3.6'/%3E%3Ccircle cx='25' cy='8' r='3.6'/%3E%3Ccircle cx='16' cy='24' r='4.4'/%3E%3C/g%3E%3C/svg%3E">
 <script>
 /* "plain" is the readable version without 3D. It stays on with no JavaScript, and comes back if the 3D fails or takes too long */
 (h=>{h.remove('plain');const on=()=>h.add('plain'),late=()=>document.hidden?document.addEventListener('visibilitychange',()=>{if(no3d)no3d=setTimeout(late,7000)},{once:true}):on();window.no3d=setTimeout(late,7000);addEventListener('error',on)})(document.documentElement.classList)
+</script>
+<script>
+/* Colour schemes: the visitor's last choice, or graphite and copper. ramp runs from a resting neuron to a firing one */
+(()=>{const all={"copper":{"name":"Graphite and copper","ramp":["#0d0e10","#303336","#595e64","#b68466","#efb67c","#fff8e2"]},"blue":{"name":"Midnight blue","ramp":["#050b1c","#1a2e5b","#29599f","#4791d4","#8dcaee","#eefbff"]},"green":{"name":"Pine green","ramp":["#021211","#073b38","#176c5f","#41a483","#9fd7a0","#f8fbe4"]},"paper":{"name":"Paper and ink","ramp":["#f4f6f8","#b3cae4","#729ed9","#316bca","#1a3b8b","#0b183b"]},"magma":{"name":"Magma","ramp":["#0a0620","#3b0f70","#8c2981","#de4968","#fe9f6d","#fcfdbf"]}},root=document.documentElement;let now='copper';
+const set=(id,keep=true)=>{if(!Object.hasOwn(all,id))return false;now=id;root.dataset.ink=id;document.querySelector('meta[name=theme-color]').content=all[id].ramp[0];if(keep)try{localStorage.setItem('ink',id)}catch{}dispatchEvent(new Event('ink'));return true};
+window.ink={all,set,get now(){return now}};let was=null;try{was=localStorage.getItem('ink')}catch{}set(was,false)||set('copper',false)})();
 </script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
 <style>
-  /* the page uses the magma scale, the one heatmaps use: dark is resting, bright is firing */
-  :root{--rest:#0a0620;--violet:#3b0f70;--mag:#8c2981;--rose:#de4968;--amber:#fe9f6d;--fire:#fcfdbf;--text:#e6dcf3;--edge:clamp(20px,5vw,84px)}
+  /* five colour schemes. Each is one scale, like a heatmap: --rest is a resting neuron, --fire a firing one */
+  :root{--rest:#0d0e10;--violet:#303336;--mag:#6d4933;--rose:#b68466;--amber:#efb67c;--fire:#fad8ab;--text:#dbdee1;--head:#ffffff;--line:#494d54;--dim:#969fab;--panel:#151618;--edge:clamp(20px,5vw,84px)}
+  [data-ink=blue]{--rest:#050b1c;--violet:#1a2e5b;--mag:#215196;--rose:#4791d4;--amber:#8dcaee;--fire:#eefbff;--text:#d5dfea;--head:#ffffff;--line:#374c77;--dim:#989fab;--panel:#0b1326}
+  [data-ink=green]{--rest:#021212;--violet:#073b38;--mag:#006154;--rose:#41a483;--amber:#9fd7a0;--fire:#f8fbe4;--text:#d2e2dd;--head:#ffffff;--line:#2c5552;--dim:#91a3a1;--panel:#061a1a}
+  [data-ink=paper]{--rest:#f4f6f8;--violet:#d3e0ef;--mag:#305eb7;--rose:#729ed9;--amber:#2f5cb4;--fire:#1a3b8b;--text:#2d3645;--head:#0c152a;--line:#adc0d8;--dim:#596475;--panel:#fcfdff}
+  [data-ink=magma]{--rest:#0a0620;--violet:#3b0f70;--mag:#8c2981;--rose:#de4968;--amber:#fe9f6d;--fire:#fcfdbf;--text:#e6dcf3;--head:#ffffff;--line:#57307d;--dim:#a093c0;--panel:#10092c}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;background:var(--rest)}
   body{margin:0;color:var(--text);font:400 clamp(17px,1.2vw,19px)/1.55 "Funnel Sans",sans-serif}
@@ -41,7 +51,7 @@
   /* opening: a real brain, with each project on the part that does its job */
   #gl{touch-action:pan-y}#gl.can{cursor:grab}#gl.has{cursor:grabbing}
   #top .tx{width:100%;justify-content:flex-end;gap:14px;padding-bottom:clamp(26px,4.6vh,52px)}
-  h1{font:700 clamp(46px,min(7.2vw,13.4vh),136px)/.86 "Funnel Display",sans-serif;letter-spacing:-.045em;color:#fff;max-width:6em}
+  h1{font:700 clamp(46px,min(7.2vw,13.4vh),136px)/.86 "Funnel Display",sans-serif;letter-spacing:-.045em;color:var(--head);max-width:6em}
   #top .foot{max-width:43ch}
   .lobes{position:absolute;inset:0;overflow:clip;pointer-events:none}
   #top .lobes{display:block;max-width:none}
@@ -49,32 +59,32 @@
   /* a pin: a dot on the brain, a line, and the name at the end of it */
   .lobes li::before{content:"";position:absolute;left:0;top:-.5px;width:var(--len,0);height:1px;background:linear-gradient(90deg,var(--fire),var(--rose));transform-origin:0 50%;transform:rotate(var(--ang,0deg))}
   .lobes li::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--fire)}
-  .lobes a{position:absolute;z-index:1;left:var(--x,0);top:var(--y,0);transform:translate(-50%,-50%);padding:7px 12px 8px;border-radius:7px;background:rgb(10 6 32/.86);color:#fff;text-decoration:none;white-space:nowrap;font:600 clamp(17px,1.3vw,21px)/1.15 "Funnel Display",sans-serif;transition:color .3s}
+  .lobes a{position:absolute;z-index:1;left:var(--x,0);top:var(--y,0);transform:translate(-50%,-50%);padding:7px 12px 8px;border-radius:7px;background:color-mix(in srgb,var(--rest) 86%,transparent);color:var(--head);text-decoration:none;white-space:nowrap;font:600 clamp(17px,1.3vw,21px)/1.15 "Funnel Display",sans-serif;transition:color .3s}
   .lobes small{display:block;font:400 15px/1.2 "Funnel Sans",sans-serif;color:var(--text)}
   .lobes a:hover,.lobes .lit a{color:var(--fire)}
-  h2{font:600 clamp(42px,5.1vw,90px)/.98 "Funnel Display",sans-serif;letter-spacing:-.035em;color:#fff}
+  h2{font:600 clamp(42px,5.1vw,90px)/.98 "Funnel Display",sans-serif;letter-spacing:-.035em;color:var(--head)}
   .big{font:400 clamp(21px,1.85vw,29px)/1.3 "Funnel Display",sans-serif;color:var(--fire);max-width:27ch;text-wrap:pretty}
   .tx p{max-width:47ch}
   .tx ul{list-style:none;padding:0;display:grid;gap:10px;max-width:47ch}
   li,dd{text-wrap:pretty}h2{text-wrap:balance}.tx p a{white-space:nowrap}
-  b{font-weight:650;color:#fff}
-  dl{display:grid;gap:12px}dt{font-weight:650;color:#fff}dd{max-width:47ch}
+  b{font-weight:650;color:var(--head)}
+  dl{display:grid;gap:12px}dt{font-weight:650;color:var(--head)}dd{max-width:47ch}
   #terminal h2{font-size:clamp(36px,3.9vw,70px);line-height:1}
   .term,.tries{pointer-events:auto;max-width:600px;width:100%}
   .off .term,.off .tries{pointer-events:none}
-  .term{border:1px solid #57307d;border-radius:14px;background:rgb(16 9 44/.88);font:400 15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transition:border-color .2s}
+  .term{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);font:400 15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transition:border-color .2s}
   .term:focus-within{border-color:var(--amber)}
-  .out{height:clamp(150px,31vh,300px);overflow-y:auto;padding:16px 18px;scrollbar-width:thin;scrollbar-color:#57307d transparent}
+  .out{height:clamp(150px,31vh,300px);overflow-y:auto;padding:16px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .tx .out p{max-width:none;overflow-wrap:anywhere}
-  .out .in{color:#fff;margin-top:10px}.out .in::before{content:"> ";color:var(--rose)}.out .in:first-child{margin-top:0}
+  .out .in{color:var(--head);margin-top:10px}.out .in::before{content:"> ";color:var(--rose)}.out .in:first-child{margin-top:0}
   .out .no{color:var(--amber)}
   .out .two{display:grid;grid-template-columns:16ch 1fr;gap:0 12px}
   .term button{all:unset;cursor:pointer;color:var(--fire);text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:.24em}
   .term button:hover{color:var(--amber)}.term button:focus-visible{outline:2px solid var(--fire);outline-offset:2px;border-radius:2px}
-  .ask{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid #57307d;cursor:text}.ask span{color:var(--rose)}
-  .ask input{all:unset;flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;caret-color:var(--fire)}.ask input::placeholder{color:#a093c0}
+  .ask{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid var(--line);cursor:text}.ask span{color:var(--rose)}
+  .ask input{all:unset;flex:1;min-width:0;font:inherit;font-size:16px;color:var(--head);caret-color:var(--fire)}.ask input::placeholder{color:var(--dim)}
   .tries{display:flex;flex-wrap:wrap;gap:8px}
-  .tries button{font:500 16px/1 "Funnel Sans",sans-serif;color:var(--text);background:rgb(59 15 112/.55);border:0;border-radius:8px;padding:11px 14px;cursor:pointer}.tries button:hover{background:var(--mag);color:#fff}
+  .tries button{font:500 16px/1 "Funnel Sans",sans-serif;color:var(--text);background:color-mix(in srgb,var(--violet) 55%,transparent);border:0;border-radius:8px;padding:11px 14px;cursor:pointer}.tries button:hover{background:var(--mag);color:#fff}
   .plain #terminal .cue,.plain .tries .three{display:none}
   #upfront h2{font-size:clamp(36px,3.9vw,70px);line-height:1}#upfront dl div{pointer-events:auto}#upfront dt{transition:color .3s}#upfront .lit dt{color:var(--fire)}.off dl div{pointer-events:none!important}
   .mail{font:500 clamp(21px,2vw,31px)/1.2 "Funnel Display",sans-serif;overflow-wrap:anywhere;width:fit-content}
@@ -90,7 +100,7 @@
     #steganography .tx::before{height:49%}#steganography h2{font-size:min(8.8vw,40px)}
     #skills .tx::before{height:74%}#skills dl{gap:8px;font-size:16px}#skills h2,#upfront h2{font-size:32px}#upfront .tx::before{height:70%}#terminal .tx::before{height:58%}#terminal h2{font-size:32px}#terminal .big{font-size:19px}.term{font-size:13px}.out{height:21vh;padding:12px 14px}.ask{padding:10px 14px}.out .two{gap:0 8px}#upfront dl{gap:9px;font-size:16px}
   }
-  @media (max-width:860px) and (max-height:740px){section:not(#x) .tx::before{height:86%;background:linear-gradient(transparent,rgb(10 6 32/.94) 22%)}.tx{gap:9px}.tx ul{gap:7px}.tx p,section:not(#top) li{font-size:16px}.tx .big{font-size:19px}h2{font-size:34px}}
+  @media (max-width:860px) and (max-height:740px){section:not(#x) .tx::before{height:86%;background:linear-gradient(transparent,color-mix(in srgb,var(--rest) 94%,transparent) 22%)}.tx{gap:9px}.tx ul{gap:7px}.tx p,section:not(#top) li{font-size:16px}.tx .big{font-size:19px}h2{font-size:34px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   .plain #gl,.plain .cue{display:none}
   .plain section,.plain section:last-of-type{height:auto}
@@ -99,12 +109,33 @@
   .plain #top .lobes{position:static;display:grid}.plain .lobes li,.plain .lobes a{position:static;transform:none;opacity:1!important;pointer-events:auto}.plain .lobes a{padding:0}.plain .lobes small{display:inline;margin-left:.4em}.plain .lobes li::before,.plain .lobes li::after{display:none}
   .plain .tx::before{display:none}
   .plain nav{position:absolute}
+  nav{align-items:center}
+  .inks{position:relative;margin-right:-10px}
+  .inks>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:6px 10px;margin:-6px 0;border-radius:8px}
+  .inks>button:hover,.inks>button[aria-expanded=true]{color:var(--head);background:color-mix(in srgb,var(--violet) 55%,transparent)}
+  .inks>button i,.inks label i{flex:none;border-radius:4px;background:linear-gradient(90deg,var(--s))}
+  .inks>button i{width:22px;height:14px;--s:var(--violet),var(--rose),var(--fire)}
+  .inks>button:focus-visible,.inks input:focus-visible+i{outline:2px solid var(--fire);outline-offset:3px}
+  .inks fieldset{position:absolute;top:calc(100% + 14px);right:10px;min-width:232px;margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .inks label{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .inks label:hover{color:var(--head)}.inks label:has(:checked){background:var(--violet);color:var(--head)}
+  .inks label i{width:46px;height:16px}.inks input{position:absolute;opacity:0;width:1px;height:1px}
+  @media (max-width:860px){.inks>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.inks{margin-left:-6px}}
+  @media (max-width:420px){nav{gap:14px}}
+  @media (max-width:350px){nav{gap:10px;font-size:16px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-<nav aria-label="Sections"><a href="#neuroforge">Work</a><a href="#skills">Services</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+<nav aria-label="Sections"><a href="#neuroforge">Work</a><a href="#skills">Services</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><div class="inks" hidden><button type="button" aria-expanded="false" aria-controls="inks"><i></i><span>Colours</span></button><fieldset id="inks" aria-label="Colours" hidden></fieldset></div></nav>
+<script>
+(()=>{const box=document.querySelector('.inks'),btn=box.querySelector('button'),list=document.getElementById('inks');box.hidden=false;
+for(const id in ink.all){const l=document.createElement('label'),r=document.createElement('input'),i=document.createElement('i');r.type='radio';r.name='ink';r.value=id;i.style.setProperty('--s',ink.all[id].ramp.join());l.append(r,i,ink.all[id].name);list.append(l);r.onchange=()=>ink.set(id)}
+const show=()=>{list.querySelector(`[value=${ink.now}]`).checked=true},open=on=>{list.hidden=!on;btn.setAttribute('aria-expanded',on)};show();addEventListener('ink',show);
+btn.onclick=()=>open(list.hidden);addEventListener('pointerdown',e=>{if(!box.contains(e.target))open(false)});box.addEventListener('focusout',e=>{if(e.relatedTarget&&!box.contains(e.relatedTarget))open(false)});
+box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false);btn.focus()}})})();
+</script>
 <main>
   <section id="top"><div class="tx">
     <h1>Vivaan Veer Mahatha</h1>
@@ -230,19 +261,20 @@
   const row=(a,b,cmd)=>{const p=document.createElement('p'),l=document.createElement('span'),r=document.createElement('span');p.className='two';fill(l,a);r.textContent=b;p.append(l,r);out.append(p);if(cmd)l.querySelector('button').dataset.run=cmd};
   const N=()=>document.documentElement.classList.contains('plain')?null:window.neurons,big=t=>N()&&N().say(t);
   const cmds={
-    help(){row('{projects}','see what I have built');row('{open lucifer}','go to a project, by name or number');row('{services}','what I can build for you');if(N()){row('{say hello}','the neurons write your words');row('{show}','turn the neurons into something')}say('Also {whoami}, {contact}, {resume}, {github}, {linkedin} and {clear}.');big('help')},
+    help(){row('{projects}','see what I have built');row('{open lucifer}','go to a project, by name or number');row('{services}','what I can build for you');if(N()){row('{say hello}','the neurons write your words');row('{show}','turn the neurons into something')}row('{theme}','change the colours');say('Also {whoami}, {contact}, {resume}, {github}, {linkedin} and {clear}.');big('help')},
     whoami(){say('Vivaan Veer Mahatha, freelance full-stack and machine learning developer in New Delhi.');say('I build websites, AI tools and machine learning models. Try {projects} or {contact}.');big('Hi, I’m Vivaan')},
     projects(){work.forEach((w,i)=>row(`{${i+1}. ${w[1].replace(' tool','')}}`,w[2],'open '+(i+1)));big('6 projects')},
     open(q){const k=flat(q),w=work[parseInt(q,10)-1]||(k&&work.find(w=>k.length>2?flat(w[1]).includes(k):flat(w[1]).startsWith(k)));if(!w)return say(q?`I have no project called "${q}". Try {projects}.`:'Which one? Try {projects} for the list.','no');say(`Going to ${w[1]}.`);go(w[0])},
     services(){document.querySelectorAll('#skills dt').forEach(d=>d.textContent==='Background'||say(d.textContent));say('Have something in mind? {contact}');big('What do you need?')},
     say(q){if(!q)return say('Say what? For example, say hello.','no');if(!N())return say(q);big(q);say('The neurons are on it.')},
     show(q){const k=also[flat(q)]||flat(q);if(!q)return say('I can show {brain}, {network}, {laptop}, {map}, {dress}, {hand}, {photo}, {hills}, {cards} or {neurons}.');if(!shapes[k])return say(`I can’t turn into "${q}". Type {show} for the ones I know.`,'no');if(!N())return say('The 3D is off on this device, so there is nothing to rewire.','no');N().show(shapes[k]);say(k==='brain'?'There it is. Drag it to turn it.':k==='hand'&&matchMedia('(hover:hover)').matches?'There it is. It follows your pointer.':'There it is.');say('Type {clear} to get the screen back.')},
+    theme(q){const k=flat(q),w={light:'paper',white:'paper',dark:'copper',graphite:'copper',midnight:'blue',pine:'green'}[k]||k,all=Object.keys(ink.all);if(!q){all.forEach(i=>row(`{theme ${i}}`,ink.all[i].name));return big('Theme')}if(!ink.set(w))return say(`I have no theme called "${q}". Try {theme} for the list.`,'no');say(`Now in ${ink.all[w].name.toLowerCase()}.`);big(w)},
     contact(){say('Going to Contact.');go('contact')},hire(){cmds.contact()},email(){cmds.contact()},
     resume(){$('a[download]').click();say('Downloading my resume.');big('Resume')},
     github(){window.open('https://github.com/Luciii-v','_blank','noopener');say('Opening GitHub.')},linkedin(){window.open('https://www.linkedin.com/in/vivaan-veer-mahatha','_blank','noopener');say('Opening LinkedIn.')},
     sudo(){say('Permission denied. Even I don’t have root on this one.','no');big('Nope')},
     clear(){out.textContent='';N()&&N().type('')}};
-  cmds.skills=cmds.services;cmds.ls=cmds.projects;cmds.hi=cmds.hello=()=>{say('Hello. Type {help} to see what I can do.');big('Hello')};cmds.hey=cmds.hi;
+  cmds.skills=cmds.services;cmds.colours=cmds.colors=cmds.color=cmds.colour=cmds.themes=cmds.theme;cmds.ls=cmds.projects;cmds.hi=cmds.hello=()=>{say('Hello. Type {help} to see what I can do.');big('Hello')};cmds.hey=cmds.hi;
   function run(raw){const t=raw.replace(/[{}]/g,'').trim();if(!t)return;past.push(t);at=past.length;const cut=t.search(/\s/),c=(cut<0?t:t.slice(0,cut)).toLowerCase(),rest=cut<0?'':t.slice(cut).trim(),k=flat(t);
     const from=say('','in');from.textContent=t;N()&&N().type(t);
     try{if(Object.hasOwn(cmds,c))cmds[c](rest);else if(Object.hasOwn(shapes,also[k]||k))cmds.show(k);else if(k.length>2&&work.some(w=>flat(w[1]).startsWith(k)))cmds.open(t);else{say(`I don’t know "${t}". Try {help}.`,'no');big('?')}}catch(e){console.warn(e);say('That one didn’t work. Try {help}.','no')}
@@ -268,23 +300,22 @@ const cl=x=>x<0?0:x>1?1:x, ss=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)}, mix=(a,
 
 /* ---------- drawing: neurons, their glow, and the synapses between them ---------- */
 const canvas=document.getElementById('gl'), R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-R.outputColorSpace=THREE.LinearSRGBColorSpace; R.setClearColor(new THREE.Color().setRGB(10/255,6/255,32/255,THREE.LinearSRGBColorSpace),1);
+R.outputColorSpace=THREE.LinearSRGBColorSpace; 
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,1,700);
-const U={uPx:{value:1},uD:{value:80},uT:{value:0},uRes:{value:new THREE.Vector2()},uW:{value:1.5},uG:{value:1}};
-const MAGMA=`vec3 magma(float t){t=clamp(t,0.,1.);
- return vec3(-.002136,-.00075,-.005386)+t*(vec3(.25166,.677523,2.494027)+t*(vec3(8.353717,-3.57772,.314468)+t*(vec3(-27.668733,14.264731,-13.649213)+t*(vec3(52.17614,-27.943606,12.944169)+t*(vec3(-50.768525,29.046583,4.234153)+t*vec3(18.655705,-11.489774,-5.601962))))));}
+const U={uPx:{value:1},uD:{value:80},uT:{value:0},uRes:{value:new THREE.Vector2()},uW:{value:1.5},uG:{value:1},uP:{value:Array.from({length:6},()=>new THREE.Vector3())},uInk:{value:0}};
+const SCALE=`uniform vec3 uP[6];uniform float uInk;vec3 scale(float t){float x=clamp(t,0.,1.)*5.;int i=int(min(4.,floor(x)));return mix(uP[i],uP[i+1],x-float(i));}
  uniform float uD; float haze(float d){return clamp(1.12-smoothstep(uD-16.,uD+58.,d)*.92,0.,1.);}`;
 const pos=new Float32Array(N*3), dat=new Float32Array(N*3);
 const pg=new THREE.BufferGeometry(); const aP=new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage), aD=new THREE.BufferAttribute(dat,3).setUsage(THREE.DynamicDrawUsage);
 pg.setAttribute('position',aP); pg.setAttribute('dat',aD);
 const cell=new THREE.Points(pg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:true,
   vertexShader:`attribute vec3 dat;uniform float uPx;varying vec3 vD;varying float vZ;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vZ=-m.z;vD=dat;gl_Position=projectionMatrix*m;vec4 f=projectionMatrix*vec4(m.xy,m.z+dat.x*.5,1.);gl_Position.z=f.z/f.w*gl_Position.w;gl_PointSize=clamp(dat.x*uPx/max(vZ,1.),0.,160.);}`,
-  fragmentShader:MAGMA+`varying vec3 vD;varying float vZ;void main(){if(vD.z<.02||vD.x<.02)discard;vec2 p=gl_PointCoord*2.-1.;p.y=-p.y;float r=dot(p,p);if(r>1.)discard;
+  fragmentShader:SCALE+`varying vec3 vD;varying float vZ;void main(){if(vD.z<.02||vD.x<.02)discard;vec2 p=gl_PointCoord*2.-1.;p.y=-p.y;float r=dot(p,p);if(r>1.)discard;
    vec3 n=vec3(p,sqrt(1.-r));float l=.5+.6*max(dot(n,normalize(vec3(-.45,.6,.66))),0.);float h=haze(vZ);
-   vec3 c=magma(vD.y)*l+magma(min(1.,vD.y+.35))*pow(n.z,5.)*.42;gl_FragColor=vec4(mix(vec3(.039,.0235,.1255),c,h*vD.z),smoothstep(1.,.72,r));}`}));
+   vec3 c=uInk>.5?1.-(1.-scale(vD.y))*(1.3-l*.5)+(1.-scale(min(1.,vD.y+.35)))*pow(n.z,5.)*.3:scale(vD.y)*l+scale(min(1.,vD.y+.35))*pow(n.z,5.)*.42;gl_FragColor=vec4(mix(uP[0],clamp(c,0.,1.),h*vD.z),smoothstep(1.,.72,r));}`}));
 const glow=new THREE.Points(pg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor,
   vertexShader:`attribute vec3 dat;uniform float uPx;varying float vA,vV,vZ;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vZ=-m.z;vA=dat.y;vV=dat.z;gl_Position=projectionMatrix*m;gl_PointSize=dat.y<.45?0.:clamp((dat.x*.7+.2)*(3.+4.5*dat.y)*uPx/max(vZ,1.),0.,240.);}`,
-  fragmentShader:MAGMA+`uniform float uG;varying float vA,vV,vZ;void main(){float r=length(gl_PointCoord*2.-1.);if(r>1.||vA<.45)discard;float g=pow(1.-r,2.6)*smoothstep(.45,1.,vA)*.34*uG*vV*haze(vZ);gl_FragColor=vec4(magma(vA*.74)*g,1.);}`}));
+  fragmentShader:SCALE+`uniform float uG;varying float vA,vV,vZ;void main(){float r=length(gl_PointCoord*2.-1.);if(r>1.||vA<.45)discard;float g=pow(1.-r,2.6)*smoothstep(.45,1.,vA)*.34*uG*vV*haze(vZ);gl_FragColor=vec4((uInk>.5?1.-scale(vA*.74):scale(vA*.74))*g,1.);}`}));
 const EC=EMAX*2, eA=new Float32Array(EC*3), eB=new Float32Array(EC*3), eC=new Float32Array(EC*4);
 const lg=new THREE.InstancedBufferGeometry(); lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,-1,0,1,-1,0,1,1,0,0,1,0]),3)); lg.setIndex([0,1,2,0,2,3]);
 const iA=new THREE.InstancedBufferAttribute(eA,3).setUsage(THREE.DynamicDrawUsage), iB=new THREE.InstancedBufferAttribute(eB,3).setUsage(THREE.DynamicDrawUsage), iC=new THREE.InstancedBufferAttribute(eC,4).setUsage(THREE.DynamicDrawUsage);
@@ -294,9 +325,14 @@ const wire=new THREE.Mesh(lg,new THREE.ShaderMaterial({uniforms:U,transparent:tr
    vec4 ca=projectionMatrix*ma,cb=projectionMatrix*mb;vec2 na=ca.xy/ca.w,nb=cb.xy/cb.w,d=(nb-na)*uRes;float ln=length(d);d=ln>.001?d/ln:vec2(1.,0.);
    vec4 q=mix(ca,cb,position.x);q.xy+=vec2(-d.y,d.x)*position.y*uW/uRes*2.*q.w;gl_Position=(ca.w<1.||cb.w<1.)?vec4(2.,2.,2.,1.):q;
    vS=position.y;vL=position.x;vA=mix(c.x,c.y,position.x);vK=c.z;vP=c.w;vZ=mix(-ma.z,-mb.z,position.x);}`,
-  fragmentShader:MAGMA+`uniform float uT;varying float vS,vL,vA,vK,vP,vZ;void main(){float w=1.-vS*vS;float on=step(.84,fract(vP*37.7));float h=fract(uT*(.35+.5*fract(vP*7.3))+vP*9.);
-   float s=on*exp(-pow((vL-h)*7.,2.));vec3 c=magma(min(1.,vA*.95+.08+s*.55));gl_FragColor=vec4(c*w*(vK+s*.75*min(1.,vK*4.))*haze(vZ),1.);}`}));
+  fragmentShader:SCALE+`uniform float uT;varying float vS,vL,vA,vK,vP,vZ;void main(){float w=1.-vS*vS;float on=step(.84,fract(vP*37.7));float h=fract(uT*(.35+.5*fract(vP*7.3))+vP*9.);
+   float s=on*exp(-pow((vL-h)*7.,2.));vec3 c=scale(min(1.,vA*.95+.08+s*.55));if(uInk>.5)c=1.-c;gl_FragColor=vec4(c*w*(vK+s*.75*min(1.,vK*4.))*haze(vZ),1.);}`}));
 wire.frustumCulled=cell.frustumCulled=glow.frustumCulled=false; cell.renderOrder=0;wire.renderOrder=1;glow.renderOrder=2; scene.add(cell,wire,glow);
+wire.material.blending=THREE.CustomBlending;wire.material.blendSrc=THREE.SrcAlphaFactor;wire.material.blendDst=THREE.OneFactor;
+for(const m of [wire.material,glow.material]){m.blendEquationAlpha=THREE.AddEquation;m.blendSrcAlpha=THREE.ZeroFactor;m.blendDstAlpha=THREE.OneFactor}
+function dye(){const r=ink.all[ink.now].ramp.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)),paper=ink.now==='paper';r.forEach((c,i)=>U.uP.value[i].set(...c));U.uInk.value=paper?1:0;
+  wire.material.blendEquation=paper?THREE.ReverseSubtractEquation:THREE.AddEquation;glow.material.blendSrc=paper?THREE.ZeroFactor:THREE.OneFactor;R.setClearColor(new THREE.Color().setRGB(...r[0],THREE.LinearSRGBColorSpace),1)}
+dye();addEventListener('ink',dye);
 
 /* ---------- building blocks for the shapes ---------- */
 function knn(P,k,maxD,ok){ /* join each point to its nearest neighbours */
@@ -441,11 +477,11 @@ let rev=0,warm=3; const PIC={value:0},PQ={value:0},PS={value:new THREE.Vector2(1
     live(s,t,o){if(s.free)return;const q=t%12,on=onAt(q,s.u);o.s=mix(s.s,s.fs,rev);o.a=mix(s.a,s.fa,rev);if(s.w){o.a=mix(o.a,1,on);o.p.z+=2.2*on}else o.a*=1-s.k*on;o.a+=scan(q,s.u)*.35}});
   const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));pgeo.setAttribute('from',new THREE.Float32BufferAttribute(fs,3));pgeo.setAttribute('d',new THREE.Float32BufferAttribute(fd,4));
   pic=new THREE.Points(pgeo,new THREE.ShaderMaterial({uniforms:{...U,uRev:PIC,uQ:PQ,uS:PS},transparent:true,depthWrite:true,fragmentShader:cell.material.fragmentShader,
-    vertexShader:`attribute vec3 from;attribute vec4 d;uniform float uPx,uRev,uQ;uniform vec2 uS;varying vec3 vD;varying float vZ;
+    vertexShader:`uniform float uInk;attribute vec3 from;attribute vec4 d;uniform float uPx,uRev,uQ;uniform vec2 uS;varying vec3 vD;varying float vZ;
      float q5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
      void main(){float t=d.y*1.5,on=uQ<0.?0.:q5((uQ-5.-t)/.8)-q5((uQ-8.6-t)/.8),sc=uQ<0.?0.:exp(-pow((t+5.-uQ)/.08,2.))+exp(-pow((t+8.6-uQ)/.08,2.));
       float a=d.z>.5?mix(d.x,1.,on):d.x*(1.-from.z*on);vec3 p=vec3(mix(from.xy,position.xy,uRev),d.z*2.2*on);p=vec3(p.x*uS.x+p.z*uS.y,p.y,p.z*uS.x-p.x*uS.y);
-      vec4 m=modelViewMatrix*vec4(p,1.);vZ=-m.z;float s=d.w*uRev;vD=vec3(s,min(1.,a+sc*.35),1.);gl_Position=projectionMatrix*m;vec4 f=projectionMatrix*vec4(m.xy,m.z+s*.5,1.);gl_Position.z=f.z/f.w*gl_Position.w;float px=s*uPx/max(vZ,1.);gl_PointSize=px*(1.+.4*(1.-smoothstep(3.2,6.5,px)));}`}));
+      vec4 m=modelViewMatrix*vec4(p,1.);vZ=-m.z;float s=d.w*uRev;vD=vec3(s,mix(min(1.,a+sc*.35),1.-min(1.,a),uInk),1.);gl_Position=projectionMatrix*m;vec4 f=projectionMatrix*vec4(m.xy,m.z+s*.5,1.);gl_Position.z=f.z/f.w*gl_Position.w;float px=s*uPx/max(vZ,1.);gl_PointSize=px*(1.+.4*(1.-smoothstep(3.2,6.5,px)));}`}));
   pic.frustumCulled=false;scene.add(pic);
 }
 /* ---------- Services: a loss landscape, with real gradient descent running on it ---------- */
@@ -536,7 +572,7 @@ const SCR={nx:small?52:72,ny:small?40:50,text:'',ask:true,caret:null,idle:!still
   const Z=6,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=nx*Z;c.height=ny*Z;
   /* the largest size at which the words fit; if even the smallest is too long, the start scrolls off */
   SCR.write=()=>{const pad=5,w=nx-pad*2,h=ny-pad*2,m=q=>g.measureText(q).width/Z;let words=((SCR.ask?'> ':'')+SCR.text).split(/(?<= )/),rows=[],size=0;
-    for(size=SCR.ask?17:small?22:26;;size--){g.font=`700 ${size*Z}px "Funnel Display", sans-serif`;rows=[''];for(let q of words){if(rows.at(-1)&&m((rows.at(-1)+q).trimEnd())>w)rows.push('');for(const ch of q){if(rows.at(-1).trim()&&m(rows.at(-1)+ch)>w&&ch!==' ')rows.push('');rows[rows.length-1]+=ch}}if(rows.length*size*1.02<=h||size<=9)break}
+    for(size=SCR.ask?17:small?22:26;;size--){g.font=`700 ${size*Z}px "Funnel Display", sans-serif`;rows=[''];for(let q of words){if(rows.at(-1)&&m((rows.at(-1)+q).trimEnd())>w)rows.push('');for(const ch of q){if(rows.at(-1).trim()&&m(rows.at(-1)+ch)>w&&ch!==' ')rows.push('');rows[rows.length-1]+=ch}}if(rows.length*size*1.02<=h&&words.every(q=>m(q.trimEnd())<=w)||size<=9)break}
     const lh=size*1.02,fit=Math.max(1,Math.floor(h/lh));rows=rows.slice(-fit);g.clearRect(0,0,c.width,c.height);g.fillStyle='#fff';const top=SCR.ask?pad:(ny-rows.length*lh)/2;let ex=pad,ey=top;
     rows.forEach((q,i)=>{const x=SCR.ask?pad:(nx-m(q.trimEnd()))/2;g.fillText(q,x*Z,(top+i*lh+size*.8)*Z);ex=x+m(q);ey=top+i*lh});
     SCR.caret=SCR.ask?[Math.min(nx-4,ex+1),ey+size*.1,Math.min(nx-1,ex+1+size*.42),ey+size*.84]:null;
