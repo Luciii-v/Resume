@@ -179,10 +179,10 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
   </div></section>
   <section id="mouleeta"><div class="tx">
     <h2>Mouleeta</h2>
-    <p class="big">A cinematic online store for a sustainable fashion brand, live now.</p>
+    <p class="big">The online store of a women’s clothing brand, live now.</p>
     <ul>
       <li><b>100 out of 100</b> for both SEO and best practices in Google Lighthouse.</li>
-      <li><b>23 page types</b>, from the lookbook to checkout and order tracking.</li>
+      <li><b>27 page types</b>, from the dress collection to checkout, tracking and returns.</li>
       <li><b>3 ways to sign in:</b> Google, an email code or a text message.</li>
     </ul>
     <p>Next.js, React, TypeScript, Tailwind CSS, Firebase and Shopify. <a href="https://www.mouleeta.shop/">Visit the store</a> or see <a href="https://github.com/Luciii-v/Mouleeta">Mouleeta on GitHub</a></p>
@@ -254,7 +254,7 @@ box.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){open(false
 /* The terminal. It talks to the neurons through window.neurons, and still works when the 3D is off */
 (()=>{
   const $=q=>document.querySelector(q),sec=$('#terminal'),form=$('.term'),out=$('.out'),input=$('.ask input'),past=[];let at=0;sec.hidden=false;
-  const work=[['neuroforge','NeuroForge','designs neural networks'],['lace','L.A.C.E','runs your Mac by voice'],['devbook','DevBook','maps a codebase'],['mouleeta','Mouleeta','online fashion store'],['aircanvas','Air Canvas AI','draws with your hand'],['steganography','Steganography tool','hides messages in photos']];
+  const work=[['neuroforge','NeuroForge','designs neural networks'],['lace','L.A.C.E','runs your Mac by voice'],['devbook','DevBook','maps a codebase'],['mouleeta','Mouleeta','women’s clothing store'],['aircanvas','Air Canvas AI','draws with your hand'],['steganography','Steganography tool','hides messages in photos']];
   const shapes={brain:'top',network:'neuroforge',laptop:'lace',map:'devbook',dress:'mouleeta',hand:'aircanvas',photo:'steganography',hills:'skills',cards:'upfront',neurons:'contact'},also={me:'photo',vivaan:'photo',face:'photo',portrait:'photo',store:'dress',mac:'laptop',ai:'network'};
   const flat=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),go=id=>{input.blur();$('#'+id).scrollIntoView()};
   /* text only, never HTML, so nothing a visitor types can run. {like this} becomes a command to press */
