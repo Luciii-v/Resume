@@ -1,1562 +1,665 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="plain">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Developer — Vivaan Veer Mahatha</title>
-<meta name="description" content="Vivaan Veer Mahatha — full-stack and machine learning developer. NeuroForge, DevBook, Mouleeta and other projects, benchmarked and reproducible.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivaan Veer Mahatha, freelance full-stack and machine learning developer</title>
+<meta name="description" content="Vivaan Veer Mahatha is a freelance full-stack and machine learning developer. Work includes NeuroForge, Lucifer, DevBook, the Mouleeta store and Air Canvas AI.">
+<meta property="og:title" content="Vivaan Veer Mahatha">
+<meta property="og:description" content="Freelance full-stack and machine learning developer. Scroll, and the neurons rewire themselves into each project.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0620">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0620'/%3E%3Cpath d='M7 8l9 16 9-16' fill='none' stroke='%23de4968' stroke-width='2.5'/%3E%3Cg fill='%23fcfdbf'%3E%3Ccircle cx='7' cy='8' r='3.6'/%3E%3Ccircle cx='25' cy='8' r='3.6'/%3E%3Ccircle cx='16' cy='24' r='4.4'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* "plain" is the readable version without 3D. It stays on with no JavaScript, and comes back if the 3D fails or takes too long */
+(h=>{h.remove('plain');const on=()=>h.add('plain'),late=()=>document.hidden?document.addEventListener('visibilitychange',()=>{if(no3d)no3d=setTimeout(late,7000)},{once:true}):on();window.no3d=setTimeout(late,7000);addEventListener('error',on)})(document.documentElement.classList)
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --pad-x: clamp(20px, 6.95vw, 120px);
-    --bg-rgb: 0,0,0; --fg-rgb: 255,255,255;
-    --bg: rgb(var(--bg-rgb)); --fg: rgb(var(--fg-rgb));
-    color-scheme: dark;
+  /* the page uses the magma scale, the one heatmaps use: dark is resting, bright is firing */
+  :root{--rest:#0a0620;--violet:#3b0f70;--mag:#8c2981;--rose:#de4968;--amber:#fe9f6d;--fire:#fcfdbf;--text:#e6dcf3;--edge:clamp(20px,5vw,84px)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--rest)}
+  body{margin:0;color:var(--text);font:400 clamp(17px,1.2vw,19px)/1.55 "Funnel Sans",sans-serif}
+  h1,h2,p,ul,dl,dd{margin:0}
+  a{color:var(--fire);text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-color:var(--rose)}
+  a:hover{color:var(--amber);text-decoration-color:currentColor}
+  :focus-visible{outline:2px solid var(--fire);outline-offset:4px;border-radius:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  nav{position:fixed;z-index:3;top:0;right:0;padding:clamp(16px,2.6vh,28px) var(--edge);display:flex;gap:clamp(16px,2vw,32px);font-weight:500}
+  nav a{text-decoration:none;color:var(--text)}
+  main{position:relative;z-index:2;pointer-events:none}
+  main a{pointer-events:auto}
+  .off a{pointer-events:none}
+  section{height:180svh}
+  section:last-of-type{height:100svh}
+  .tx{position:sticky;top:0;height:100svh;padding:88px var(--edge) 48px;display:flex;flex-direction:column;justify-content:center;gap:18px;width:min(44vw,720px)}
+  /* opening: a real brain, with each project on the part that does its job */
+  #gl{touch-action:pan-y}#gl.can{cursor:grab}#gl.has{cursor:grabbing}
+  #top .tx{width:100%;justify-content:flex-end;gap:14px;padding-bottom:clamp(26px,4.6vh,52px)}
+  h1{font:700 clamp(46px,min(7.2vw,13.4vh),136px)/.86 "Funnel Display",sans-serif;letter-spacing:-.045em;color:#fff;max-width:6em}
+  #top .foot{max-width:43ch}
+  .lobes{position:absolute;inset:0;overflow:clip;pointer-events:none}
+  #top .lobes{display:block;max-width:none}
+  .lobes li{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+  /* a pin: a dot on the brain, a line, and the name at the end of it */
+  .lobes li::before{content:"";position:absolute;left:0;top:-.5px;width:var(--len,0);height:1px;background:linear-gradient(90deg,var(--fire),var(--rose));transform-origin:0 50%;transform:rotate(var(--ang,0deg))}
+  .lobes li::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--fire)}
+  .lobes a{position:absolute;z-index:1;left:var(--x,0);top:var(--y,0);transform:translate(-50%,-50%);padding:7px 12px 8px;border-radius:7px;background:rgb(10 6 32/.86);color:#fff;text-decoration:none;white-space:nowrap;font:600 clamp(17px,1.3vw,21px)/1.15 "Funnel Display",sans-serif;transition:color .3s}
+  .lobes small{display:block;font:400 15px/1.2 "Funnel Sans",sans-serif;color:var(--text)}
+  .lobes a:hover,.lobes .lit a{color:var(--fire)}
+  h2{font:600 clamp(42px,5.1vw,90px)/.98 "Funnel Display",sans-serif;letter-spacing:-.035em;color:#fff}
+  .big{font:400 clamp(21px,1.85vw,29px)/1.3 "Funnel Display",sans-serif;color:var(--fire);max-width:27ch;text-wrap:pretty}
+  .tx p{max-width:47ch}
+  .tx ul{list-style:none;padding:0;display:grid;gap:10px;max-width:47ch}
+  li,dd{text-wrap:pretty}h2{text-wrap:balance}.tx p a{white-space:nowrap}
+  b{font-weight:650;color:#fff}
+  dl{display:grid;gap:12px}dt{font-weight:650;color:#fff}dd{max-width:47ch}
+  #terminal h2{font-size:clamp(36px,3.9vw,70px);line-height:1}
+  .term,.tries{pointer-events:auto;max-width:600px;width:100%}
+  .off .term,.off .tries{pointer-events:none}
+  .term{border:1px solid #57307d;border-radius:14px;background:rgb(16 9 44/.88);font:400 15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;transition:border-color .2s}
+  .term:focus-within{border-color:var(--amber)}
+  .out{height:clamp(150px,31vh,300px);overflow-y:auto;padding:16px 18px;scrollbar-width:thin;scrollbar-color:#57307d transparent}
+  .tx .out p{max-width:none;overflow-wrap:anywhere}
+  .out .in{color:#fff;margin-top:10px}.out .in::before{content:"> ";color:var(--rose)}.out .in:first-child{margin-top:0}
+  .out .no{color:var(--amber)}
+  .out .two{display:grid;grid-template-columns:16ch 1fr;gap:0 12px}
+  .term button{all:unset;cursor:pointer;color:var(--fire);text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:.24em}
+  .term button:hover{color:var(--amber)}.term button:focus-visible{outline:2px solid var(--fire);outline-offset:2px;border-radius:2px}
+  .ask{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid #57307d;cursor:text}.ask span{color:var(--rose)}
+  .ask input{all:unset;flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;caret-color:var(--fire)}.ask input::placeholder{color:#a093c0}
+  .tries{display:flex;flex-wrap:wrap;gap:8px}
+  .tries button{font:500 16px/1 "Funnel Sans",sans-serif;color:var(--text);background:rgb(59 15 112/.55);border:0;border-radius:8px;padding:11px 14px;cursor:pointer}.tries button:hover{background:var(--mag);color:#fff}
+  .plain #terminal .cue,.plain .tries .three{display:none}
+  #upfront h2{font-size:clamp(36px,3.9vw,70px);line-height:1}#upfront dl div{pointer-events:auto}#upfront dt{transition:color .3s}#upfront .lit dt{color:var(--fire)}.off dl div{pointer-events:none!important}
+  .mail{font:500 clamp(21px,2vw,31px)/1.2 "Funnel Display",sans-serif;overflow-wrap:anywhere;width:fit-content}
+  @media (max-width:860px){
+    nav{left:0;right:auto}
+    .tx{width:100%;justify-content:flex-end;padding:0 20px 28px;gap:12px}
+    .tx>*{position:relative}
+    section:not(#top) .tx::before{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,var(--rest) 18%)}
+    #top .tx{width:100%;padding-bottom:24px}h1{font-size:54px}
+    #top .lobes{position:absolute}.lobes a{font-size:16px;padding:5px 9px 6px}.lobes small{font-size:14px}
+    h2{font-size:40px}
+    .mail{font-size:min(5.2vw,28px)}
+    #steganography .tx::before{height:49%}#steganography h2{font-size:min(8.8vw,40px)}
+    #skills .tx::before{height:74%}#skills dl{gap:8px;font-size:16px}#skills h2,#upfront h2{font-size:32px}#upfront .tx::before{height:70%}#terminal .tx::before{height:58%}#terminal h2{font-size:32px}#terminal .big{font-size:19px}.term{font-size:13px}.out{height:21vh;padding:12px 14px}.ask{padding:10px 14px}.out .two{gap:0 8px}#upfront dl{gap:9px;font-size:16px}
   }
-  :root[data-theme="light"]{
-    --bg-rgb: 255,255,255; --fg-rgb: 10,10,10;
-    color-scheme: light;
-  }
-  *{box-sizing:border-box;}
-  html{ scroll-behavior:smooth; }
-  html, body{ height:100%; margin:0; background:var(--bg); color:var(--fg); font-family:'Poppins',sans-serif; -webkit-font-smoothing:antialiased; transition:background .4s ease, color .4s ease; }
-  ::selection{ background:var(--fg); color:var(--bg); }
-  a{ color:inherit; }
-  :focus-visible{ outline:2px solid var(--fg); outline-offset:3px; border-radius:2px; }
-
-  /* ---------- film-grain overlay ---------- */
-  #grain{
-    position:fixed; inset:0; z-index:500; pointer-events:none;
-    opacity:.07; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    background-size:160px 160px;
-  }
-  #cursorGlow{
-    position:fixed; top:0; left:0; width:460px; height:460px; border-radius:50%;
-    background:rgba(var(--fg-rgb), .09); filter:blur(80px);
-    pointer-events:none; z-index:1; mix-blend-mode:screen;
-    transform:translate3d(-9999px,-9999px,0) translate(-50%,-50%);
-    opacity:0; transition:opacity .5s ease;
-    will-change:transform;
-  }
-  #cursorGlow.active{ opacity:1; }
-  [data-theme="light"] #cursorGlow{ mix-blend-mode:multiply; background:rgba(var(--fg-rgb), .06); }
-
-  /* ---------- opening intro ---------- */
-  .intro-curtain{ position:fixed; top:0; bottom:0; width:50%; background:var(--bg); z-index:998; transition:transform .9s cubic-bezier(.76,0,.24,1); will-change:transform; }
-  .intro-curtain--l{ left:0; }
-  .intro-curtain--r{ right:0; }
-  .intro-inner{ position:fixed; inset:0; z-index:999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:transparent; transition:opacity .5s ease, transform .9s cubic-bezier(.76,0,.24,1); pointer-events:none; }
-  .intro-cube{ position:relative; width:64px; height:64px; margin-bottom:10px; perspective:340px; }
-  .intro-cube-inner{ position:absolute; inset:0; transform-style:preserve-3d; transform:rotateX(-18deg) rotateY(32deg); }
-  .intro-face{ position:absolute; inset:0; border:1.5px solid var(--fg); border-radius:6px; background:rgba(var(--fg-rgb),.05); backface-visibility:hidden; will-change:transform,opacity; }
-  .intro-counter{ font-size:clamp(48px,8vw,96px); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; color:var(--fg); }
-  .intro-label{ font-size:12px; letter-spacing:.3em; text-transform:uppercase; opacity:.55; color:var(--fg); }
-  body.intro-done .intro-curtain--l{ transform:translateX(-100%); }
-  body.intro-done .intro-curtain--r{ transform:translateX(100%); }
-  body.intro-done .intro-inner{ opacity:0; transform:scale(1.06); }
-  body.intro-active{ overflow:hidden; height:100%; }
-
-  /* ---------- shared section chrome (continues the hero's numbered wayfinding) ---------- */
-  section.block{ position:relative; background:var(--bg); padding:clamp(80px,12vh,144px) var(--pad-x); overflow:hidden; }
-  .block-number{
-    position:absolute; top:clamp(24px,6vh,56px); right:var(--pad-x);
-    font-size:clamp(80px,13vw,200px); font-weight:700; line-height:1;
-    color:transparent; -webkit-text-stroke:1.5px rgba(var(--fg-rgb),.14);
-    user-select:none; pointer-events:none; z-index:0;
-  }
-  .block-inner{ position:relative; z-index:1; max-width:1280px; margin:0 auto; }
-  .block-label{ font-size:13px; letter-spacing:.2em; text-transform:uppercase; opacity:.55; margin-bottom:16px; }
-  .block-title{ font-size:clamp(32px,5vw,56px); font-weight:700; letter-spacing:-0.01em; margin:0 0 56px; }
-  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.in{ opacity:1; transform:none; }
-
-  /* ---------- work ---------- */
-  .project{ border-top:1px solid rgba(var(--fg-rgb),.18); padding:40px 24px; margin:0 -24px; border-radius:10px; display:grid; grid-template-columns:72px 1fr 240px; gap:32px; transition:background .25s ease, border-color .25s ease; }
-  .project:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
-  .project.open{ background:rgba(var(--fg-rgb),.03); border-top-color:rgba(var(--fg-rgb),.4); }
-  @media (max-width:860px){ .project{ grid-template-columns:1fr; gap:16px; } }
-  .project .pi{ font-size:14px; opacity:.5; padding-top:6px; }
-  .project h3{ font-size:clamp(22px,3vw,32px); font-weight:600; margin:0 0 6px; }
-  .project .meta{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.5; margin-bottom:16px; }
-  .project .result{ font-weight:500; margin-bottom:14px; }
-  .proj-toggle{
-    appearance:none; -webkit-appearance:none; background:none; border:none; cursor:pointer; padding:0 0 16px; margin:0;
-    display:flex; align-items:center; gap:8px; font:inherit; font-size:13px; font-weight:600; letter-spacing:.03em;
-    color:rgba(var(--fg-rgb),.75); text-align:left;
-  }
-  .proj-toggle:hover{ color:var(--fg); }
-  .proj-toggle-icon{ display:inline-block; width:16px; height:16px; line-height:14px; text-align:center; border:1px solid rgba(var(--fg-rgb),.4); border-radius:50%; font-size:13px; transition:transform .3s ease; flex:none; }
-  .proj-toggle[aria-expanded="true"] .proj-toggle-icon{ transform:rotate(135deg); }
-  .project ul{
-    list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; max-width:62ch;
-    max-height:0; opacity:0; overflow:hidden; transition:max-height .45s ease, opacity .3s ease;
-  }
-  .project.open ul{ max-height:600px; opacity:1; }
-  .project li{ font-size:15px; opacity:.85; padding-left:16px; position:relative; }
-  .project li::before{ content:'—'; position:absolute; left:0; opacity:.5; }
-  .project .side{ display:flex; flex-direction:column; gap:14px; }
-  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{ font-size:11px; border:1px solid rgba(var(--fg-rgb),.3); border-radius:999px; padding:5px 12px; opacity:.8; }
-  .gh{ font-size:13px; border-bottom:1px solid var(--fg); padding-bottom:2px; display:inline-block; width:fit-content; text-decoration:none; }
-  .gh:hover{ opacity:.7; }
-  .gh::after{ content:' ↗'; }
-  .gh-stats{ font-size:11px; opacity:.5; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
-
-  /* ---------- stats ---------- */
-  .stats-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
-  @media (max-width:760px){ .stats-grid{ grid-template-columns:1fr; gap:40px; } }
-  .stat-label{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.5; border-bottom:1px solid rgba(var(--fg-rgb),.2); padding-bottom:16px; margin-bottom:20px; }
-  .stat-value{ font-size:clamp(48px,6vw,88px); font-weight:700; line-height:1; letter-spacing:-0.02em; }
-  .stat-note{ font-size:13px; opacity:.5; margin-top:10px; max-width:32ch; }
-  .proof-line{ font-size:15px; opacity:.7; border-left:2px solid var(--fg); padding-left:18px; margin:-20px 0 48px; max-width:62ch; }
-
-  /* ---------- capabilities ---------- */
-  .cap-row{ display:grid; grid-template-columns:72px 1fr 2fr; gap:32px; border-top:1px solid rgba(var(--fg-rgb),.18); padding:32px 0; align-items:baseline; }
-  .cap-row:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
-  @media (max-width:760px){ .cap-row{ grid-template-columns:1fr; gap:10px; } }
-  .cap-row .ci{ font-size:13px; opacity:.5; }
-  .cap-row h3{ font-size:clamp(22px,2.6vw,30px); font-weight:600; margin:0; }
-  .cap-row p{ font-size:15px; opacity:.75; line-height:1.6; margin:0; max-width:60ch; }
-
-  /* ---------- faq ---------- */
-  .faq-item{ border-top:1px solid rgba(var(--fg-rgb),.18); }
-  .faq-item:last-child{ border-bottom:1px solid rgba(var(--fg-rgb),.18); }
-  .faq-item summary{ list-style:none; cursor:pointer; padding:26px 0; display:flex; align-items:center; justify-content:space-between; gap:24px; font-size:clamp(16px,1.8vw,19px); font-weight:500; }
-  .faq-item summary::-webkit-details-marker{ display:none; }
-  .faq-item summary .plus{ font-size:20px; font-weight:300; flex:none; transition:transform .25s ease; }
-  .faq-item[open] summary .plus{ transform:rotate(45deg); }
-  .faq-item .faq-body{ padding:0 0 28px; font-size:14.5px; line-height:1.7; opacity:.75; max-width:70ch; }
-
-  /* ---------- skills ---------- */
-  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
-  @media (max-width:700px){ .skills-grid{ grid-template-columns:1fr; } }
-  .skill-cat .cat-label{ font-size:12px; text-transform:uppercase; letter-spacing:.1em; opacity:.5; margin-bottom:14px; }
-  .skill-cat .items{ display:flex; flex-wrap:wrap; gap:10px; }
-  .skill-cat .items span{ font-size:13px; border:1px solid rgba(var(--fg-rgb),.3); padding:6px 14px; border-radius:999px; opacity:.85; }
-
-  /* ---------- education ---------- */
-  .edu-row{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; border-top:1px solid rgba(var(--fg-rgb),.18); border-bottom:1px solid rgba(var(--fg-rgb),.18); padding:36px 0; }
-  .edu-row + .edu-row{ border-top:none; }
-
-  .term{
-    border:1.5px solid rgba(var(--fg-rgb),.22); border-radius:12px; overflow:hidden;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
-    background:rgba(var(--fg-rgb),.025);
-  }
-  .term-bar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:12px 20px; border-bottom:1px solid rgba(var(--fg-rgb),.18);
-    font-size:12px; opacity:.6; letter-spacing:.02em;
-  }
-  .term-hint b{ font-weight:600; opacity:1; }
-  .term-body{
-    height:260px; overflow-y:auto; padding:20px; font-size:14px; line-height:1.7;
-    white-space:pre-wrap; word-break:break-word;
-  }
-  .term-body::-webkit-scrollbar{ width:8px; }
-  .term-body::-webkit-scrollbar-thumb{ background:rgba(var(--fg-rgb),.2); border-radius:8px; }
-  .term-line{ margin:0 0 4px; }
-  .term-line.cmd{ opacity:.85; }
-  .term-line.cmd::before{ content:'> '; opacity:.5; }
-  .term-line.err{ opacity:.6; font-style:italic; }
-  .term-inputrow{ display:flex; align-items:center; gap:10px; padding:14px 20px; border-top:1px solid rgba(var(--fg-rgb),.18); }
-  .term-prompt{ opacity:.5; font-size:14px; }
-  .term-input{
-    flex:1; background:transparent; border:none; outline:none; color:var(--fg);
-    font-family:inherit; font-size:14px; padding:4px 0;
-  }
-  .edu-row h3{ font-size:clamp(20px,2.6vw,28px); font-weight:600; margin:0; }
-  .edu-row .meta{ font-size:12px; opacity:.55; margin-top:8px; letter-spacing:.04em; }
-  .edu-row .grad{ font-size:13px; opacity:.85; text-align:right; white-space:nowrap; }
-
-  /* ---------- contact ---------- */
-  #contact .block-title{ font-size:clamp(40px,8vw,104px); margin-bottom:40px; }
-  .contact-links{ display:flex; flex-wrap:wrap; gap:40px; font-size:15px; align-items:center; }
-  .contact-links a{ text-decoration:none; border-bottom:1px solid rgba(var(--fg-rgb),.3); padding-bottom:4px; }
-  .contact-links a:hover{ border-color:var(--fg); }
-  .resume-btn{ appearance:none; background:transparent; font-family:inherit; color:var(--fg); border:1.5px solid var(--fg); border-radius:6px; padding:12px 20px; font-size:14px; font-weight:500; cursor:pointer; transition:background .25s,color .25s; }
-  .resume-btn:hover{ background:var(--fg); color:var(--bg); }
-  .resume-btn:disabled{ opacity:.4; cursor:default; }
-  footer.site-footer{ margin-top:72px; padding-top:24px; border-top:1px solid rgba(var(--fg-rgb),.18); display:flex; justify-content:space-between; font-size:12px; opacity:.5; flex-wrap:wrap; gap:8px; }
-
-  .hero{ position:relative; width:100%; height:100vh; height:100svh; min-height:520px; overflow:hidden; background:var(--bg); }
-  #scene{ position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
-  #scene.dragging{ cursor:grabbing; }
-  .ui{ position:absolute; inset:0; pointer-events:none; z-index:2; }
-  .ui a, .ui button{ pointer-events:auto; }
-  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-
-  .nav{
-    position:fixed; top:0; left:0; right:0; z-index:600;
-    padding:clamp(18px,3.4vh,28px) var(--pad-x);
-    display:flex; align-items:center; justify-content:space-between; gap:20px;
-    background:rgba(var(--bg-rgb),.62); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(var(--fg-rgb),.08);
-    transition:background .3s ease, border-color .3s ease;
-  }
-  .hero .ui{ padding-top:clamp(74px,11vh,96px); }
-  .block, .hero{ scroll-margin-top:84px; }
-  .logo{ display:flex; align-items:center; gap:8px; color:var(--fg); text-decoration:none; font-size:15px; letter-spacing:-0.01em; }
-  .logo-mark{ width:20px; height:40px; background:var(--fg); border-radius:0 20px 20px 0; flex:none; }
-  .logo b{ font-weight:700; } .logo span{ font-weight:400; }
-  .logo b{
-    display:inline-block; clip-path:inset(0 100% 0 0); transform:translateX(-6px);
-    transition:clip-path 1.7s cubic-bezier(.19,1,.22,1) .3s, transform 1.7s cubic-bezier(.19,1,.22,1) .3s;
-    will-change:clip-path, transform;
-  }
-  body.intro-done .logo b{ clip-path:inset(0 0 0 0); transform:translateX(0); }
-  .nav-links{ display:flex; gap:clamp(20px,4.1vw,60px); list-style:none; margin:0; padding:0; }
-  .nav-links a{ color:var(--fg); text-decoration:none; font-size:15px; font-weight:500; position:relative; opacity:.55; transition:opacity .3s ease; }
-  .nav-links a::after{ content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .35s ease; }
-  .nav-links a:hover{ opacity:1; }
-  .nav-links a:hover::after, .nav-links a.active::after{ transform:scaleX(1); transform-origin:left; }
-  .nav-links a.active{ opacity:1; }
-  .nav-right{ display:flex; align-items:center; gap:18px; }
-  .nav-clock{ font-size:12px; letter-spacing:.08em; opacity:.55; white-space:nowrap; color:var(--fg); }
-  @media (max-width:900px){ .nav-clock{ display:none; } }
-  .theme-toggle{ width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(var(--fg-rgb),.5); background:transparent; color:var(--fg); display:grid; place-items:center; cursor:pointer; transition:background .25s, color .25s; flex:none; }
-  .theme-toggle:hover{ background:var(--fg); color:var(--bg); }
-  .theme-toggle svg{ width:15px; height:15px; }
-  .theme-toggle .sun{ display:none; }
-  :root[data-theme="light"] .theme-toggle .moon{ display:none; }
-  :root[data-theme="light"] .theme-toggle .sun{ display:block; }
-
-  .arrows{ position:absolute; top:18.9%; left:76.7%; display:flex; gap:32px; transform:translate(-19px,-50%); }
-  .arrow{ width:38px; height:38px; border-radius:50%; border:2.5px solid var(--fg); background:transparent; color:var(--fg); display:grid; place-items:center; cursor:pointer; transition:background .25s, color .25s; }
-  .arrow svg{ width:18px; height:18px; }
-  .arrow:hover{ background:var(--fg); color:var(--bg); }
-
-  .dots{ position:absolute; right:calc(var(--pad-x) - 7px); top:49.4%; transform:translateY(-50%); display:flex; flex-direction:column; gap:33px; margin:0; padding:0; list-style:none; }
-  .dot{ appearance:none; -webkit-appearance:none; position:relative; width:14px; height:14px; border-radius:50%; border:2px solid var(--fg); background:var(--fg); cursor:pointer; transition:background .25s; padding:0; }
-  .dot:not(.active){ background:transparent; }
-  .dot::after{
-    content:attr(data-tooltip); position:absolute; right:26px; top:50%; transform:translateY(-50%) translateX(6px);
-    font-size:11px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; font-weight:500;
-    color:var(--fg); background:var(--bg); border:1px solid rgba(var(--fg-rgb),.25); border-radius:5px; padding:5px 9px;
-    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
-  }
-  .dot:hover::after, .dot:focus-visible::after{ opacity:1; transform:translateY(-50%) translateX(0); }
-  .hero-caption{ position:absolute; left:var(--pad-x); bottom:clamp(40px,7.5vh,70px); display:flex; flex-direction:column; gap:14px; }
-  .nav-hint{
-    pointer-events:none;
-    display:flex; align-items:center; gap:9px; width:fit-content;
-    font-size:11px; letter-spacing:.07em; text-transform:uppercase; font-weight:500;
-    color:rgba(var(--fg-rgb),.62); opacity:0; transform:translateY(6px); max-height:40px;
-    transition:opacity .7s ease, transform .7s ease, color .4s ease;
-  }
-  .nav-hint.show{ opacity:1; transform:translateY(0); }
-  .nav-hint.faded{ opacity:.3; }
-  .nav-hint-dot{ width:6px; height:6px; border-radius:50%; background:currentColor; flex:none; animation:navHintPulse 1.7s ease-in-out infinite; }
-  .nav-hint.faded .nav-hint-dot{ animation:none; }
-  @keyframes navHintPulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.7); opacity:.35; } }
-
-  .tagline{ font-size:clamp(24px,2.65vw,44px); line-height:1.2; font-weight:300; letter-spacing:-0.01em; margin:0; color:var(--fg); }
-  .tagline strong{ font-weight:700; display:block; }
-
-  .cta-row{ position:absolute; left:45.6%; right:-1vw; top:88.7%; transform:translateY(-50%); display:flex; align-items:center; }
-  .cta{ flex:none; padding:0 15px; height:48px; display:inline-flex; align-items:center; border:1.5px solid rgba(var(--fg-rgb),.85); border-radius:6px; background:rgba(var(--bg-rgb),.15); color:var(--fg); font-size:14px; font-weight:400; text-decoration:none; cursor:pointer; transition:background .25s, color .25s; }
-  .cta:hover{ background:var(--fg); color:var(--bg); }
-  .cta-line{ flex:1; height:1.5px; background:rgba(var(--fg-rgb),.8); min-width:40px; }
-  .count{ flex:none; font-size:clamp(140px,19.8vw,360px); font-weight:400; line-height:1; letter-spacing:-0.02em; color:transparent; -webkit-text-stroke:1.5px rgba(var(--fg-rgb),.9); transform:translateY(6%); user-select:none; }
-
-  .loader{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; transition:opacity .6s; color:var(--fg); }
-  .loader.done{ opacity:0; }
-
-  @media (max-width:900px), (max-aspect-ratio:1/1) {
-    .arrows{ left:auto; right:var(--pad-x); top:15%; transform:translateY(-50%); gap:14px; }
-    .hero-caption{ bottom:clamp(150px,20vh,220px); }
-    .cta-row{ left:var(--pad-x); right:-3vw; top:auto; bottom:24px; transform:none; }
-    .count{ font-size:clamp(120px,22vw,200px); }
-  }
-  @media (max-width:640px) {
-    .nav-links{ gap:16px; }
-    .nav-links a, .logo{ font-size:13px; }
-    .dots{ gap:20px; right:16px; }
-    .dot{ width:10px; height:10px; }
-    .cta-row{ right:-8vw; }
-    .count{ font-size:120px; }
-  }
-  @media (max-width:420px) {
-    .nav{ gap:10px; }
-    .nav-links{ gap:11px; }
-    .nav-links a, .logo b{ font-size:12px; }
-    .nav-clock{ display:none; }
-  }
+  @media (max-width:860px) and (max-height:740px){section:not(#x) .tx::before{height:86%;background:linear-gradient(transparent,rgb(10 6 32/.94) 22%)}.tx{gap:9px}.tx ul{gap:7px}.tx p,section:not(#top) li{font-size:16px}.tx .big{font-size:19px}h2{font-size:34px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .plain #gl,.plain .cue{display:none}
+  .plain section,.plain section:last-of-type{height:auto}
+  .plain .tx,.plain #top .tx{position:static;height:auto;width:auto;padding:56px var(--edge);opacity:1!important}
+  .plain #top .tx{padding-top:120px;gap:28px}
+  .plain #top .lobes{position:static;display:grid}.plain .lobes li,.plain .lobes a{position:static;transform:none;opacity:1!important;pointer-events:auto}.plain .lobes a{padding:0}.plain .lobes small{display:inline;margin-left:.4em}.plain .lobes li::before,.plain .lobes li::after{display:none}
+  .plain .tx::before{display:none}
+  .plain nav{position:absolute}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
-<body class="intro-active">
-
-<div id="grain" aria-hidden="true"></div>
-<div id="cursorGlow" aria-hidden="true"></div>
-
-<div class="intro-inner" aria-hidden="true">
-  <div class="intro-cube" id="introCube">
-    <div class="intro-cube-inner">
-      <span class="intro-face intro-face--front"></span>
-      <span class="intro-face intro-face--top"></span>
-      <span class="intro-face intro-face--right"></span>
-    </div>
-  </div>
-  <div class="intro-counter" id="introCounter">0</div>
-  <div class="intro-label">Vivaan Veer Mahatha</div>
-</div>
-<div class="intro-curtain intro-curtain--l" aria-hidden="true"></div>
-<div class="intro-curtain intro-curtain--r" aria-hidden="true"></div>
-
-<header class="nav" id="siteNav">
-  <a href="#" class="logo"><i class="logo-mark"></i><b>Portfolio</b></a>
-  <ul class="nav-links"><li><a href="#hero">Home</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
-  <div class="nav-right">
-    <span class="nav-clock" id="navClock" aria-hidden="true"></span>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
-      <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-    </button>
-  </div>
-</header>
-
-<section class="hero" id="hero">
-  <canvas id="scene" aria-label="Rotatable glass cube. Drag to rotate."></canvas>
-  <div class="ui">
-    <h1 class="sr-only">Vivaan Veer Mahatha — Full-Stack &amp; Machine Learning Developer</h1>
-    <div class="arrows">
-      <button class="arrow" id="prev" aria-label="Rotate left">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      </button>
-      <button class="arrow" id="next" aria-label="Rotate right">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <ul class="dots" id="faceDots">
-      <li><button class="dot active" data-i="0" data-tooltip="Home" aria-label="Go to Home"></button></li>
-      <li><button class="dot" data-i="1" data-tooltip="Work" aria-label="Go to Work"></button></li>
-      <li><button class="dot" data-i="2" data-tooltip="Skills" aria-label="Go to Skills"></button></li>
-      <li><button class="dot" data-i="3" data-tooltip="Contact" aria-label="Go to Contact"></button></li>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav aria-label="Sections"><a href="#neuroforge">Work</a><a href="#skills">Services</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+<main>
+  <section id="top"><div class="tx">
+    <h1>Vivaan Veer Mahatha</h1>
+    <p class="foot">Freelance full-stack and machine learning developer. Each project lights up the part of the brain that does its job.<span class="cue"> Drag the brain to turn it.</span> <a href="mailto:mahathavivaanveer@gmail.com">Email me about a project</a></p>
+    <ul class="lobes">
+      <li><a href="#neuroforge">NeuroForge <small>planning</small></a></li><li><a href="#lucifer">Lucifer <small>speech</small></a></li><li><a href="#devbook">DevBook <small>sense of direction</small></a></li>
+      <li><a href="#mouleeta">Mouleeta <small>sense of beauty</small></a></li><li><a href="#aircanvas">Air Canvas AI <small>hand movement</small></a></li><li><a href="#steganography">Steganography tool <small>vision</small></a></li>
     </ul>
-    <div class="hero-caption">
-      <div class="nav-hint" id="navHint" aria-hidden="true"><span class="nav-hint-dot"></span>Click or drag the cube to explore</div>
-      <p class="tagline">Engineering Systems<br>That Prove <strong>Themselves.</strong></p>
-    </div>
-    <div class="cta-row">
-      <a href="https://github.com/Luciii-v" target="_blank" rel="noopener" class="cta">View GitHub</a>
-      <span class="cta-line"></span>
-      <span class="count" aria-hidden="true">01</span>
-    </div>
-    <div class="loader" id="loader">Loading model</div>
-  </div>
-</section>
-
-<section class="block" id="stats">
-  <div class="block-number">02</div>
-  <div class="block-inner">
-    <div class="block-label reveal">By the numbers</div>
-    <h2 class="block-title reveal">What the work adds up to</h2>
-    <p class="proof-line reveal">No padded numbers. Every figure below is logged against a real baseline and traceable to a committed benchmark run — not a round estimate.</p>
-    <div class="stats-grid">
-      <div class="reveal">
-        <div class="stat-label">Shipped, benchmarked projects</div>
-        <div class="stat-value">5</div>
-        <div class="stat-note">From a NAS research studio to a live e-commerce frontend</div>
-      </div>
-      <div class="reveal">
-        <div class="stat-label">Params cut vs. ResNet-18 (NeuroForge)</div>
-        <div class="stat-value">64%</div>
-        <div class="stat-note">4.05M vs 11.2M, at a higher Oxford-IIIT Pet test accuracy</div>
-      </div>
-      <div class="reveal">
-        <div class="stat-label">Accuracy lead on ESC-50 audio</div>
-        <div class="stat-value">+8.7pt</div>
-        <div class="stat-note">Over the strongest frozen-backbone baseline tested</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="capabilities">
-  <div class="block-number">03</div>
-  <div class="block-inner">
-    <div class="block-label reveal">What I work with</div>
-    <h2 class="block-title reveal">Capabilities</h2>
-
-    <div class="cap-row reveal">
-      <div class="ci">01</div>
-      <h3>Full-Stack Web Development</h3>
-      <p>Building complete products end to end — React and Next.js frontends on FastAPI or Node backends, from database schema to deployed UI, not just the parts that demo well.</p>
-    </div>
-    <div class="cap-row reveal">
-      <div class="ci">02</div>
-      <h3>Machine Learning &amp; Computer Vision</h3>
-      <p>PyTorch, CNNs, transfer learning and OpenCV pipelines — trained and evaluated against real baselines (ResNet-18, EfficientNet-B0, MobileNet-V3) rather than reported in isolation.</p>
-    </div>
-    <div class="cap-row reveal">
-      <div class="ci">03</div>
-      <h3>Neural Architecture Search &amp; Benchmarking</h3>
-      <p>Built NeuroForge, a NAS studio that evolves architectures under a strict train/valid/test protocol. I don't trust a result until it survives that protocol — which is how I caught and fixed my own test-leakage bug before it shipped.</p>
-    </div>
-    <div class="cap-row reveal">
-      <div class="ci">04</div>
-      <h3>Tooling &amp; Deployment</h3>
-      <p>Git/GitHub workflows, Vercel deployments, and experimentation in Google Colab and Kaggle — the connective tissue that gets a project from notebook to something others can use.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="work">
-  <div class="block-number">04</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Selected Work</div>
-    <h2 class="block-title reveal">Projects</h2>
-
-    <div class="project reveal">
-      <div class="pi">01</div>
-      <div>
-        <h3>NeuroForge</h3>
-        <div class="meta">Sept 2026 — Present · Neural Architecture Search studio</div>
-        <div class="result">94.7% test accuracy on Oxford-IIIT Pet — beat ResNet-18 by 2.8 pts with 64% fewer parameters</div>
-        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
-        <ul>
-          <li>Built a local NAS studio that evolves CNN architectures for image &amp; audio classification, with full search-lineage tracking and a reproducible train/valid/test protocol.</li>
-          <li>On ESC-50 audio (2,000 clips, 50 classes), the search-selected model beat the strongest frozen-backbone baseline by 8–8.7 points (66.5% vs 58.2% mean test accuracy).</li>
-          <li>Enforced a strict 70/15/15 split with checkpoint locking — caught and fixed a test-leakage bug that had inflated an earlier result by 3.7 points.</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FastAPI</span><span class="tag">React</span></div>
-        <a class="gh" href="https://github.com/Luciii-v/NEUROFORGE" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-
-    <div class="project reveal">
-      <div class="pi">02</div>
-      <div>
-        <h3>Devbook</h3>
-        <div class="meta">February 2026 · Built at Phantasia Hackathon, Bennett University</div>
-        <div class="result">Cut the time to trace an unfamiliar codebase's call flow by an estimated 40%</div>
-        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
-        <ul>
-          <li>Engineered an AI-native code exploration platform that converts source code into interactive, hierarchical mind maps — built within a 36-hour window.</li>
-          <li>Architected a decoupled full-stack system (React + TypeScript, FastAPI) integrating Groq's Llama 3.1 to dynamically generate execution-flow diagrams from parsed source.</li>
-          <li>Built AI-driven analysis pipelines surfacing call hierarchies across multi-file repositories, reducing reliance on manual documentation.</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Groq / Llama 3.1</span></div>
-      </div>
-    </div>
-
-    <div class="project reveal">
-      <div class="pi">03</div>
-      <div>
-        <h3>Mouleeta</h3>
-        <div class="meta">May 2026 · Cinematic e-commerce frontend</div>
-        <div class="result">A fully static, type-safe storefront for a sustainable fashion brand</div>
-        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
-        <ul>
-          <li>Designed and built a cinematic e-commerce frontend — parallax hero, scroll-responsive navigation, 12-column editorial product grid.</li>
-          <li>Built an interactive product page with state-managed color/size swatches, expanding accordions, and a subscription form.</li>
-          <li>Shipped with Next.js 16 (App Router) and React 19 on Tailwind CSS v4.</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind v4</span></div>
-        <a class="gh" href="https://github.com/Luciii-v/Mouleeta" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-
-    <div class="project reveal">
-      <div class="pi">04</div>
-      <div>
-        <h3>Air Canvas AI</h3>
-        <div class="meta">April — May 2026 · Virtual sketchpad</div>
-        <div class="result">Draws on a live camera feed with zero physical input hardware</div>
-        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
-        <ul>
-          <li>Developed a real-time computer vision app that lets users draw digitally using hand and stylus gestures.</li>
-          <li>Built the hand-tracking and stroke-rendering pipeline in Java and OpenCV — contour detection, motion smoothing, ~25–30 FPS.</li>
-          <li>Engineered the end-to-end pipeline from raw camera frames to rendered canvas output.</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="tags"><span class="tag">Java</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span></div>
-        <a class="gh" href="https://github.com/Luciii-v/air-canvas-ai" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-
-    <div class="project reveal">
-      <div class="pi">05</div>
-      <div>
-        <h3>Steganography Security Tool</h3>
-        <div class="meta">November — December 2025 · LSB image encoding</div>
-        <div class="result">Zero perceptible image-quality loss across every encoded image</div>
-        <button class="proj-toggle" type="button" aria-expanded="false">Case study <span class="proj-toggle-icon">+</span></button>
-        <ul>
-          <li>Built a Python tool to securely encode and extract hidden messages in digital images using LSB steganography.</li>
-          <li>Implemented a dual-mode CLI for message embedding and decoding, producing a reproducible pipeline.</li>
-          <li>Applied Python image-manipulation libraries to build a repeatable encoding standard.</li>
-        </ul>
-      </div>
-      <div class="side">
-        <div class="tags"><span class="tag">Python</span><span class="tag">LSB Encoding</span><span class="tag">Image Processing</span></div>
-        <a class="gh" href="https://github.com/Luciii-v/Steganography-Tool" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="skills">
-  <div class="block-number">05</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Toolbox</div>
-    <h2 class="block-title reveal">Skills</h2>
-    <div class="skills-grid">
-      <div class="skill-cat reveal">
-        <div class="cat-label">Languages</div>
-        <div class="items"><span>Python</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>Java</span><span>SQL</span><span>HTML5</span><span>CSS3</span><span>Verilog</span></div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="cat-label">Frameworks &amp; Libraries</div>
-        <div class="items"><span>React.js</span><span>Next.js</span><span>Tailwind CSS</span><span>FastAPI</span><span>PyTorch</span><span>OpenCV</span></div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="cat-label">AI / ML</div>
-        <div class="items"><span>Neural Architecture Search</span><span>CNNs</span><span>Computer Vision</span><span>Transfer Learning</span><span>RAG</span><span>ChromaDB</span><span>Groq API (Llama 3.1)</span><span>Ollama</span></div>
-      </div>
-      <div class="skill-cat reveal">
-        <div class="cat-label">Tools &amp; Platforms</div>
-        <div class="items"><span>Git</span><span>GitHub</span><span>Vercel</span><span>Google Colab</span><span>Kaggle</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="faq">
-  <div class="block-number">06</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Good to know</div>
-    <h2 class="block-title reveal">A few things, up front</h2>
-
-    <details class="faq-item reveal" open>
-      <summary>What is Vivaan currently looking for?<span class="plus">+</span></summary>
-      <div class="faq-body">A Software Engineering or Web Developer internship. He ships production code and backs it with benchmarks instead of stopping at a demo — that standard applies whether it's a resume line or a pull request.</div>
-    </details>
-    <details class="faq-item reveal">
-      <summary>Is NeuroForge a class assignment or a real research project?<span class="plus">+</span></summary>
-      <div class="faq-body">It's real, ongoing work — a NAS studio with its own benchmark suite, evaluated against standard baselines (ResNet-18, EfficientNet-B0, MobileNet-V3, ShuffleNet-V2) on real datasets. It outgrew its coursework origin months ago and is still actively developed.</div>
-    </details>
-    <details class="faq-item reveal">
-      <summary>Can I see the code?<span class="plus">+</span></summary>
-      <div class="faq-body">Yes. Every project above links directly to its GitHub repository — real, running code you can read and clone, not a locked demo or a screenshot.</div>
-    </details>
-    <details class="faq-item reveal">
-      <summary>What's the best way to reach him?<span class="plus">+</span></summary>
-      <div class="faq-body">Email or LinkedIn, both linked below — he reads both directly, no recruiter inbox or scheduling layer in between.</div>
-    </details>
-  </div>
-</section>
-
-<section class="block" id="education">
-  <div class="block-number">07</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Background</div>
-    <h2 class="block-title reveal">Education</h2>
-    <div class="edu-row reveal">
-      <div>
-        <h3>Bennett University, Greater Noida</h3>
-        <div class="meta">B.Tech, Computer Science &amp; Engineering · Relevant Coursework: Data Structures &amp; Algorithms (C++)</div>
-      </div>
-      <div class="grad">Expected May 2029</div>
-    </div>
-    <div class="edu-row reveal">
-      <div>
-        <h3>Guru Harkrishan Public School, New Delhi</h3>
-        <div class="meta">Senior Secondary School</div>
-      </div>
-      <div class="grad">Graduated Aug 2024</div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="terminal">
-  <div class="block-number">08</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Poke around</div>
-    <h2 class="block-title reveal">Try the terminal.</h2>
-    <div class="term reveal" id="termBox">
-      <div class="term-bar">
-        <span>vivaan@portfolio</span>
-        <span class="term-hint">type <b>help</b></span>
-      </div>
-      <div class="term-body" id="termOutput" tabindex="-1"></div>
-      <div class="term-inputrow">
-        <span class="term-prompt">&gt;</span>
-        <input id="termInput" class="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="contact">
-  <div class="block-number">09</div>
-  <div class="block-inner">
-    <div class="block-label reveal">Get in touch</div>
-    <h2 class="block-title reveal">Let's build<br>something real.</h2>
-    <div class="contact-links reveal">
-      <a href="mailto:mahathavivaanveer@gmail.com">mahathavivaanveer@gmail.com</a>
-      <a href="tel:+917428687759">+91 74286 87759</a>
-      <a href="https://www.linkedin.com/in/vivaan-veer-mahatha" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Luciii-v" target="_blank" rel="noopener">GitHub</a>
-      <button type="button" class="resume-btn" id="resumeBtn">Download Resume (PDF)</button>
-    </div>
-    <footer class="site-footer">
-      <span>© 2026 Vivaan Veer Mahatha</span>
-      <span>Greater Noida, India</span>
-    </footer>
-  </div>
-</section>
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-
-const canvas = document.getElementById('scene');
-const loaderEl = document.getElementById('loader');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
-renderer.setClearColor(0x000000, 1);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth/window.innerHeight, 0.1, 100);
-camera.position.set(0,0,10);
-camera.lookAt(0,0,0);
-
-// ---------- background headline (drawn to an offscreen 2D canvas -> CanvasTexture) ----------
-const bgCanvas = document.createElement('canvas');
-const bgCtx = bgCanvas.getContext('2d');
-const bgTexture = new THREE.CanvasTexture(bgCanvas);
-bgTexture.colorSpace = THREE.SRGBColorSpace;
-bgTexture.minFilter = THREE.LinearFilter;
-bgTexture.magFilter = THREE.LinearFilter;
-bgTexture.generateMipmaps = false;
-
-const LINES = ['Vivaan','Veer','Mahatha'];
-
-function isMobile(){ return window.innerWidth < 768 || window.innerWidth/window.innerHeight < 1; }
-function isLightTheme(){ return document.documentElement.getAttribute('data-theme') === 'light'; }
-
-function logoOrigin(){
-  const mark = document.querySelector('.logo-mark');
-  if (mark) {
-    const r = mark.getBoundingClientRect();
-    if (r.width > 0) return { x: r.left + r.width/2, y: r.top + r.height/2 };
-  }
-  return { x: 64, y: 48 };
-}
-function easeOutCubic(t){ return 1 - Math.pow(1-t, 3); }
-
-// progress: 0 = letters haven't appeared yet, 1 = fully assembled (final layout).
-// origin: screen point (CSS px) the lines animate out from — the nav logo mark,
-// so the headline reads as if it unfolds from the same mark shown in the header.
-// Cached per-layout metrics: resizing the canvas backing store and
-// re-measuring text is real work (a full reallocation + a full-res GPU
-// texture re-upload). Doing that on every animation frame — 60+ times in
-// a 1.3s intro, stacked on top of the two-pass glass render and the CSS
-// curtain transition — is what made the reveal feel janky. Recompute only
-// when the viewport/theme/mobile state actually changes; every animation
-// frame just re-paints with the cached numbers.
-let HM = null;
-function headlineMetrics(){
-  const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio,2);
-  const light = isLightTheme(), mob = isMobile();
-  if (HM && HM.W===W && HM.H===H && HM.dpr===dpr && HM.light===light && HM.mob===mob) return HM;
-
-  bgCanvas.width = Math.round(W*dpr);
-  bgCanvas.height = Math.round(H*dpr);
-  bgCtx.setTransform(dpr,0,0,dpr,0,0);
-
-  let fs = Math.min(H*0.21, W*(mob?0.21:0.118));
-  bgCtx.font = `800 ${fs}px Poppins, sans-serif`;
-  let widest = 0;
-  for (const l of LINES) widest = Math.max(widest, bgCtx.measureText(l).width);
-  const maxW = W*(mob?0.9:0.5);
-  if (widest > maxW) fs = fs * (maxW/widest);
-
-  HM = {
-    W, H, dpr, light, mob, fs,
-    cx: W*(mob?0.5:0.505),
-    cy: H*(mob?0.45:0.468),
-    gap: fs*1.07,
-    cap: fs*0.7,
-    startFs: Math.max(10, fs*0.2),
-  };
-  return HM;
-}
-
-function drawHeadline(progress = 1, origin = null){
-  const m = headlineMetrics();
-  const { W, H, light, fs, cx, cy, gap, cap, startFs } = m;
-
-  bgCtx.fillStyle = light ? '#ffffff' : '#000000';
-  bgCtx.fillRect(0,0,W,H);
-  renderer.setClearColor(light ? 0xffffff : 0x000000, 1);
-
-  // Rim/fresnel color must invert with theme too — a white rim is invisible
-  // against a white page, so the glass edges need to go dark in light mode.
-  const rim = light ? 0 : 1;
-  frontMat.uniforms.uRimColor.value.set(rim, rim, rim);
-  backMat.uniforms.uRimColor.value.set(rim, rim, rim);
-
-  bgCtx.fillStyle = light ? '#1a1a1a' : '#e9e9e9';
-  bgCtx.textAlign = 'center';
-  bgCtx.textBaseline = 'alphabetic';
-
-  const p = Math.max(0, Math.min(1, progress));
-  const from = origin || logoOrigin();
-
-  LINES.forEach((line,i)=>{
-    const endX = cx, endY = cy + cap/2 + (i-1)*gap;
-    if (p >= 1) {
-      bgCtx.font = `800 ${fs}px Poppins, sans-serif`;
-      bgCtx.globalAlpha = 1;
-      bgCtx.fillText(line, endX, endY);
-      return;
-    }
-    // each line starts a little later than the one before, so they assemble
-    // in sequence rather than all popping in at once
-    const stagger = i*0.16;
-    const lp = Math.max(0, Math.min(1, (p - stagger) / (1 - stagger)));
-    if (lp <= 0) return;
-    const eased = easeOutCubic(lp);
-    const curFs = startFs + (fs - startFs)*eased;
-    const curX = from.x + (endX - from.x)*eased;
-    const curY = from.y + (endY - from.y)*eased;
-    bgCtx.font = `800 ${curFs}px Poppins, sans-serif`;
-    bgCtx.globalAlpha = Math.min(1, eased*1.25);
-    bgCtx.fillText(line, curX, curY);
-  });
-  bgCtx.globalAlpha = 1;
-  bgTexture.needsUpdate = true;
-}
-window.__drawHeadline = drawHeadline;
-
-// Plays once: the headline flies in from the nav logo mark and assembles into
-// place. Triggered the moment the intro curtain starts wiping away, so the
-// name appears to unfold from the same mark that's settling into the header.
-let headlineIntroPlayed = false;
-function playHeadlineIntro(){
-  if (headlineIntroPlayed) return;
-  headlineIntroPlayed = true;
-  const origin = logoOrigin();
-  const dur = 1300, start = performance.now();
-  function step(t){
-    const p = Math.min(1, (t - start) / dur);
-    drawHeadline(p, origin);
-    if (p < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-(function watchIntro(){
-  if (!document.body.classList.contains('intro-active')) { playHeadlineIntro(); return; }
-  if (document.body.classList.contains('intro-done')) { playHeadlineIntro(); return; }
-  const obs = new MutationObserver(()=>{
-    if (document.body.classList.contains('intro-done')) {
-      obs.disconnect();
-      playHeadlineIntro();
-    }
-  });
-  obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
-  // safety net: never wait forever if the class never flips for some reason
-  setTimeout(()=>{ obs.disconnect(); playHeadlineIntro(); }, 6000);
-})();
-
-const bgScene = new THREE.Scene();
-const bgMat = new THREE.ShaderMaterial({
-  uniforms: { uTex: { value: bgTexture } },
-  depthTest:false, depthWrite:false,
-  vertexShader:`
-    varying vec2 vUv;
-    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
-  `,
-  fragmentShader:`
-    varying vec2 vUv;
-    uniform sampler2D uTex;
-    void main(){
-      gl_FragColor = texture2D(uTex, vUv);
-      #include <colorspace_fragment>
-    }
-  `
-});
-const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2,2), bgMat);
-bgQuad.frustumCulled = false;
-bgScene.add(bgQuad);
-
-// ---------- cube scene graph ----------
-const scene = new THREE.Scene();
-const pivot = new THREE.Group();
-const spinner = new THREE.Group();
-scene.add(pivot);
-pivot.add(spinner);
-
-function glassMaterial(backside){
-  return new THREE.ShaderMaterial({
-    side: backside ? THREE.BackSide : THREE.FrontSide,
-    uniforms: {
-      uTexture: { value: null },
-      uResolution: { value: new THREE.Vector2(1,1) },
-      uIorR: { value: 1.15 }, uIorY: { value: 1.16 }, uIorG: { value: 1.18 },
-      uIorC: { value: 1.22 }, uIorB: { value: 1.22 }, uIorP: { value: 1.22 },
-      uRefractPower: { value: backside ? 0.22 : 0.30 },
-      uChromatic: { value: 0.5 },
-      uSaturation: { value: 1.08 },
-      uShininess: { value: 90.0 },
-      uDiffuseness: { value: 0.02 },
-      uFresnelPower: { value: 5.0 },
-      uLight: { value: new THREE.Vector3(-1,1,1) },
-      uBackside: { value: backside ? 1.0 : 0.0 },
-      uRimColor: { value: new THREE.Vector3(1,1,1) }
-    },
-    vertexShader:`
-      varying vec3 vNormal;
-      varying vec3 vEye;
-      void main(){
-        vec4 worldPos = modelMatrix * vec4(position,1.0);
-        vec4 mvPos = viewMatrix * worldPos;
-        gl_Position = projectionMatrix * mvPos;
-        vNormal = normalize(normalMatrix * normal);
-        vEye = normalize(mvPos.xyz);
-      }
-    `,
-    fragmentShader:`
-      varying vec3 vNormal;
-      varying vec3 vEye;
-      uniform sampler2D uTexture;
-      uniform vec2 uResolution;
-      uniform float uIorR, uIorY, uIorG, uIorC, uIorB, uIorP;
-      uniform float uRefractPower, uChromatic, uSaturation;
-      uniform float uShininess, uDiffuseness, uFresnelPower;
-      uniform vec3 uLight;
-      uniform float uBackside;
-      uniform vec3 uRimColor;
-
-      float specular(vec3 light, vec3 n, vec3 eye, float shininess, float diffuseness){
-        vec3 lightVec = normalize(light);
-        vec3 halfVec = normalize(lightVec - eye);
-        float spec = pow(max(dot(n, halfVec), 0.0), shininess);
-        float diff = max(0.0, dot(n, lightVec)) * diffuseness;
-        return spec + diff;
-      }
-
-      void main(){
-        vec2 uv = gl_FragCoord.xy / uResolution;
-        vec3 n = normalize(vNormal);
-        if (uBackside > 0.5) n = -n;
-        vec3 eye = normalize(vEye);
-
-        const int LOOP = 16;
-        vec3 accum = vec3(0.0);
-        for (int i=0; i<LOOP; i++){
-          float slide = float(i) / float(LOOP) * 0.045;
-
-          vec3 refrR = refract(eye, n, 1.0/uIorR);
-          vec3 refrY = refract(eye, n, 1.0/uIorY);
-          vec3 refrG = refract(eye, n, 1.0/uIorG);
-          vec3 refrC = refract(eye, n, 1.0/uIorC);
-          vec3 refrB = refract(eye, n, 1.0/uIorB);
-          vec3 refrP = refract(eye, n, 1.0/uIorP);
-
-          float r = texture2D(uTexture, uv + refrR.xy*(uRefractPower + slide*1.0)*uChromatic).x * 0.5;
-          vec3 ty = texture2D(uTexture, uv + refrY.xy*(uRefractPower + slide*2.0)*uChromatic).xyz;
-          float y = (ty.x*2.0 + ty.y*2.0 - ty.z)/6.0;
-          float g = texture2D(uTexture, uv + refrG.xy*(uRefractPower + slide*2.0)*uChromatic).y * 0.5;
-          vec3 tc = texture2D(uTexture, uv + refrC.xy*(uRefractPower + slide*2.5)*uChromatic).xyz;
-          float c = (tc.y*2.0 + tc.z*2.0 - tc.x)/6.0;
-          float b = texture2D(uTexture, uv + refrB.xy*(uRefractPower + slide*3.0)*uChromatic).z * 0.5;
-          vec3 tp = texture2D(uTexture, uv + refrP.xy*(uRefractPower + slide*1.0)*uChromatic).xyz;
-          float p = (tp.z*2.0 + tp.x*2.0 - tp.y)/6.0;
-
-          float R = r + (2.0*p + 2.0*y - c)/3.0;
-          float G = g + (2.0*y + 2.0*c - p)/3.0;
-          float B = b + (2.0*c + 2.0*p - y)/3.0;
-          accum += vec3(R,G,B);
-        }
-        accum /= float(LOOP);
-
-        float luma = dot(accum, vec3(0.2125, 0.7154, 0.0721));
-        accum = mix(vec3(luma), accum, uSaturation);
-
-        float spec1 = specular(uLight, n, eye, uShininess, uDiffuseness);
-        float spec2 = specular(vec3(1.0,1.0,-1.0), n, eye, uShininess*0.6, uDiffuseness*0.5);
-        float spec = spec1 + 0.6*spec2;
-        accum += spec * (uBackside > 0.5 ? 0.35 : 1.0);
-
-        float fresnel = pow(1.0 + dot(eye, n), uFresnelPower);
-        accum = mix(accum, uRimColor, fresnel * (uBackside > 0.5 ? 0.25 : 0.55));
-
-        accum += vec3(0.004, 0.005, 0.007);
-        gl_FragColor = vec4(accum, 1.0);
-        #include <colorspace_fragment>
-      }
-    `
-  });
-}
-
-const frontMat = glassMaterial(false);
-const backMat = glassMaterial(true);
-
-let cubeGeo = new RoundedBoxGeometry(1,1,1,8,0.12);
-let cubeBack = new THREE.Mesh(cubeGeo, backMat);
-let cubeFront = new THREE.Mesh(cubeGeo, frontMat);
-spinner.add(cubeBack, cubeFront);
-spinner.rotation.set(-0.42, 0.62, 0.18);
-loaderEl.classList.add('done');
-// Tell the opening intro the real cube now actually exists, so its curtain
-// never pulls back onto an empty hero.
-window.__cubeReady = true;
-window.dispatchEvent(new Event('cube-ready'));
-
-// ---------- layout ----------
-function layout(){
-  const W = window.innerWidth, H = window.innerHeight;
-  renderer.setSize(W,H,false);
-  camera.aspect = W/H;
-  camera.updateProjectionMatrix();
-
-  const dpr = renderer.getPixelRatio();
-  const bw = Math.round(W*dpr), bh = Math.round(H*dpr);
-  rtBack.setSize(bw,bh);
-  rtFront.setSize(bw,bh);
-  frontMat.uniforms.uResolution.value.set(bw,bh);
-  backMat.uniforms.uResolution.value.set(bw,bh);
-
-  const mob = isMobile();
-  const fov = camera.fov * Math.PI/180;
-  const visH = 2*Math.tan(fov/2)*10;
-  const visW = visH*camera.aspect;
-
-  const sx = mob ? 0.5 : 0.517;
-  const sy = mob ? 0.45 : 0.488;
-  pivot.position.set((sx-0.5)*visW, (0.5-sy)*visH, 0);
-
-  const px = Math.min(H*0.44, W*(mob?0.45:0.29));
-  const scale = (px/H)*visH;
-  pivot.scale.setScalar(scale);
-
-  drawHeadline();
-}
-
-const rtBack = new THREE.WebGLRenderTarget(1,1,{ type:THREE.HalfFloatType, colorSpace:THREE.NoColorSpace });
-const rtFront = new THREE.WebGLRenderTarget(1,1,{ type:THREE.HalfFloatType, colorSpace:THREE.NoColorSpace });
-backMat.uniforms.uTexture.value = rtBack.texture;
-frontMat.uniforms.uTexture.value = rtFront.texture;
-
-layout();
-window.addEventListener('resize', layout);
-document.fonts && document.fonts.ready && document.fonts.ready.then(drawHeadline);
-
-// ---------- interaction: drag to rotate, inertia, idle drift ----------
-let dragging = false, lastX=0, lastY=0, velX=0, velY=0;
-let lastDragTime = -Infinity, spinTarget = 0, spinning = false;
-// yaw is the single source of truth for "which way is the cube facing" —
-// every Y-axis rotation (drag, inertia, idle drift, scripted spins) adds to
-// it, so a face can always be read back out of it, however the cube got there.
-let yaw = 0;
-
-let downX=0, downY=0, downT=0;
-canvas.addEventListener('pointerdown', (e)=>{
-  dragging = true;
-  lastX = e.clientX; lastY = e.clientY;
-  downX = e.clientX; downY = e.clientY; downT = performance.now();
-  canvas.setPointerCapture(e.pointerId);
-  canvas.classList.add('dragging');
-  // Taking hold of the cube cancels any snap still catching up from the last
-  // release — otherwise its leftover, never-applied rotation would silently
-  // bias every rotation after it.
-  spinning = false; spinTarget = 0;
-  if (!__cubeInteracted) { __cubeInteracted = true; window.dispatchEvent(new CustomEvent('cube-nav')); }
-});
-canvas.addEventListener('pointermove', (e)=>{
-  if (!dragging) return;
-  const dx = (e.clientX - lastX)*0.008;
-  const dy = (e.clientY - lastY)*0.008;
-  lastX = e.clientX; lastY = e.clientY;
-  yaw += dx;
-  const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), dx);
-  const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), dy);
-  spinner.quaternion.premultiply(qy).premultiply(qx);
-  velX = dx; velY = dy;
-});
-function endDrag(e){
-  if (!dragging) return;
-  dragging = false;
-  canvas.classList.remove('dragging');
-  lastDragTime = performance.now();
-  if (e && e.clientX != null) {
-    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
-    const elapsed = performance.now() - downT;
-    // A quick, barely-moved press is a click, not a drag — advance to the
-    // next face and navigate there, same as clicking the next dot.
-    if (moved < 6 && elapsed < 350) goToFace((currentFaceIndex() + 1) % FACES.length);
-    // An actual drag: whichever face you let go of is the one you meant —
-    // snap the cube the rest of the way to it and navigate there.
-    else snapToNearestFace();
-  }
-}
-canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', endDrag);
-
-let __cubeInteracted = false;
-function spinBy(delta){
-  dragging = false; velX = velY = 0;
-  spinTarget += delta; spinning = true;
-  yaw += delta;
-  if (!__cubeInteracted) { __cubeInteracted = true; window.dispatchEvent(new CustomEvent('cube-nav')); }
-}
-document.getElementById('prev').addEventListener('click', ()=> spinBy(-Math.PI/2));
-document.getElementById('next').addEventListener('click', ()=> spinBy(Math.PI/2));
-window.addEventListener('keydown', (e)=>{
-  if (e.key === 'ArrowLeft') { spinBy(-Math.PI/2); e.preventDefault(); }
-  else if (e.key === 'ArrowRight') { spinBy(Math.PI/2); e.preventDefault(); }
-});
-
-// ---------- cube faces as navigation ----------
-// The cube itself is a click target: a quick press (not a drag) turns it to
-// the next face and, once it's had a moment to visibly land there, scrolls
-// to the matching section. The dots do the same, jumping straight to a face.
-// Dragging also navigates: whichever face you release the cube closest to
-// is read back out of `yaw` (updated by every rotation, drag included) and
-// the cube snaps the rest of the way there, same as a click would.
-const FACES = [
-  { label:'Home', id:'hero' },
-  { label:'Work', id:'work' },
-  { label:'Skills', id:'skills' },
-  { label:'Contact', id:'contact' },
-];
-let faceIndex = 0;
-function currentFaceIndex(){
-  const steps = Math.round(yaw / (Math.PI/2));
-  return (((steps % FACES.length) + FACES.length) % FACES.length);
-}
-function setDotActive(i){
-  faceIndex = i;
-  document.querySelectorAll('#faceDots .dot').forEach(d=>{
-    d.classList.toggle('active', Number(d.dataset.i) === i);
-  });
-}
-function landOnFace(i){
-  setDotActive(i);
-  const target = FACES[i];
-  if (target.id === 'hero') return;
-  setTimeout(()=>{
-    const el = document.getElementById(target.id);
-    if (el) el.scrollIntoView({ behavior:'smooth' });
-  }, 480);
-}
-function goToFace(i){
-  i = ((i % FACES.length) + FACES.length) % FACES.length;
-  const steps = (i - currentFaceIndex() + FACES.length) % FACES.length;
-  if (steps > 0) spinBy(steps * (Math.PI/2));
-  landOnFace(i);
-}
-function snapToNearestFace(){
-  const quarter = Math.PI/2;
-  const steps = Math.round(yaw / quarter);
-  const delta = steps * quarter - yaw;
-  if (Math.abs(delta) > 0.0005) spinBy(delta);
-  landOnFace(((steps % FACES.length) + FACES.length) % FACES.length);
-}
-// Scroll-reactive: as the page scrolls past a section on its own (no click or
-// drag involved), turn the cube to face it too — by the shortest direction,
-// since this is ambient, not a deliberate "go to next" step — but never fight
-// a hand that's actively on the cube.
-function setFaceVisual(i){
-  i = ((i % FACES.length) + FACES.length) % FACES.length;
-  if (dragging || i === faceIndex) return;
-  const quarter = Math.PI/2;
-  let diff = (i - currentFaceIndex() + FACES.length) % FACES.length;
-  if (diff > FACES.length/2) diff -= FACES.length;
-  if (diff !== 0) spinBy(diff * quarter);
-  setDotActive(i);
-}
-document.querySelectorAll('#faceDots .dot').forEach(dot=>{
-  dot.addEventListener('click', ()=> goToFace(Number(dot.dataset.i)));
-});
-window.__goToFace = goToFace;
-window.__FACES = FACES;
-window.__setFaceVisual = setFaceVisual;
-
-// ---------- render loop ----------
-let lastT = performance.now();
-function animate(now){
-  requestAnimationFrame(animate);
-  let dt = (now - lastT)/1000;
-  dt = Math.min(dt, 0.05);
-  lastT = now;
-
-  if (!dragging) {
-    if (spinning) {
-      const remaining = spinTarget;
-      const step = remaining * Math.min(1, 0.09*dt*60);
-      spinner.rotateOnWorldAxis(new THREE.Vector3(0,1,0), step);
-      spinTarget -= step;
-      if (Math.abs(spinTarget) < 0.0005) spinning = false;
-    } else {
-      // inertia
-      const damp = Math.pow(0.94, dt*60);
-      if (Math.abs(velX) > 0.00005 || Math.abs(velY) > 0.00005) {
-        yaw += velX;
-        const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), velX);
-        const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), velY);
-        spinner.quaternion.premultiply(qy).premultiply(qx);
-        velX *= damp; velY *= damp;
-      }
-      // idle drift, 0.6s after release, ramps in over 1s
-      const sinceRelease = (now - lastDragTime)/1000;
-      if (sinceRelease > 0.6) {
-        const blend = Math.min(1, (sinceRelease-0.6)/1.0);
-        yaw += 0.0035*blend;
-        const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), 0.0035*blend);
-        const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), 0.0012*blend);
-        spinner.quaternion.premultiply(qy).premultiply(qx);
-      }
-    }
-  }
-
-  renderer.setRenderTarget(rtBack);
-  renderer.clear();
-  renderer.render(bgScene, camera);
-
-  renderer.setRenderTarget(rtFront);
-  renderer.clear();
-  renderer.render(bgScene, camera);
-  renderer.autoClear = false;
-  cubeBack.visible = true; cubeFront.visible = false;
-  renderer.render(scene, camera);
-  renderer.autoClear = true;
-
-  renderer.setRenderTarget(null);
-  renderer.clear();
-  renderer.render(bgScene, camera);
-  renderer.autoClear = false;
-  renderer.clearDepth();
-  cubeBack.visible = false; cubeFront.visible = true;
-  renderer.render(scene, camera);
-  renderer.autoClear = true;
-}
-requestAnimationFrame(animate);
-</script>
+  </div></section>
+  <section id="neuroforge"><div class="tx">
+    <h2>NeuroForge</h2>
+    <p class="big">Give it your data and it designs the neural network for you.</p>
+    <ul>
+      <li><b>94.7% test accuracy</b> on 37 breeds of cats and dogs, 2.8 points above ResNet-18 with 64% fewer parameters.</li>
+      <li><b>8.3 points ahead</b> of the best of five baseline models on ESC-50 audio.</li>
+      <li><b>61 training runs in 79 minutes</b> for a full search, on one Mac.</li>
+    </ul>
+    <p>Python, PyTorch, FastAPI, React and Three.js. <a href="https://github.com/Luciii-v/NEUROFORGE">NeuroForge on GitHub</a></p>
+  </div></section>
+  <section id="lucifer"><div class="tx">
+    <h2>Lucifer</h2>
+    <p class="big">Hold a key, say what you need, and your Mac does it.</p>
+    <ul>
+      <li><b>107 instant commands</b> that run without calling any AI.</li>
+      <li><b>166 automated tests</b> covering its commands, voice and safety checks.</li>
+      <li><b>No audio leaves the Mac.</b> Speech is recognised on the device, and it asks before anything you can’t undo.</li>
+    </ul>
+    <p>Swift and Python, with a choice of Claude, GPT or Gemini for the harder requests. The code is private for now.</p>
+  </div></section>
+  <section id="devbook"><div class="tx">
+    <h2>DevBook</h2>
+    <p class="big">Turns source code into a mind map you can walk through.</p>
+    <ul>
+      <li><b>36 hours</b> from idea to working product, at the Phantasia Hackathon.</li>
+      <li><b>About 40% less time</b> to trace an unfamiliar codebase, by my estimate.</li>
+      <li>Ask it a question and the answer comes from your own files.</li>
+    </ul>
+    <p>React, TypeScript, FastAPI, ChromaDB, and Llama 3.1 on Groq. <a href="https://github.com/Luciii-v/Project-DevBook">DevBook on GitHub</a></p>
+  </div></section>
+  <section id="mouleeta"><div class="tx">
+    <h2>Mouleeta</h2>
+    <p class="big">A cinematic online store for a sustainable fashion brand, live now.</p>
+    <ul>
+      <li><b>100 out of 100</b> for both SEO and best practices in Google Lighthouse.</li>
+      <li><b>23 page types</b>, from the lookbook to checkout and order tracking.</li>
+      <li><b>3 ways to sign in:</b> Google, an email code or a text message.</li>
+    </ul>
+    <p>Next.js, React, TypeScript, Tailwind CSS, Firebase and Shopify. <a href="https://www.mouleeta.shop/">Visit the store</a> or see <a href="https://github.com/Luciii-v/Mouleeta">Mouleeta on GitHub</a></p>
+  </div></section>
+  <section id="aircanvas"><div class="tx">
+    <h2>Air Canvas AI</h2>
+    <p class="big">Draw on a live camera feed with your hand.<span class="cue"> This hand follows yours.</span></p>
+    <ul>
+      <li><b>21 points</b> on the hand tracked, 25 to 30 times a second.</li>
+      <li><b>4 gestures</b> to draw, resize, erase and save.</li>
+      <li><b>0.2 to 2.5 times</b> the brush size, set by a pinch.</li>
+    </ul>
+    <p>Python, MediaPipe, OpenCV and Java. <a href="https://github.com/Luciii-v/air-canvas-ai">Air Canvas AI on GitHub</a></p>
+  </div></section>
+  <section id="steganography"><div class="tx">
+    <h2>Stegano&shy;graphy tool</h2>
+    <p class="big">Hides messages inside images, with no visible change.<span class="cue"> Keep an eye on this one.</span></p>
+    <ul>
+      <li><b>1 step out of 255</b> is the most any colour value moves.</li>
+      <li><b>500,000 characters</b> fit inside a one-megapixel picture.</li>
+      <li><b>Nothing is uploaded.</b> Hiding and reading both happen on your machine.</li>
+    </ul>
+    <p>Python, Pillow and Streamlit. <a href="https://github.com/Luciii-v/Steganography-Tool">Steganography tool on GitHub</a></p>
+  </div></section>
+  <section id="skills"><div class="tx">
+    <h2>What I can build for you</h2>
+    <dl>
+      <div><dt>Websites and online stores</dt><dd>Next.js, React, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, Firebase, Shopify, Vercel</dd></div>
+      <div><dt>AI tools for your own data</dt><dd>RAG, ChromaDB, Groq, Ollama, FastAPI, SQL</dd></div>
+      <div><dt>Machine learning models</dt><dd>PyTorch, neural architecture search, CNNs, transfer learning, Kaggle, Google Colab</dd></div>
+      <div><dt>Computer vision</dt><dd>OpenCV, MediaPipe, Python, Java</dd></div>
+      <div><dt>Mac apps and automation</dt><dd>Swift, Python, Git and GitHub</dd></div>
+      <div><dt>Background</dt><dd>B.Tech in Computer Science and Engineering, Bennett University, finishing May 2029</dd></div>
+    </dl>
+  </div></section>
+  <section id="terminal" hidden><div class="tx">
+    <h2>Try the terminal</h2>
+    <p class="big cue">Whatever you type, the neurons write too.</p>
+    <form class="term" autocomplete="off">
+      <div class="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <label class="ask"><span aria-hidden="true">&gt;</span><input type="text" maxlength="60" aria-label="Type a command" placeholder="Type a command" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+    </form>
+    <div class="tries" role="group" aria-label="Commands to try"><button type="button">whoami</button><button type="button">projects</button><button type="button">say hello</button><button type="button" class="three">show brain</button><button type="button" class="three">show dress</button></div>
+  </div></section>
+  <section id="upfront"><div class="tx">
+    <h2>Get to know a few things upfront</h2>
+    <dl>
+      <div><dt>You work with me directly</dt><dd>I design, build and launch it myself, so you talk to the person writing the code.</dd></div>
+      <div><dt>I work remotely, in English or Hindi</dt><dd>I’m based in New Delhi, which is UTC+5:30.</dd></div>
+      <div><dt>You can check my work first</dt><dd>Five of the six projects here have their code on GitHub, and Mouleeta is a live store you can visit.</dd></div>
+      <div><dt>There are three ways to hire me</dt><dd>Email me, or find me on Upwork or Fiverr.</dd></div>
+      <div><dt>A short message is enough to start</dt><dd>Tell me what it should do, who it’s for and when you need it.</dd></div>
+    </dl>
+  </div></section>
+  <section id="contact"><div class="tx">
+    <h2>Have something to build?</h2>
+    <p class="big">Send me a few lines about it.</p>
+    <a class="mail" href="mailto:mahathavivaanveer@gmail.com">mahathavivaanveer@gmail.com</a>
+    <ul>
+      <li><a href="tel:+917428687759">+91 74286 87759</a></li>
+      <li><a href="https://www.linkedin.com/in/vivaan-veer-mahatha">LinkedIn</a></li>
+      <li><a href="https://github.com/Luciii-v">GitHub</a></li>
+      <li><a href="resume.pdf" download="Vivaan-Veer-Mahatha-Resume.pdf">Download my resume (PDF)</a></li>
+    </ul>
+  </div></section>
+</main>
 
 <script>
-  // ---------- opening intro: counter + curtain wipe ----------
-  // Runs first and unconditionally. If any feature below throws, the intro
-  // must still finish — a stuck curtain would blank the whole page.
-  (function(){
-    const counterEl = document.getElementById('introCounter');
-    const faceEls = document.querySelectorAll('.intro-face');
-    if (!counterEl) { document.body.classList.remove('intro-active'); return; }
-    const dur = 1100, startT = performance.now();
-    // Three real CSS-3D panels — front, top, right — fly in along their own
-    // face normals (translateZ in each face's own rotated space, the
-    // standard way a CSS cube is built) and settle into an actual cube
-    // corner, viewed in perspective — a miniature of the glass cube itself,
-    // so what you watch load is the piece, not a generic spinner.
-    const faceSpec = [
-      { orient:'',               fromZ:116, toZ:32 }, // front
-      { orient:'rotateX(90deg) ', fromZ:138, toZ:32 }, // top
-      { orient:'rotateY(-90deg) ', fromZ:150, toZ:32 }, // right
-    ];
-    function setFaces(p){
-      const inv = 1 - p;
-      faceEls.forEach((el,i)=>{
-        const f = faceSpec[i];
-        if (!f) return;
-        const z = f.toZ + (f.fromZ - f.toZ) * inv;
-        el.style.transform = f.orient + 'translateZ(' + z.toFixed(2) + 'px)';
-        el.style.opacity = String(0.35 + 0.65 * p);
-      });
-    }
-    setFaces(0);
-    function finish(){
-      document.body.classList.remove('intro-active');
-      document.body.classList.add('intro-done');
-      setTimeout(()=>{
-        document.querySelectorAll('.intro-curtain, .intro-inner').forEach(el=>el.remove());
-      }, 1000);
-    }
-    // The counter reaching 100 is a minimum, not a guarantee the real cube is
-    // up — wait for its own ready signal (dispatched once the module script
-    // has actually built the scene) before pulling the curtain back, so the
-    // reveal never beats the thing it's revealing.
-    function waitForCubeThenFinish(){
-      if (window.__cubeReady) { finish(); return; }
-      window.addEventListener('cube-ready', finish, { once:true });
-    }
-    function step(t){
-      try {
-        const p = Math.min(1, (t - startT) / dur);
-        counterEl.textContent = Math.floor(p * 100);
-        setFaces(p);
-        if (p < 1) { requestAnimationFrame(step); return; }
-      } catch(e) { /* fall through to finish regardless */ }
-      setTimeout(waitForCubeThenFinish, 150);
-    }
-    requestAnimationFrame(step);
-    // Absolute safety net: whatever else happens, never leave the curtain up
-    // for more than 4s (covers a thrown error, a stalled rAF, a cube that
-    // never signals ready — anything).
-    setTimeout(()=>{ if (document.body.classList.contains('intro-active')) finish(); }, 4000);
-  })();
-
-  function safe(label, fn){
-    try { fn(); } catch(e) { console.error('[' + label + ']', e); }
-  }
-
-  safe('nav-hint', () => {
-    const hint = document.getElementById('navHint');
-    if (!hint) return;
-    function reveal(){ hint.classList.add('show'); }
-    if (document.body.classList.contains('intro-done')) reveal();
-    else {
-      const obs = new MutationObserver(()=>{
-        if (document.body.classList.contains('intro-done')) { reveal(); obs.disconnect(); }
-      });
-      obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
-    }
-    window.addEventListener('cube-nav', ()=> hint.classList.add('faded'), { once:true });
-    // If nobody's touched it after a while, fade it on its own rather than nagging forever.
-    setTimeout(()=> hint.classList.add('faded'), 9000);
-  });
-
-  safe('reveal', () => {
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold:0.15 });
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  });
-
-  safe('clock', () => {
-    const clockEl = document.getElementById('navClock');
-    const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false });
-    function tickClock(){ if (clockEl) clockEl.textContent = 'IST ' + clockFmt.format(new Date()); }
-    tickClock();
-    setInterval(tickClock, 1000);
-  });
-
-  safe('theme', () => {
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    function applyTheme(t){
-      root.setAttribute('data-theme', t);
-      try { localStorage.setItem('vvm-theme', t); } catch(e) {}
-      try { if (window.__drawHeadline) window.__drawHeadline(); } catch(e) {}
-    }
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem('vvm-theme'); } catch(e) {}
-    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
-    if (themeToggle) {
-      themeToggle.addEventListener('click', ()=>{
-        applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
-      });
-    }
-  });
-
-  safe('resume-download', () => {
-    const btn = document.getElementById('resumeBtn');
-    if (!btn) return;
-    let downloads = null;
-    try {
-      if (window.claude && typeof window.claude.use === 'function') {
-        Promise.resolve(window.claude.use('downloads'))
-          .then(ns => { downloads = ns; if (!ns) btn.disabled = true; })
-          .catch(() => { btn.disabled = true; });
-      } else {
-        btn.disabled = true;
-      }
-    } catch(e) { btn.disabled = true; }
-    btn.addEventListener('click', async ()=>{
-      if (!downloads) return;
-      const original = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Preparing…';
-      try {
-        const res = await fetch('./resume.pdf');
-        const blob = await res.blob();
-        await downloads.save({ filename: 'Vivaan Veer Mahatha - Resume.pdf', data: blob });
-      } catch (e) {
-        // viewer declined, or the save failed — fail quietly, no retry loop
-      } finally {
-        btn.disabled = false; btn.textContent = original;
-      }
-    });
-  });
-
-  safe('scroll-spy', () => {
-    const sectionToNav = {
-      hero:'#hero', stats:'#work', capabilities:'#work', work:'#work',
-      skills:'#contact', faq:'#contact', education:'#contact', terminal:'#contact', contact:'#contact'
-    };
-    // Which cube face each section belongs to — finer-grained than the nav
-    // grouping above, since the cube has a distinct Skills face the nav
-    // folds into Contact.
-    const sectionToFace = {
-      hero:0, stats:0, capabilities:0,
-      work:1,
-      skills:2,
-      faq:3, education:3, terminal:3, contact:3
-    };
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    function setActiveNav(href){
-      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === href));
-    }
-    const spySections = Object.keys(sectionToNav).map(id => document.getElementById(id)).filter(Boolean);
-    const spyObserver = new IntersectionObserver((entries)=>{
-      const visible = entries.filter(e => e.isIntersecting)
-        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) {
-        setActiveNav(sectionToNav[visible.target.id]);
-        const face = sectionToFace[visible.target.id];
-        if (face !== undefined && window.__setFaceVisual) window.__setFaceVisual(face);
-      }
-    }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
-    // Don't start observing while the intro curtain is still up: body carries
-    // `overflow:hidden; height:100%` during intro-active, which can distort
-    // the very first layout pass enough that the opening read picks the
-    // wrong section — and since IntersectionObserver only fires again on a
-    // real change, a bogus first read (eg. "Work" highlighted while sitting
-    // on Hero) can stick silently until the next scroll. Wait for the real,
-    // settled layout before taking that first reading.
-    function startSpying(){ spySections.forEach(sec => spyObserver.observe(sec)); }
-    if (document.body.classList.contains('intro-done')) startSpying();
-    else {
-      const obs = new MutationObserver(()=>{
-        if (document.body.classList.contains('intro-done')) { startSpying(); obs.disconnect(); }
-      });
-      obs.observe(document.body, { attributes:true, attributeFilter:['class'] });
-    }
-  });
-
-  safe('expandable-projects', () => {
-    document.querySelectorAll('.proj-toggle').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const row = btn.closest('.project');
-        const open = row.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
-        btn.firstChild.textContent = open ? 'Hide details ' : 'Case study ';
-      });
-    });
-  });
-
-  safe('exit-intent', () => {
-    // If the cursor heads for the tab bar / address bar, the cube turns to
-    // face Contact — once per visit, and never while the intro is still
-    // running or before the cube itself is actually up.
-    let fired = false;
-    document.addEventListener('mouseleave', (e)=>{
-      if (fired) return;
-      if (e.clientY > 4) return; // only a true exit toward the top of the viewport
-      if (document.body.classList.contains('intro-active')) return;
-      if (!window.__setFaceVisual) return;
-      fired = true;
-      window.__setFaceVisual(3);
-    });
-  });
-
-  safe('github-stats', () => {
-    // Pull real star counts and last-push dates for the linked repos, so the
-    // case studies show current numbers instead of static text. Fails silent
-    // (no network, rate-limited, offline) — a missing stat line is invisible.
-    function timeAgo(date){
-      const days = Math.floor((Date.now() - date.getTime()) / 86400000);
-      if (days <= 0) return 'today';
-      if (days === 1) return '1d ago';
-      if (days < 30) return days + 'd ago';
-      const months = Math.floor(days / 30);
-      if (months < 12) return months + 'mo ago';
-      return Math.floor(months / 12) + 'y ago';
-    }
-    document.querySelectorAll('.project .side .gh').forEach(link=>{
-      const m = link.getAttribute('href').match(/github\.com\/([^\/]+)\/([^\/?#]+)/i);
-      if (!m) return;
-      const owner = m[1], repo = m[2];
-      const key = 'gh-stats:' + owner + '/' + repo;
-      const stat = document.createElement('span');
-      stat.className = 'gh-stats';
-      link.insertAdjacentElement('afterend', stat);
-
-      function render(data){
-        if (!data || typeof data.stargazers_count !== 'number') return;
-        const parts = ['★ ' + data.stargazers_count];
-        if (data.pushed_at) parts.push('Updated ' + timeAgo(new Date(data.pushed_at)));
-        stat.textContent = parts.join(' · ');
-      }
-      let cached = null;
-      try { cached = JSON.parse(sessionStorage.getItem(key)); } catch(e) {}
-      if (cached) { render(cached); return; }
-
-      fetch('https://api.github.com/repos/' + owner + '/' + repo, { headers:{ 'Accept':'application/vnd.github+json' } })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (!data) return;
-          render(data);
-          try { sessionStorage.setItem(key, JSON.stringify(data)); } catch(e) {}
-        })
-        .catch(()=>{});
-    });
-  });
-
-  safe('magnetic-hover', () => {
-    document.querySelectorAll('.arrow, .cta, .theme-toggle').forEach(el=>{
-      el.addEventListener('mousemove', (e)=>{
-        const r = el.getBoundingClientRect();
-        const mx = e.clientX - (r.left + r.width/2);
-        const my = e.clientY - (r.top + r.height/2);
-        el.style.transform = `translate(${mx*0.25}px, ${my*0.25}px)`;
-      });
-      el.addEventListener('mouseleave', ()=>{ el.style.transform = ''; });
-    });
-  });
-
-  safe('cursor-glow', () => {
-    if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-    const glow = document.getElementById('cursorGlow');
-    if (!glow) return;
-    let tx = 0, ty = 0, raf = null;
-    function paint(){
-      raf = null;
-      glow.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
-    }
-    window.addEventListener('mousemove', (e)=>{
-      tx = e.clientX; ty = e.clientY;
-      glow.classList.add('active');
-      if (!raf) raf = requestAnimationFrame(paint);
-    }, { passive:true });
-    window.addEventListener('mouseleave', ()=> glow.classList.remove('active'));
-  });
-
-  safe('terminal', () => {
-    const out = document.getElementById('termOutput');
-    const input = document.getElementById('termInput');
-    const box = document.getElementById('termBox');
-    if (!out || !input) return;
-
-    function line(text, cls){
-      const p = document.createElement('p');
-      p.className = 'term-line' + (cls ? ' ' + cls : '');
-      p.textContent = text;
-      out.appendChild(p);
-      out.scrollTop = out.scrollHeight;
-    }
-    function flash(el){
-      if (!el) return;
-      el.style.transition = 'none';
-      el.style.background = 'rgba(var(--fg-rgb),.12)';
-      requestAnimationFrame(()=>{
-        el.style.transition = 'background .6s ease';
-        el.style.background = '';
-      });
-    }
-
-    const projects = Array.from(document.querySelectorAll('#work .project'));
-
-    const COMMANDS = {
-      help(){
-        line('Available: whoami, skills, projects, open <n>, contact, resume, theme [light|dark], cube [home|work|skills|contact], github, linkedin, clear');
-      },
-      whoami(){
-        line('Vivaan Veer Mahatha — B.Tech CS @ Bennett University. Full-stack + ML developer.');
-        line('Building NeuroForge, DevBook and a few other things you can see in Work.');
-      },
-      skills(){
-        document.querySelectorAll('#skills .skill-cat').forEach(cat=>{
-          const label = cat.querySelector('.cat-label')?.textContent || '';
-          const items = Array.from(cat.querySelectorAll('.items span')).map(s=>s.textContent).join(', ');
-          line(label + ': ' + items);
-        });
-      },
-      projects(){
-        projects.forEach((p,i)=>{
-          const name = p.querySelector('h3')?.textContent || ('Project ' + (i+1));
-          const result = p.querySelector('.result')?.textContent || '';
-          line((i+1) + '. ' + name + (result ? ' — ' + result : ''));
-        });
-        line('type "open <n>" to jump to one');
-      },
-      open(arg){
-        const n = parseInt(arg, 10);
-        if (!n || !projects[n-1]) { line('usage: open <project number> — try "projects" first', 'err'); return; }
-        const el = projects[n-1];
-        el.scrollIntoView({ behavior:'smooth', block:'center' });
-        flash(el);
-        el.classList.add('open');
-        const toggle = el.querySelector('.proj-toggle');
-        if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.firstChild.textContent = 'Hide details '; }
-        line('opened ' + (el.querySelector('h3')?.textContent || ('project ' + n)));
-      },
-      contact(){
-        document.getElementById('contact')?.scrollIntoView({ behavior:'smooth' });
-        line('scrolling to contact…');
-      },
-      resume(){
-        const btn = document.getElementById('resumeBtn');
-        if (btn) { btn.click(); line('preparing resume download…'); }
-        else line('resume button not found', 'err');
-      },
-      theme(arg){
-        const root = document.documentElement;
-        const cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const next = (arg === 'light' || arg === 'dark') ? arg : (cur === 'light' ? 'dark' : 'light');
-        if (next !== cur) document.getElementById('themeToggle')?.click();
-        line('theme → ' + next);
-      },
-      cube(arg){
-        if (!window.__goToFace || !window.__FACES) { line('cube is still warming up — try again in a second', 'err'); return; }
-        const names = window.__FACES.map(f=>f.label.toLowerCase());
-        const i = names.indexOf((arg||'').toLowerCase());
-        if (i === -1) { line('usage: cube [home|work|skills|contact]', 'err'); return; }
-        window.__goToFace(i);
-        line('cube → ' + window.__FACES[i].label);
-      },
-      github(){ window.open('https://github.com/Luciii-v', '_blank', 'noopener'); line('opening GitHub…'); },
-      linkedin(){ window.open('https://www.linkedin.com/in/vivaan-veer-mahatha', '_blank', 'noopener'); line('opening LinkedIn…'); },
-      sudo(){ line("permission denied — I don't even have root on this one.", 'err'); },
-      clear(){ out.innerHTML = ''; },
-    };
-
-    line('type "help" to see what this does');
-
-    const history = [];
-    let historyPos = -1;
-    input.addEventListener('keydown', (e)=>{
-      if (e.key === 'Enter') {
-        const raw = input.value.trim();
-        input.value = '';
-        if (!raw) return;
-        history.push(raw); historyPos = history.length;
-        line(raw, 'cmd');
-        const [cmd, ...rest] = raw.split(/\s+/);
-        const fn = COMMANDS[cmd.toLowerCase()];
-        if (fn) { try { fn(rest.join(' ')); } catch(err){ line('error running that command', 'err'); } }
-        else line('command not found: ' + cmd + ' — try "help"', 'err');
-      } else if (e.key === 'ArrowUp') {
-        if (historyPos > 0) { historyPos--; input.value = history[historyPos]; e.preventDefault(); }
-      } else if (e.key === 'ArrowDown') {
-        if (historyPos < history.length - 1) { historyPos++; input.value = history[historyPos]; }
-        else { historyPos = history.length; input.value = ''; }
-        e.preventDefault();
-      }
-    });
-    box?.addEventListener('click', ()=> input.focus());
-  });
+/* The terminal. It talks to the neurons through window.neurons, and still works when the 3D is off */
+(()=>{
+  const $=q=>document.querySelector(q),sec=$('#terminal'),form=$('.term'),out=$('.out'),input=$('.ask input'),past=[];let at=0;sec.hidden=false;
+  const work=[['neuroforge','NeuroForge','designs neural networks'],['lucifer','Lucifer','runs your Mac by voice'],['devbook','DevBook','maps a codebase'],['mouleeta','Mouleeta','online fashion store'],['aircanvas','Air Canvas AI','draws with your hand'],['steganography','Steganography tool','hides messages in photos']];
+  const shapes={brain:'top',network:'neuroforge',laptop:'lucifer',map:'devbook',dress:'mouleeta',hand:'aircanvas',photo:'steganography',hills:'skills',cards:'upfront',neurons:'contact'},also={me:'photo',vivaan:'photo',face:'photo',portrait:'photo',store:'dress',mac:'laptop',ai:'network'};
+  const flat=t=>t.toLowerCase().replace(/[^a-z0-9]/g,''),go=id=>{input.blur();$('#'+id).scrollIntoView()};
+  /* text only, never HTML, so nothing a visitor types can run. {like this} becomes a command to press */
+  const fill=(p,t)=>{t.split(/(\{[^}]+\})/).forEach(b=>{if(b[0]==='{'){const k=document.createElement('button');k.type='button';k.textContent=b.slice(1,-1);k.onclick=()=>run(k.dataset.run||k.textContent);p.append(k)}else p.append(b)});return p};
+  const say=(t,c='')=>{const p=document.createElement('p');p.className=c;fill(p,t);out.append(p);return p};
+  const row=(a,b,cmd)=>{const p=document.createElement('p'),l=document.createElement('span'),r=document.createElement('span');p.className='two';fill(l,a);r.textContent=b;p.append(l,r);out.append(p);if(cmd)l.querySelector('button').dataset.run=cmd};
+  const N=()=>document.documentElement.classList.contains('plain')?null:window.neurons,big=t=>N()&&N().say(t);
+  const cmds={
+    help(){row('{projects}','see what I have built');row('{open lucifer}','go to a project, by name or number');row('{services}','what I can build for you');if(N()){row('{say hello}','the neurons write your words');row('{show}','turn the neurons into something')}say('Also {whoami}, {contact}, {resume}, {github}, {linkedin} and {clear}.');big('help')},
+    whoami(){say('Vivaan Veer Mahatha, freelance full-stack and machine learning developer in New Delhi.');say('I build websites, AI tools and machine learning models. Try {projects} or {contact}.');big('Hi, I’m Vivaan')},
+    projects(){work.forEach((w,i)=>row(`{${i+1}. ${w[1].replace(' tool','')}}`,w[2],'open '+(i+1)));big('6 projects')},
+    open(q){const k=flat(q),w=work[parseInt(q,10)-1]||(k&&work.find(w=>k.length>2?flat(w[1]).includes(k):flat(w[1]).startsWith(k)));if(!w)return say(q?`I have no project called "${q}". Try {projects}.`:'Which one? Try {projects} for the list.','no');say(`Going to ${w[1]}.`);go(w[0])},
+    services(){document.querySelectorAll('#skills dt').forEach(d=>d.textContent==='Background'||say(d.textContent));say('Have something in mind? {contact}');big('What do you need?')},
+    say(q){if(!q)return say('Say what? For example, say hello.','no');if(!N())return say(q);big(q);say('The neurons are on it.')},
+    show(q){const k=also[flat(q)]||flat(q);if(!q)return say('I can show {brain}, {network}, {laptop}, {map}, {dress}, {hand}, {photo}, {hills}, {cards} or {neurons}.');if(!shapes[k])return say(`I can’t turn into "${q}". Type {show} for the ones I know.`,'no');if(!N())return say('The 3D is off on this device, so there is nothing to rewire.','no');N().show(shapes[k]);say(k==='brain'?'There it is. Drag it to turn it.':k==='hand'&&matchMedia('(hover:hover)').matches?'There it is. It follows your pointer.':'There it is.');say('Type {clear} to get the screen back.')},
+    contact(){say('Going to Contact.');go('contact')},hire(){cmds.contact()},email(){cmds.contact()},
+    resume(){$('a[download]').click();say('Downloading my resume.');big('Resume')},
+    github(){window.open('https://github.com/Luciii-v','_blank','noopener');say('Opening GitHub.')},linkedin(){window.open('https://www.linkedin.com/in/vivaan-veer-mahatha','_blank','noopener');say('Opening LinkedIn.')},
+    sudo(){say('Permission denied. Even I don’t have root on this one.','no');big('Nope')},
+    clear(){out.textContent='';N()&&N().type('')}};
+  cmds.skills=cmds.services;cmds.ls=cmds.projects;cmds.hi=cmds.hello=()=>{say('Hello. Type {help} to see what I can do.');big('Hello')};cmds.hey=cmds.hi;
+  function run(raw){const t=raw.replace(/[{}]/g,'').trim();if(!t)return;past.push(t);at=past.length;const cut=t.search(/\s/),c=(cut<0?t:t.slice(0,cut)).toLowerCase(),rest=cut<0?'':t.slice(cut).trim(),k=flat(t);
+    const from=say('','in');from.textContent=t;N()&&N().type(t);
+    try{if(Object.hasOwn(cmds,c))cmds[c](rest);else if(Object.hasOwn(shapes,also[k]||k))cmds.show(k);else if(k.length>2&&work.some(w=>flat(w[1]).startsWith(k)))cmds.open(t);else{say(`I don’t know "${t}". Try {help}.`,'no');big('?')}}catch(e){console.warn(e);say('That one didn’t work. Try {help}.','no')}
+    out.scrollTop=c==='clear'?0:Math.min(out.scrollHeight,from.offsetTop-out.offsetTop-12)}
+  form.addEventListener('submit',e=>{e.preventDefault();const t=input.value;input.value='';run(t)});
+  form.addEventListener('click',e=>{if(!e.target.closest('button')&&!String(getSelection()))input.focus({preventScroll:true})});
+  input.addEventListener('input',()=>N()&&N().type(input.value));input.addEventListener('focus',()=>N()&&N().type(input.value));
+  input.addEventListener('keydown',e=>{const d=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!d)return;e.preventDefault();at=Math.max(0,Math.min(past.length,at+d));input.value=past[at]||'';N()&&N().type(input.value)});
+  document.querySelectorAll('.tries button').forEach(b=>b.onclick=()=>run(b.textContent));
+  say('Type {help} to see what I can do.');
+})();
 </script>
+<script src="assets/portrait-data.js"></script>
+<script src="assets/brain-data.js"></script>
+<script type="module">
+import * as THREE from 'three';
+await document.fonts.load('800 100px "Funnel Display"').catch(()=>{});
 
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, small=innerWidth<=860;
+const N=small?2100:3700, EMAX=small?4300:7600, CH=46, V3=THREE.Vector3, TAU=Math.PI*2;
+let sd=11; const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647}, rr=(a,b)=>a+(b-a)*rnd();
+const cl=x=>x<0?0:x>1?1:x, ss=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)}, mix=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- drawing: neurons, their glow, and the synapses between them ---------- */
+const canvas=document.getElementById('gl'), R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+R.outputColorSpace=THREE.LinearSRGBColorSpace; R.setClearColor(new THREE.Color().setRGB(10/255,6/255,32/255,THREE.LinearSRGBColorSpace),1);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(30,1,1,700);
+const U={uPx:{value:1},uD:{value:80},uT:{value:0},uRes:{value:new THREE.Vector2()},uW:{value:1.5},uG:{value:1}};
+const MAGMA=`vec3 magma(float t){t=clamp(t,0.,1.);
+ return vec3(-.002136,-.00075,-.005386)+t*(vec3(.25166,.677523,2.494027)+t*(vec3(8.353717,-3.57772,.314468)+t*(vec3(-27.668733,14.264731,-13.649213)+t*(vec3(52.17614,-27.943606,12.944169)+t*(vec3(-50.768525,29.046583,4.234153)+t*vec3(18.655705,-11.489774,-5.601962))))));}
+ uniform float uD; float haze(float d){return clamp(1.12-smoothstep(uD-16.,uD+58.,d)*.92,0.,1.);}`;
+const pos=new Float32Array(N*3), dat=new Float32Array(N*3);
+const pg=new THREE.BufferGeometry(); const aP=new THREE.BufferAttribute(pos,3).setUsage(THREE.DynamicDrawUsage), aD=new THREE.BufferAttribute(dat,3).setUsage(THREE.DynamicDrawUsage);
+pg.setAttribute('position',aP); pg.setAttribute('dat',aD);
+const cell=new THREE.Points(pg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:true,
+  vertexShader:`attribute vec3 dat;uniform float uPx;varying vec3 vD;varying float vZ;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vZ=-m.z;vD=dat;gl_Position=projectionMatrix*m;vec4 f=projectionMatrix*vec4(m.xy,m.z+dat.x*.5,1.);gl_Position.z=f.z/f.w*gl_Position.w;gl_PointSize=clamp(dat.x*uPx/max(vZ,1.),0.,160.);}`,
+  fragmentShader:MAGMA+`varying vec3 vD;varying float vZ;void main(){if(vD.z<.02||vD.x<.02)discard;vec2 p=gl_PointCoord*2.-1.;p.y=-p.y;float r=dot(p,p);if(r>1.)discard;
+   vec3 n=vec3(p,sqrt(1.-r));float l=.5+.6*max(dot(n,normalize(vec3(-.45,.6,.66))),0.);float h=haze(vZ);
+   vec3 c=magma(vD.y)*l+magma(min(1.,vD.y+.35))*pow(n.z,5.)*.42;gl_FragColor=vec4(mix(vec3(.039,.0235,.1255),c,h*vD.z),smoothstep(1.,.72,r));}`}));
+const glow=new THREE.Points(pg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor,
+  vertexShader:`attribute vec3 dat;uniform float uPx;varying float vA,vV,vZ;void main(){vec4 m=modelViewMatrix*vec4(position,1.);vZ=-m.z;vA=dat.y;vV=dat.z;gl_Position=projectionMatrix*m;gl_PointSize=dat.y<.45?0.:clamp((dat.x*.7+.2)*(3.+4.5*dat.y)*uPx/max(vZ,1.),0.,240.);}`,
+  fragmentShader:MAGMA+`uniform float uG;varying float vA,vV,vZ;void main(){float r=length(gl_PointCoord*2.-1.);if(r>1.||vA<.45)discard;float g=pow(1.-r,2.6)*smoothstep(.45,1.,vA)*.34*uG*vV*haze(vZ);gl_FragColor=vec4(magma(vA*.74)*g,1.);}`}));
+const EC=EMAX*2, eA=new Float32Array(EC*3), eB=new Float32Array(EC*3), eC=new Float32Array(EC*4);
+const lg=new THREE.InstancedBufferGeometry(); lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,-1,0,1,-1,0,1,1,0,0,1,0]),3)); lg.setIndex([0,1,2,0,2,3]);
+const iA=new THREE.InstancedBufferAttribute(eA,3).setUsage(THREE.DynamicDrawUsage), iB=new THREE.InstancedBufferAttribute(eB,3).setUsage(THREE.DynamicDrawUsage), iC=new THREE.InstancedBufferAttribute(eC,4).setUsage(THREE.DynamicDrawUsage);
+lg.setAttribute('a',iA);lg.setAttribute('b',iB);lg.setAttribute('c',iC);
+const wire=new THREE.Mesh(lg,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+  vertexShader:`attribute vec3 a,b;attribute vec4 c;uniform vec2 uRes;uniform float uW;varying float vS,vL,vA,vK,vP,vZ;void main(){vec4 ma=modelViewMatrix*vec4(a,1.),mb=modelViewMatrix*vec4(b,1.);
+   vec4 ca=projectionMatrix*ma,cb=projectionMatrix*mb;vec2 na=ca.xy/ca.w,nb=cb.xy/cb.w,d=(nb-na)*uRes;float ln=length(d);d=ln>.001?d/ln:vec2(1.,0.);
+   vec4 q=mix(ca,cb,position.x);q.xy+=vec2(-d.y,d.x)*position.y*uW/uRes*2.*q.w;gl_Position=(ca.w<1.||cb.w<1.)?vec4(2.,2.,2.,1.):q;
+   vS=position.y;vL=position.x;vA=mix(c.x,c.y,position.x);vK=c.z;vP=c.w;vZ=mix(-ma.z,-mb.z,position.x);}`,
+  fragmentShader:MAGMA+`uniform float uT;varying float vS,vL,vA,vK,vP,vZ;void main(){float w=1.-vS*vS;float on=step(.84,fract(vP*37.7));float h=fract(uT*(.35+.5*fract(vP*7.3))+vP*9.);
+   float s=on*exp(-pow((vL-h)*7.,2.));vec3 c=magma(min(1.,vA*.95+.08+s*.55));gl_FragColor=vec4(c*w*(vK+s*.75*min(1.,vK*4.))*haze(vZ),1.);}`}));
+wire.frustumCulled=cell.frustumCulled=glow.frustumCulled=false; cell.renderOrder=0;wire.renderOrder=1;glow.renderOrder=2; scene.add(cell,wire,glow);
+
+/* ---------- building blocks for the shapes ---------- */
+function knn(P,k,maxD,ok){ /* join each point to its nearest neighbours */
+  const G=new Map(),key=(x,y,z)=>x*73856093^y*19349663^z*83492791,c=v=>Math.floor(v/maxD),E=[],seen=new Set();
+  P.forEach((p,i)=>{const h=key(c(p.p[0]),c(p.p[1]),c(p.p[2]));G.has(h)?G.get(h).push(i):G.set(h,[i])});
+  P.forEach((p,i)=>{const near=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let d=-1;d<2;d++)for(const j of G.get(key(c(p.p[0])+a,c(p.p[1])+b,c(p.p[2])+d))||[]){if(j===i)continue;const q=P[j].p,l=Math.hypot(q[0]-p.p[0],q[1]-p.p[1],q[2]-p.p[2]);if(l<maxD)near.push([l,j])}
+    near.sort((x,y)=>x[0]-y[0]);let n=0;for(const [,j] of near){if(n>=k)break;const id=i<j?i*1e5+j:j*1e5+i;if(seen.has(id)){n++;continue}if(ok&&!ok(p,P[j]))continue;seen.add(id);E.push([i,j,1]);n++}});
+  return E;
+}
+const ball=(P,c,r,n,o)=>{for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,s=Math.sqrt(1-y*y),a=i*2.39996;P.push({p:[c[0]+Math.cos(a)*s*r,c[1]+y*r,c[2]+Math.sin(a)*s*r],...o})}};
+const secs=[...document.querySelectorAll('main section')],txs=secs.map(s=>s.firstElementChild),forms=[],F={};
+const spread=v=>{v&=1023;v=(v|v<<16)&0x30000ff;v=(v|v<<8)&0x300f00f;v=(v|v<<4)&0x30c30c3;return (v|v<<2)&0x9249249};
+/* Each shape is filed under the id of its section. P: points {p, s:size, a:activation, v:visibility}. E: joins [i, j, strength] */
+function add(id,P,E,o){
+  if(P.length>N)P.length=N;
+  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9]; P.forEach(q=>q.p.forEach((v,k)=>{lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v)})); const sz=Math.max(...hi.map((h,k)=>h-lo[k]));
+  /* order along a space-filling curve, so neighbours stay together and travel as one fragment */
+  const ord=P.map((q,i)=>[spread((q.p[0]-lo[0])/sz*1023|0)*4+spread((q.p[1]-lo[1])/sz*1023|0)*2+spread((q.p[2]-lo[2])/sz*1023|0),i]).sort((a,b)=>a[0]-b[0]);
+  const slot=new Array(N).fill(null), at=new Int32Array(P.length); ord.forEach(([,i],k)=>{const s=Math.floor(k*N/P.length);slot[s]=P[i];at[i]=s});
+  for(let i=0;i<N;i++) if(!slot[i]) slot[i]={free:1,p:[rr(-62,62),rr(-22,52),rr(-75,-14)],s:rr(.18,.55),a:rr(.12,.3),v:.42,w:rnd()*TAU};
+  slot.forEach(s=>{s.s??=.6;s.a??=.4;s.v??=1});
+  E=E.filter(([i,j])=>i<P.length&&j<P.length).slice(0,EMAX);
+  const e={n:E.length,i:new Int32Array(E.length),j:new Int32Array(E.length),r:new Float32Array(E.length),k:new Float32Array(E.length),f:new Float32Array(E.length)};
+  E.forEach(([i,j,k],q)=>{e.i[q]=at[i];e.j[q]=at[j];e.k[q]=k*(o.wire??.3);e.f[q]=rnd();e.r[q]=o.elastic?0:Math.hypot(...P[i].p.map((v,d)=>v-P[j].p[d]))});
+  const nc=Math.ceil(N/CH),cen=[],del=[]; for(let c=0;c<nc;c++){const s=[0,0,0];let n=0;for(let i=c*CH;i<Math.min(N,c*CH+CH);i++)if(!slot[i].free){n++;for(let d=0;d<3;d++)s[d]+=slot[i].p[d]}cen.push(n?s.map(v=>v/n):[0,o.cy,0]);del.push(cl((cen[c][0]-lo[0])/(hi[0]-lo[0]||1))*.6+rnd()*.4)}
+  forms[secs.findIndex(s=>s.id===id)]=F[id]={slot,e,cen,del,...o};
+}
+
+/* ---------- opening: a brain, from real surface data ---------- */
+/* Points come in levels, coarse to fine. The flying neurons are the coarse ones; the rest grow in between them once those have landed (full: 0 to 1) */
+const BR={k:.205,cy:16,yaw:Math.PI-.62,vy:.17,way:1,hold:0,pitch:0,vp:0,tx:0,ty:0,ux:0,uy:0,grab:null,full:0,view:new V3(0,0,1),sun:new V3(0,1,0),heat:Array.from({length:7},()=>new THREE.Vector4(0,0,0,0))};
+const BU={uFull:{value:0},uYaw:{value:new THREE.Vector2(1,0)},uHeat:{value:BR.heat},uNow:{value:0}}; let cortex;
+/* right, front and up in millimetres, on the folds that do each job */
+const spots=[[40,46,24],[-66,-22,4],[30,-62,58],[-24,62,-8],[-40,-24,62],[16,-102,4]];
+{
+  const raw=Uint8Array.from(atob(BRAIN.data),c=>c.charCodeAt(0)),dv=new DataView(raw.buffer),n=small?BRAIN.levels[2]:raw.length/9,lead=small?1880:BRAIN.levels[1],k=BR.k,P=[],E=[];
+  const pp=new Float32Array(n*3),nn=new Float32Array(n*3),dd=new Float32Array(n*2);
+  for(let i=0;i<n;i++){const o=i*9,q=j=>dv.getUint16(o+j*2,true)/65535*220-110,b=raw[o+8];let x=raw[o+6]/127.5-1,y=raw[o+7]/127.5-1,z=1-Math.abs(x)-Math.abs(y);if(z<0){const X=x;x=(1-Math.abs(y))*(X<0?-1:1);y=(1-Math.abs(X))*(y<0?-1:1)}const l=Math.hypot(x,y,z);
+    /* front is +x, up is +y, the right half is +z */
+    pp.set([(q(1)+18)*k,(q(2)-2.5)*k+BR.cy,q(0)*k],i*3);nn.set([y/l,z/l,x/l],i*3);dd.set([(b/3|0)/84*3.5-1.6,b%3],i*2)}
+  spots.forEach((s,h)=>{const t=[(s[1]+18)*k,(s[2]-2.5)*k+BR.cy,s[0]*k];let bd=1e9,bi=0;for(let i=0;i<n;i++){const d=(pp[i*3]-t[0])**2+(pp[i*3+1]-t[1])**2+(pp[i*3+2]-t[2])**2+(dd[i*2]>0?4:0);if(d<bd){bd=d;bi=i}}BR.heat[h].set(pp[bi*3],pp[bi*3+1],pp[bi*3+2],0);spots[h]={p:new V3(...pp.slice(bi*3,bi*3+3)),n:new V3(...nn.slice(bi*3,bi*3+3))}});
+  const up=small?.2:.26;for(let i=0;i<lead;i++){const a=i*3,m=[nn[a],nn[a+1],nn[a+2]],crown=1/(1+Math.exp(dd[i*2]*3.2));P.push({p:[pp[a]+m[0]*up,pp[a+1]+m[1]*up,pp[a+2]+m[2]*up],m,crown,s:small?.86:.66,a:.4,r:rnd()})}
+  knn(P,3,small?1.7:1.35,(a,b)=>a.m[0]*b.m[0]+a.m[1]*b.m[1]+a.m[2]*b.m[2]>.35).forEach(e=>E.push(e));
+  add('top',P,E,{hw:17.9,hh:15.6,cy:BR.cy,az:0,el:.1,sx:.165,sy:-.005,aw:.62,ah:.8,wire:.85,glow:.42,
+    live(s,t,o){if(s.free)return;const m=s.m,v=BR.view,u=BR.sun,f=m[0]*v.x+m[1]*v.y+m[2]*v.z,l=.4+.75*Math.max(0,m[0]*u.x+m[1]*u.y+m[2]*u.z),F=BR.full;let h=0;for(const q of BR.heat){if(q.w<.01)continue;const d=(s.p[0]-q.x)**2+(s.p[1]-q.y)**2+(s.p[2]-q.z)**2;h+=q.w*Math.exp(-d/18)}
+      const beat=still?0:Math.pow(.5+.5*Math.sin(s.p[0]*.42+Math.sin(s.p[1]*.38+s.p[2]*.3)*2.1-t*1.25),26)*s.crown;o.v=mix(1,ss((f+.05)/.3)*(.3+.7*l),F);o.a=mix(.46,(.14+.46*s.crown)*l+.1,F)+h*.46+beat*.5;o.s=s.s*mix(1.25,.66+.3*Math.min(1,h)+beat*.34,F)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pp,3));g.setAttribute('nrm',new THREE.BufferAttribute(nn,3));g.setAttribute('d',new THREE.BufferAttribute(dd,2));
+  cortex=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:{...U,...BU},transparent:true,depthWrite:true,fragmentShader:cell.material.fragmentShader,
+    vertexShader:`attribute vec3 nrm;attribute vec2 d;uniform float uPx,uFull,uNow;uniform vec2 uYaw;uniform vec4 uHeat[7];varying vec3 vD;varying float vZ;
+     vec3 turn(vec3 p){return vec3(p.x*uYaw.x+p.z*uYaw.y,p.y,p.z*uYaw.x-p.x*uYaw.y);}
+     void main(){vec4 m=modelViewMatrix*vec4(turn(position),1.);vec3 n=normalize((viewMatrix*vec4(turn(nrm),0.)).xyz);float f=dot(n,normalize(-m.xyz)),l=.36+.78*max(dot(n,normalize(vec3(-.42,.68,.6))),0.);
+      float crown=1./(1.+exp(d.x*3.4)),h=0.;for(int i=0;i<7;i++){vec3 q=position-uHeat[i].xyz;float r=dot(q,q);h+=uHeat[i].w*exp(-r/18.)*(.8+.2*sin(uNow*5.-sqrt(r)*1.7));}
+      /* quiet signals running along the folds */
+      float w=pow(.5+.5*sin(position.x*.42+sin(position.y*.38+position.z*.3)*2.1-uNow*1.25),22.)*crown*(d.y<.5?1.:.45);
+      float a=(d.y<.5?mix(.05,.63,crown*crown*(3.-2.*crown)):mix(.06,.44,crown))*l+h*(.16+.42*crown)+w*.26+pow(1.-clamp(f,0.,1.),3.)*.16*crown;
+      float s=${(small?.68:.45).toFixed(2)}*uFull*smoothstep(-.22,.02,f)*(.88+.2*crown);vZ=-m.z;vD=vec3(s,min(1.,a),clamp(.16+.9*l*mix(.5,1.,crown)+h*.5+w*.3,0.,1.));
+      gl_Position=projectionMatrix*m;vec4 e=projectionMatrix*vec4(m.xy,m.z+s*.5,1.);gl_Position.z=e.z/e.w*gl_Position.w;gl_PointSize=s*uPx/max(vZ,1.);}`}));
+  cortex.frustumCulled=false;scene.add(cortex);
+}
+/* ---------- NeuroForge: a network that keeps redesigning itself ---------- */
+{
+  const G=small?[10,9,8,6,5,4]:[14,12,10,8,7,5],P=[],E=[],ids=[],gap=7.4,x0=-((G.length)*gap)/2;
+  /* four candidate designs: how much of each layer is in use, and how far apart layers sit */
+  const cand=[[1,.75,.8,.9,.6,1],[.8,1,.5,1,1,.6],[1,.5,1,.55,.8,1],[.65,.9,.9,.7,1,.8]];
+  G.forEach((n,l)=>{const row=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++){const q=Math.max(Math.abs(i-(n-1)/2),Math.abs(j-(n-1)/2))/((n-1)/2);row.push(P.length);P.push({p:[x0+l*gap,13+(i-(n-1)/2)*1.62,(j-(n-1)/2)*1.62],s:.86+l*.09,a:.34,l,q,n,r:rnd(),k:1})}ids.push(row)});
+  const out=[];for(let i=0;i<10;i++){out.push(P.length);P.push({p:[x0+G.length*gap,13+(i-4.5)*2.1,0],s:1.5,a:.5,l:G.length,q:0,n:10,r:i===6?1:rnd()*.4,k:1})}ids.push(out);
+  const per=small?4:6; for(let l=0;l<ids.length-1;l++)for(const i of ids[l]){const m=l===ids.length-2?3:per;for(let k=0;k<m;k++)E.push([i,ids[l+1][(rnd()*ids[l+1].length)|0],.55+rnd()*.5])}
+  const use=(l,q,t)=>{if(l>=G.length)return 1;const c=still?0:t/4.6,a=Math.floor(c)%4,b=(a+1)%4,w=ss((c%1-.62-l*.03)/.2),m=z=>cl((cand[z][l]-q)*9+1);return mix(m(a),m(b),w)};
+  const beads=Math.min(N-P.length-60,small?1100:2300); for(let i=0;i<beads;i++){const e=E[(rnd()*E.length)|0];P.push({p:[...P[e[0]].p],s:.3,a:.8,b:[P[e[0]],P[e[1]]],r:rnd()})}
+  add('neuroforge',P,E,{hw:24,hh:13,cy:13,az:-.62,el:.2,sx:.225,sy:0,aw:.54,ah:.8,elastic:1,wire:.2,glow:.36,spin:t=>Math.sin(t*.3)*.2,
+    live(s,t,o){if(s.free)return;const wave=x=>{const f=((t*15)%74)-34;return Math.exp(-Math.pow((x-f)/3.2,2))};
+      if(s.b){const [a,b]=s.b,f=(t*.33+s.r)%1;o.p.set(mix(a.p[0],b.p[0],f),mix(a.p[1],b.p[1],f),mix(a.p[2],b.p[2],f));const u=Math.min(use(a.l,a.q,t),use(b.l,b.q,t));o.v=u;o.s=.17+.3*wave(o.p.x);o.a=.52+.48*wave(o.p.x)}
+      else{const u=use(s.l,s.q,t),w=wave(s.p[0]);o.v=u;o.s*=.35+.65*u+w*.45*s.r;o.a+=w*(.25+.55*s.r)}}});
+}
+/* ---------- DevBook: a mind map growing out from one file ---------- */
+{
+  const P=[],E=[],Y=17,flows=[],dir=(i,n)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;return new V3(Math.cos(a)*r,y,Math.sin(a)*r)},jit=k=>new V3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(k);
+  const node=(c,r,n,u,a,s)=>{const f=P.length,Q=[];ball(Q,[c.x,c.y+Y,c.z],r,n,{u,a,s});Q.forEach(q=>P.push(q));if(n>4)knn(Q,3,r*4/Math.sqrt(n)*1.6).forEach(([i,j])=>E.push([i+f,j+f,1.1]))};
+  const link=(a,b,u0,u1)=>{const n=Math.max(3,Math.round(a.distanceTo(b)/.9));let pr=-1;for(let i=0;i<=n;i++){const q=a.clone().lerp(b,i/n);P.push({p:[q.x,q.y+Y,q.z],s:.24,a:.42,u:mix(u0,u1,i/n)});if(pr>=0)E.push([pr,P.length-1,1.8]);pr=P.length-1}};
+  const q=small?.6:1; node(new V3(),2.9,Math.round(150*q),0,.72,.5);
+  for(let i=0;i<8;i++){const d=dir(i,8),a=d.clone().multiplyScalar(8.6);link(d.clone().multiplyScalar(2.9),d.clone().multiplyScalar(7),2,7);node(a,1.6,Math.round(48*q),8,.5,.42);
+    for(let j=0;j<3;j++){const e=d.clone().add(jit(1.7)).normalize().multiplyScalar(13.6),v=e.clone().sub(a).normalize();link(a.clone().addScaledVector(v,1.6),e.clone().addScaledVector(v,-1),9,13);node(e,1,Math.round(20*q),14,.4,.4);
+      for(let k=0;k<2;k++){const f=e.clone().normalize().add(jit(.85)).normalize().multiplyScalar(17.6),w=f.clone().sub(e).normalize();link(e.clone().addScaledVector(w,1),f,15,18.5);node(f,.01,1,19,.55,.72);flows.push([new V3(),a,e,f])}}}
+  const nF=Math.min(N-P.length-200,small?420:800);for(let i=0;i<nF;i++)P.push({p:[0,Y,0],s:.32,a:.9,path:flows[i%flows.length],r:rnd()});
+  add('devbook',P,E,{hw:18.5,hh:18.5,cy:17,az:.45,el:.12,sx:.225,sy:-.02,aw:.52,ah:.86,wire:.55,glow:.5,spin:t=>t*.17,
+    live(s,t,o){if(s.free)return;if(s.path){const f=((t*.2+s.r)%1)*3,k=Math.min(2,f|0),a=s.path[k],b=s.path[k+1];o.p.set(mix(a.x,b.x,f-k),mix(a.y,b.y,f-k)+17,mix(a.z,b.z,f-k));o.a=.62+.3*(f/3);o.s=.3;return}
+      const w=Math.exp(-Math.pow((s.u-((t*8)%34))/1.7,2));o.a+=w*.5;o.s*=1+w*.35}});
+}
+/* ---------- Mouleeta: a dress as a garment mesh ---------- */
+{
+  const P=[],E=[],n=small?46:70,r1=small?26:38,r2=small?9:13,Hs=19.8,Hb=8.4,prof=v=>mix(13.6,3.5,Math.pow(v,.7)); let prev=-1,pn=0;
+  const put=(y,rad,m,fold,o)=>{const f=P.length;for(let i=0;i<m;i++){const a=i/m*TAU,k=rad*(1+fold*Math.cos(a*8));P.push({p:[Math.cos(a)*k,2+y,Math.sin(a)*k*.74],s:Math.min(.5,TAU*rad/m*.46),ang:a,crest:Math.cos(a*8),...o})}
+    for(let i=0;i<m;i++){E.push([f+i,f+(i+1)%m,.9]);if(prev>=0){if(pn===m)E.push([prev+i,f+i,.75]);else E.push([prev+i*2,f+i,.75])}}prev=f;pn=m};
+  for(let k=0;k<r1;k++){const v=k/(r1-1);put(v*Hs,prof(v),n,.17*Math.pow(1-v,1.1),{u:1-v,a:k<2?.86:.3+.16*(1-v),b:k<2?1:0})}
+  for(let k=1;k<=r2;k++){const v=k/r2;put(Hs+v*Hb,mix(3.5,5.1,ss(v*1.05)),n/2,0,{u:0,a:k<2?.86:.46,b:k<2?1:0})}
+  for(const sx of [-3.3,3.3])for(const w of [-.32,.32]){let q=-1;for(let k=0;k<=16;k++){const th=k/16*Math.PI;P.push({p:[sx+w,2+Hs+Hb-.3+4.2*Math.sin(th),3.3*Math.cos(th)],s:.4,a:.6,u:0,ang:null,crest:0});if(q>=0)E.push([q,P.length-1,1.2]);q=P.length-1}}
+  add('mouleeta',P,E,{hw:15,hh:18.8,cy:17,az:-.2,el:.13,sx:.225,sy:-.01,aw:.5,ah:.86,wire:.5,glow:.8,spin:t=>-.2+Math.sin(t*.5)*.6,
+    live(s,t,o,sp){if(s.free)return;const w=s.u*s.u;o.p.x+=Math.sin(t*1.5+s.p[1]*.14)*1.5*w;o.p.z+=Math.cos(t*1.2+(s.ang||0)*2)*.9*w;o.p.y+=Math.sin((s.ang||0)*4+t*2)*.45*w;
+      const sweep=Math.exp(-Math.pow((s.p[1]-((t*9)%52)+8)/1.8,2)); o.a+=s.crest*.12*s.u+sweep*.42;
+      if(s.ang!==null){const c=Math.sin(s.ang+(-sp)-.2+Math.PI*0),f=ss((c+.55)/.9);o.v=.2+.8*f;o.s*=.55+.45*f}}});
+}
+/* ---------- Air Canvas AI: a tracked hand, drawing ---------- */
+const L=small?92:128,WID=small?6:8,trail=Array.from({length:L},()=>new V3()),W3=new V3(0,.3,1).normalize();trail.forEach(p=>{p.w=new V3(0,.3,1).normalize()});
+const frame=(pv,d,out)=>{const g=W3.clone().addScaledVector(d,-W3.dot(d));if(g.dot(pv)<0)g.negate();out.copy(pv).multiplyScalar(.93).addScaledVector(g,.07);return out.addScaledVector(d,-out.dot(d)).normalize()};
+const auto=u=>new V3(14*Math.sin(u),20.5+6.5*Math.sin(2*u+.4)*Math.cos(u*.31),6*Math.cos(u*1.47));
+let head=auto(0),tilt=0,au=0;
+{
+  const P=[],E=[]; for(let i=0;i<L;i++)for(let j=0;j<WID;j++){P.push({p:[(i/L-.5)*30,20,j*.6],u:i,w:(j-(WID-1)/2)*.82});const k=i*WID+j;if(j)E.push([k-1,k,.7]);if(i)E.push([k-WID,k,1])}
+  /* bones: from, to, radius. The index fingertip is the origin */
+  const bones=[[[.6,-20,0],[.7,-15,0],2.0],[[-.7,-14,0],[-1.1,-9.6,0],1.75],[[1,-14.2,0],[1,-9.4,.1],1.8],[[2.6,-14,0],[2.9,-9.8,.1],1.7],
+    [[-1.3,-8.6,0],[-.9,-4.7,.15],.95],[[-.9,-4.7,.15],[-.4,-2.3,.1],.84],[[-.4,-2.3,.1],[0,-.6,0],.74],
+    [[.9,-8.2,.3],[1,-6.6,1.9],.96],[[1,-6.6,1.9],[1,-9.6,2.7],.86],[[2.6,-8.5,.3],[2.8,-7,1.8],.92],[[2.8,-7,1.8],[2.7,-9.8,2.5],.82],[[4,-9.4,.2],[4.3,-8.1,1.5],.78],[[4.3,-8.1,1.5],[4.1,-10.4,2.1],.7],
+    [[-1.7,-13.2,.8],[-3.1,-10.9,1.9],1.05],[[-3.1,-10.9,1.9],[-.8,-9.6,3.3],.88]];
+  const at=(a,b,q)=>a.map((v,i)=>mix(v,b[i],q)),dist=(p,a,b)=>{const ab=b.map((v,i)=>v-a[i]),ap=p.map((v,i)=>v-a[i]),q=cl(ab.reduce((s,v,i)=>s+v*ap[i],0)/ab.reduce((s,v)=>s+v*v,0));return Math.hypot(...p.map((v,i)=>v-mix(a[i],b[i],q)))};
+  const H=[],gap=small?.86:.62; bones.forEach(([a,b,r],bi)=>{const A=new V3(...a),B=new V3(...b),D=B.clone().sub(A),ln=D.length();D.normalize();const n1=new V3(0,0,1).cross(D).normalize(),n2=D.clone().cross(n1);
+    for(let y=-r;y<=ln+r;y+=gap*.92){const rad=y<0?Math.sqrt(Math.max(0,r*r-y*y)):y>ln?Math.sqrt(Math.max(0,r*r-(y-ln)**2)):r,m=Math.max(1,Math.round(TAU*rad/gap));for(let i=0;i<m;i++){const th=i/m*TAU+y,p=A.clone().addScaledVector(D,y).addScaledVector(n1,Math.cos(th)*rad).addScaledVector(n2,Math.sin(th)*rad*(bi<4?.72:1)).toArray();
+      if(bones.some(([c,d,q],k)=>k!==bi&&dist(p,c,d)<q*(k<4&&bi<4?.8:.93)))continue;H.push({p,s:.3,a:.42,h:p})}}});
+  const f=P.length;H.forEach(q=>P.push(q));knn(H,3,gap*1.9).forEach(([i,j])=>E.push([i+f,j+f,.8]));
+  /* the joints a tracker would report */
+  const J=[[.6,-15.5,0],[-1.7,-13.2,1.4],[-3.1,-10.9,2.2],[-.8,-9.6,3.6],[-1.3,-8.6,.6],[-.9,-4.7,.7],[-.4,-2.3,.6],[0,0,0],[.9,-8.2,1],[1,-6.6,2.9],[1,-9.6,3.6],[2.6,-8.5,1],[2.8,-7,2.7],[2.7,-9.8,3.4],[4,-9.4,.9],[4.3,-8.1,2.3],[4.1,-10.4,2.9]],j0=P.length;
+  J.forEach((p,i)=>P.push({p,h:p,s:i===7?1.5:.85,a:i===7?1:.92,joint:1}));[[0,1],[1,2],[2,3],[0,4],[4,5],[5,6],[6,7],[0,8],[8,9],[9,10],[0,11],[11,12],[12,13],[0,14],[14,15],[15,16],[4,8],[8,11],[11,14]].forEach(([a,b])=>E.unshift([a+j0,b+j0,3.2]));
+  add('aircanvas',P,E,{hw:18.5,hh:15.5,cy:14.5,az:-.32,el:.08,sx:.215,sy:0,aw:.58,ah:.88,elastic:1,wire:.34,glow:.36,
+    live(s,t,o){if(s.free)return;if(s.h){const [x,y,z]=s.h,k=.98,c=Math.cos(tilt),n=Math.sin(tilt),X=x*.93+z*.36,Z=z*.93-x*.36;o.p.set(head.x+(X*c-y*n)*k,head.y+(X*n+y*c)*k,head.z+Z*k);if(!s.joint){o.v=Z>-.35?1:.42;o.a+=.2*cl(1+y/7)}return}
+      const k=s.u/L;o.p.copy(trail[s.u]).addScaledVector(trail[s.u].w,s.w*Math.min(1,.25+k*6)*(1-k*.35));o.s=.44*Math.pow(1-k,.5)+.06;o.a=mix(1,.2,Math.pow(k,.62));o.v=cl((1-k)*5)}});
+}
+/* ---------- Steganography: the photo, with a word hidden in it ---------- */
+/* The flying neurons build it roughly, one for every 3 by 3 patch. Then the other eight in each patch grow in and it sharpens (rev: 0 rough, 1 sharp) */
+let rev=0,warm=3; const PIC={value:0},PQ={value:0},PS={value:new THREE.Vector2(1,0)}; let pic;
+{
+  const im=new Image();im.src=window.PORTRAIT;const ok=await im.decode().then(()=>1,()=>0);
+  const m=small?49:67,n=m*3,sp=37/n,a=document.createElement('canvas'),b=document.createElement('canvas');a.width=a.height=n;b.width=b.height=n*2;
+  const g=a.getContext('2d'),h=b.getContext('2d');g.imageSmoothingQuality='high';if(ok)g.drawImage(im,0,0,n,n);const d=g.getImageData(0,0,n,n).data;
+  h.font=`800 ${n*.42}px "Funnel Display", sans-serif`;h.textAlign='center';h.fillText('hello',n,n*1.85);const w=h.getImageData(0,0,n*2,n*2).data;
+  const lum=(i,r)=>ok?d[(r*n+i)*4]/255:.4,word=(i,r)=>w[((r*2+1)*n*2+i*2+1)*4+3]>128?1:0,wx=i=>(i-(n-1)/2)*sp,wy=r=>(n-1-r)*sp,tone=v=>.05+v*.85,dim=r=>.1+.55*ss((r/n-.7)/.08),inside=(i,r)=>Math.hypot(i-(n-1)/2,r-(n-1)/2)<n/2;
+  const P=[],E=[],at=new Map(),fp=[],fs=[],fd=[];
+  for(let r=0;r<n;r++)for(let i=0;i<n;i++){if(!inside(i,r))continue;const v=lum(i,r),I=i/3|0,Q=r/3|0,ci=I*3+1,cr=Q*3+1;
+    if(i===ci&&r===cr){let t=0;for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)t+=lum(i+x,r+y)/9;at.set(Q*m+I,P.length);if(at.has(Q*m+I-1)&&I)E.push([at.get(Q*m+I-1),P.length,1]);if(at.has(Q*m-m+I))E.push([at.get(Q*m-m+I),P.length,1]);
+      P.push({p:[wx(i),wy(r),0],s:sp*2.5,a:tone(t),fa:tone(v),fs:sp*(.84+.2*v),u:i/n,w:word(i,r),k:dim(r)})}
+    else{fp.push(wx(i),wy(r),0);fs.push(wx(ci),wy(cr),dim(r));fd.push(tone(v),i/n,word(i,r),sp*(.84+.2*v))}}
+  const onAt=(q,u)=>still?0:ss((q-5-u*1.5)/.8)-ss((q-8.6-u*1.5)/.8),scan=(q,u)=>still?0:Math.exp(-Math.pow((u*1.5+5-q)/.08,2))+Math.exp(-Math.pow((u*1.5+8.6-q)/.08,2));
+  add('steganography',P,E,{hw:18.8,hh:18.8,cy:18.5,az:.06,el:.02,sx:.225,sy:-.02,aw:.5,ah:.82,elastic:1,wire:.05,glow:.08,spin:t=>Math.sin(t*.4)*.12,
+    live(s,t,o){if(s.free)return;const q=t%12,on=onAt(q,s.u);o.s=mix(s.s,s.fs,rev);o.a=mix(s.a,s.fa,rev);if(s.w){o.a=mix(o.a,1,on);o.p.z+=2.2*on}else o.a*=1-s.k*on;o.a+=scan(q,s.u)*.35}});
+  const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));pgeo.setAttribute('from',new THREE.Float32BufferAttribute(fs,3));pgeo.setAttribute('d',new THREE.Float32BufferAttribute(fd,4));
+  pic=new THREE.Points(pgeo,new THREE.ShaderMaterial({uniforms:{...U,uRev:PIC,uQ:PQ,uS:PS},transparent:true,depthWrite:true,fragmentShader:cell.material.fragmentShader,
+    vertexShader:`attribute vec3 from;attribute vec4 d;uniform float uPx,uRev,uQ;uniform vec2 uS;varying vec3 vD;varying float vZ;
+     float q5(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
+     void main(){float t=d.y*1.5,on=uQ<0.?0.:q5((uQ-5.-t)/.8)-q5((uQ-8.6-t)/.8),sc=uQ<0.?0.:exp(-pow((t+5.-uQ)/.08,2.))+exp(-pow((t+8.6-uQ)/.08,2.));
+      float a=d.z>.5?mix(d.x,1.,on):d.x*(1.-from.z*on);vec3 p=vec3(mix(from.xy,position.xy,uRev),d.z*2.2*on);p=vec3(p.x*uS.x+p.z*uS.y,p.y,p.z*uS.x-p.x*uS.y);
+      vec4 m=modelViewMatrix*vec4(p,1.);vZ=-m.z;float s=d.w*uRev;vD=vec3(s,min(1.,a+sc*.35),1.);gl_Position=projectionMatrix*m;vec4 f=projectionMatrix*vec4(m.xy,m.z+s*.5,1.);gl_Position.z=f.z/f.w*gl_Position.w;float px=s*uPx/max(vZ,1.);gl_PointSize=px*(1.+.4*(1.-smoothstep(3.2,6.5,px)));}`}));
+  pic.frustumCulled=false;scene.add(pic);
+}
+/* ---------- Services: a loss landscape, with real gradient descent running on it ---------- */
+const Ga=(x,z,s)=>Math.exp(-(x*x+z*z)/(s*s)), loss=(x,z)=>.0105*(x*x*.9+z*z*.8)-6*Ga(x-7,z+3,7)+4.6*Ga(x+8,z-8,5.6)+3.6*Ga(x+1,z+14,5)-3.6*Ga(x+13,z+9,5.5)+Math.sin(x*.36)*Math.cos(z*.31)*1.05+6;
+const TR=small?16:26,runs=Array.from({length:6},(_,i)=>({x:0,z:0,vx:0,vz:0,age:9e9,wait:i*.7,h:Array.from({length:TR},()=>new V3(0,-50,0))}));
+{
+  const n=small?42:58,sp=48/n,P=[],E=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=(i-(n-1)/2)*sp,z=(j-(n-1)/2)*sp,y=loss(x,z);P.push({p:[x,y,z],s:.26,a:.12+cl(y/17)*.72});const k=j*n+i;if(i)E.push([k-1,k,1]);if(j)E.push([k-n,k,1])}
+  runs.forEach((r,q)=>{for(let k=0;k<TR;k++){P.push({p:[0,8,0],run:q,k});if(k)E.unshift([P.length-2,P.length-1,3])}});
+  add('skills',P,E,{hw:31,hh:19,cy:6.5,az:.5,el:.5,sx:.24,sy:-.01,aw:.56,ah:.82,elastic:1,wire:.34,glow:.45,spin:t=>Math.sin(t*.17)*.35,
+    live(s,t,o){if(s.free)return;if(s.run!==undefined){const h=runs[s.run].h[s.k];o.p.copy(h);const k=s.k/TR;o.s=s.k?.5*(1-k)+.12:1.7;o.a=1-k*.3;o.v=h.y<-20?0:1}}});
+}
+function descend(dt,hit){ for(const r of runs){r.wait-=dt;if(r.age>3.4&&r.wait<=0){const p=hit&&now-ptr.seen<1.2?hit:null;r.x=p?p.x+rr(-1,1):rr(-21,21);r.z=p?p.z+rr(-1,1):rr(-21,21);r.vx=r.vz=0;r.age=0;r.wait=p?.35:rr(.2,1.4);r.h.forEach(h=>h.set(r.x,loss(r.x,r.z)+.5,r.z))}
+  if(r.age<9e8){r.age+=dt;const e=.05,gx=(loss(r.x+e,r.z)-loss(r.x-e,r.z))/(2*e),gz=(loss(r.x,r.z+e)-loss(r.x,r.z-e))/(2*e);r.vx=(r.vx-gx*dt*24)*Math.exp(-dt*1.5);r.vz=(r.vz-gz*dt*24)*Math.exp(-dt*1.5);r.x+=r.vx*dt;r.z+=r.vz*dt;const y=loss(r.x,r.z)+.6,h=r.h;if(Math.hypot(r.x-h[1].x,r.z-h[1].z)>.42){const l=h.pop();l.copy(h[0]);h.splice(1,0,l)}h[0].set(r.x,y,r.z)}}}
+/* ---------- Contact: two neurons making a connection ---------- */
+{
+  const P=[],E=[]; let cap=small?1750:3300;
+  const tube=(pts,r0,r1,u0,u1,a)=>{let prev=null;const n=pts.length;for(let i=0;i<n;i++){const k=i/(n-1),r=mix(r0,r1,k),d=pts[Math.min(n-1,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize(),x=new V3(.3,.2,1).cross(d).normalize(),y=d.clone().cross(x),m=r>.62?6:r>.32?4:r>.17?2:1,cur=[];
+      for(let q=0;q<m;q++){const th=q/m*TAU+i*.5,p=pts[i].clone();if(m>1)p.addScaledVector(x,Math.cos(th)*r).addScaledVector(y,Math.sin(th)*r);if(P.length>=cap)return;cur.push(P.length);P.push({p:p.toArray(),s:m>1?.34:.2+r*1.1,a,u:mix(u0,u1,k)})}
+      if(prev)cur.forEach((c,q)=>E.push([prev[Math.floor(q*prev.length/cur.length)],c,1.5]));if(m>2)cur.forEach((c,q)=>E.push([c,cur[(q+1)%m],.8]));prev=cur}};
+  const grow=(p,d,r,len,dep,u,dirU)=>{const pts=[p.clone()],st=.62;let q=p.clone(),v=d.clone();for(let s=0;s<len;s+=st){v.add(new V3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(.36)).normalize();q=q.clone().addScaledVector(v,st);pts.push(q)}
+    tube(pts,r,r*.6,u,u+dirU*len,.36);if(dep>0)for(let b=0;b<2;b++){const w=v.clone().add(new V3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(1.5)).normalize();grow(q,w,r*.58,len*.76,dep-1,u+dirU*len,dirU)}};
+  const S1=new V3(-10.5,24,0),S2=new V3(9.5,9,0),soma=(c,r,u)=>{const Q=[],f=P.length;ball(Q,c.toArray(),r,small?130:240,{s:.42,a:.62,u});Q.forEach(q=>P.push(q));knn(Q,3,1.2).forEach(([i,j])=>E.push([i+f,j+f,1.2]))};
+  soma(S1,2.7,0);soma(S2,2.7,60);
+  /* axon from the first to the second, ending in small terminals */
+  const curve=new THREE.CatmullRomCurve3([S1.clone().add(new V3(1.9,-1.9,0)),new V3(-6.5,17.5,2.4),new V3(-3.5,12.6,-1.6),new V3(1,12.8,1.2),new V3(4.6,13.4,.6)]);tube(curve.getPoints(44),.62,.36,2,30,.5);
+  [[5.6,15.2,1.5],[6.4,13.6,2.4],[6.2,12.6,-.6],[7.2,14.8,-1],[5.4,11.4,1.9]].forEach(q=>{const e=new V3(...q),a=new V3(4.6,13.4,.6);tube(Array.from({length:7},(_,i)=>a.clone().lerp(e,i/6).add(new V3(0,Math.sin(i/6*Math.PI)*.35,0))),.2,.14,30,34,.55);const Q=[];ball(Q,q,.42,8,{s:.4,a:.75,u:35});Q.forEach(z=>P.push(z))});
+  const dirs1=[[-1,.5,.3],[-.6,1,-.3],[.35,1,.35],[-1,-.35,-.4],[.9,.55,-.4],[-.5,-.9,.5]],dirs2=[[1,.4,.3],[.55,-1,.3],[-.6,-.9,-.3],[1,-.4,-.4],[.35,1,-.5],[-1,-.2,.4]];
+  dirs1.forEach(d=>{const v=new V3(...d).normalize();grow(S1.clone().addScaledVector(v,2.4),v,.74,3.8,small?2:3,-3,-1)});dirs2.forEach(d=>{const v=new V3(...d).normalize();grow(S2.clone().addScaledVector(v,2.4),v,.74,3.8,small?2:3,62,1)});
+  add('contact',P,E,{hw:21,hh:18,cy:16.5,az:-.3,el:.08,sx:.225,sy:-.01,aw:.52,ah:.88,wire:.5,glow:.6,spin:t=>Math.sin(t*.35)*.35,
+    live(s,t,o){if(s.free)return;const f=((t*17)%112)-20,w=Math.exp(-Math.pow((s.u-f)/2.6,2));o.a+=w*.6;o.s*=1+w*.55}});
+}
+
+/* ---------- Lucifer: a voice moves the windows on a Mac ---------- */
+{
+  const P=[],E=[],q=small?.72:1,SW=27,SH=16.4,Y0=9.6,face=(x,y,z)=>[x,Y0+SH/2+y,-5+z-(y+SH/2)*.16];
+  const line=(a,b,st,o,k)=>{const n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/st*q));for(let i=0;i<=n;i++){P.push({p:a.map((v,d)=>mix(v,b[d],i/n)),...o});if(i)E.push([P.length-2,P.length-1,k])}};
+  /* screen edge, twice, for a little thickness */
+  for(const z of [0,-.7]){const c=[[-SW/2,-SH/2],[SW/2,-SH/2],[SW/2,SH/2],[-SW/2,SH/2]].map(([x,y])=>face(x,y,z));for(let i=0;i<4;i++)line(c[i],c[(i+1)%4],.42,{s:z?.34:.46,a:z?.3:.62},1.6)}
+  /* the keyboard half: outline, keys, and the one key being held */
+  const deck=[[-SW/2,-5],[SW/2,-5],[SW/2+1.3,8.6],[-SW/2-1.3,8.6]];for(const y of [9.2,8.5])for(let i=0;i<4;i++){const a=deck[i],b=deck[(i+1)%4];line([a[0],y,a[1]],[b[0],y,b[1]],.46,{s:.4,a:y>9?.5:.28},1.4)}
+  const kx=small?11:15,kz=5;for(let j=0;j<kz;j++)for(let i=0;i<kx;i++)P.push({p:[(i/(kx-1)-.5)*(SW-2.6),9.5,-3.4+j*1.5],s:.72,a:.3,key:j===3&&i===(kx>>1)+1?1:2});
+  /* two windows, each a sheet of neurons that is re-cut to a new frame every time */
+  const V=[[[-4.2,1.6,14.6,10],[-6.55,0,12.3,14.6],[0,3.75,25.2,7.1]],[[4.6,-1.8,14.6,9.6],[6.55,0,12.3,14.6],[0,-3.75,25.2,7.1]]],nx=small?20:28,ny=small?13:18;
+  V.forEach((fr,w)=>{const f=P.length;for(let r=0;r<ny;r++)for(let i=0;i<nx;i++){const u=i/(nx-1)-.5,v=r/(ny-1)-.5,bar=r>=ny-2,edge=!i||!r||i===nx-1||r===ny-1,txt=!bar&&!edge&&r%2===0&&i>1&&i<nx*(.45+.45*Math.abs(Math.sin(r*2.3+w)));
+      P.push({p:face(fr[0][0]+u*fr[0][2],fr[0][1]+v*fr[0][3],.8+w*.9),fr,cu:u,cv:v,z:.8+w*.9,s:bar?.62:txt?.5:edge?.42:.34,a:bar?.74-w*.16:txt?.56-w*.08:edge?.5:.2,win:w});const k=f+r*nx+i;if(i)E.push([k-1,k,edge||bar?1:.4]);if(r)E.push([k-nx,k,edge?1:.3])}});
+  /* the voice */
+  const bars=small?44:72,tall=small?7:9;for(let i=0;i<bars;i++)for(let r=0;r<tall;r++){const x=i/(bars-1)-.5;P.push({p:[x*32,3,9.5+2.5*(1-4*x*x)],bx:x,bv:r/(tall-1)*2-1,s:.42,a:.6});if(r)E.push([P.length-2,P.length-1,1.8])}
+  const talk=q=>ss(q/.35)*(1-ss((q-2.1)/.45));
+  add('lucifer',P,E,{hw:18.6,hh:14.2,cy:13,az:-.4,el:.13,sx:.225,sy:-.01,aw:.56,ah:.82,elastic:1,wire:.42,glow:.5,spin:t=>Math.sin(t*.3)*.14,
+    live(s,t,o){if(s.free)return;const c=still?1:t/6.4,n=Math.floor(c)%3,q=still?6:c%1*6.4,m=ss((q-2.9-(s.win||0)*.18)/1),rise=still?0:Math.exp(-Math.pow((o.p.y-(2+(q-2.2)*22))/2.2,2)),say=still?.5:talk(q);
+      if(s.fr){const a=s.fr[n],b=s.fr[(n+1)%3],x=mix(a[0],b[0],m)+s.cu*mix(a[2],b[2],m),y=mix(a[1],b[1],m)+s.cv*mix(a[3],b[3],m);o.p.set(x,Y0+SH/2+y,-5+s.z-(y+SH/2)*.16+Math.sin(m*Math.PI)*2.4);o.a+=Math.sin(m*Math.PI)*.3}
+      else if(s.bv!==undefined){const e=Math.cos(s.bx*Math.PI),h=(.12+say*(.35+.65*Math.abs(Math.sin(s.bx*31+t*7.3)*Math.sin(s.bx*13-t*4.1)+.35*Math.sin(s.bx*57+t*11))))*e;o.p.y=3.2+s.bv*3.6*h;o.a=.34+.6*say*(1-.5*Math.abs(s.bv));o.s=.26+.24*say*e}
+      else if(s.key===1){o.a=.3+.7*say;o.s=.72+.8*say;o.p.y-=.25*say}
+      o.a+=rise*.5}});
+}
+
+/* ---------- Upfront: five cards that turn face up, one for each thing on the list ---------- */
+const notes=[...document.querySelectorAll('#upfront dl div')],cards=notes.map(()=>({f:still?1:0,lit:0}));let held=-1,shown=0,picked=0;
+notes.forEach((d,i)=>{d.addEventListener('pointerenter',()=>held=i);d.addEventListener('pointerleave',()=>held=-1)});
+{
+  const nx=small?17:22,ny=small?24:31,st=.42*(small?1.3:1),P=[],E=[],cw=nx*st,ch=ny*st;
+  /* what is on each card: a chat bubble, a globe, a tick, an at sign and a short list */
+  const Z=20,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=nx*Z;c.height=ny*Z;const u=nx*Z/22,cx=11*u,cy=ny*Z/2,arc=(x,y,r,a=0,b=TAU)=>{g.beginPath();g.arc(cx+x*u,cy+y*u,r*u,a,b);g.stroke()},line=(...q)=>{g.beginPath();q.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](cx+x*u,cy+y*u));g.stroke()};
+  const draw=[()=>{g.beginPath();g.roundRect(cx-7.5*u,cy-7*u,15*u,11*u,3*u);g.fill();g.beginPath();g.moveTo(cx-4*u,cy+3*u);g.lineTo(cx-4.4*u,cy+8.4*u);g.lineTo(cx+1.4*u,cy+3*u);g.fill()},
+    ()=>{arc(0,0,7.3);line([-7,0],[7,0]);g.beginPath();g.ellipse(cx,cy,3.3*u,7.3*u,0,0,TAU);g.stroke()},()=>{g.lineWidth=3*u;line([-6.6,.4],[-2,5.2],[7,-5.6])},
+    ()=>{arc(0,0,3.1);arc(0,0,7.4,-.05,TAU*.86);line([3.2,-3.2],[3.2,1.4],[4.6,3],[6.4,2.4],[7.4,-.3])},()=>{for(const y of [-6,0,6]){line([-7.2,y],[-6.4,y]);line([-2.8,y],[7.2,y])}}];
+  const seats=small?[[-2,0],[-1,.5],[0,.7],[1,.5],[2,0]]:[[-1,.5],[0,.62],[1,.5],[-.5,-.5],[.5,-.5]];
+  seats.forEach(([a,b],q)=>{g.clearRect(0,0,c.width,c.height);g.lineWidth=1.9*u;g.lineCap=g.lineJoin='round';draw[q]();const px=g.getImageData(0,0,c.width,c.height).data,o=P.length,at=small?[a*cw*1.12,17+b*1.6]:[a*cw*1.17,16+b*ch*1.12],tilt=small?-a*.07:[.05,-.02,-.06,.04,-.04][q];
+    for(let r=0;r<ny;r++)for(let i=0;i<nx;i++){let k=0;for(const y of [.3,.7])for(const x of [.3,.7])k+=px[(((r+y)*Z|0)*c.width+((i+x)*Z|0))*4+3]/1020;const x=(i-(nx-1)/2)*st,y=((ny-1)/2-r)*st,edge=!i||!r||i===nx-1||r===ny-1,corner=(i<1||i>nx-2)&&(r<1||r>ny-2);
+      P.push({p:[at[0]+x,at[1]+y,0],q,at,tilt,x,y,ink:k,edge,weave:!edge&&((i+r)%4===0||(i-r+400)%4===0)?1:0,s:st*.86,v:corner?0:1});const n=o+r*nx+i;if(i)E.push([n-1,n,edge&&(!r||r===ny-1)?1.4:.4]);if(r)E.push([n-nx,n,edge&&(!i||i===nx-1)?1.4:.4])}});
+  add('upfront',P,E,{hw:small?2.6*cw*1.12:1.5*cw*1.2,hh:small?ch*.72:ch*1.13,cy:small?17:16,az:-.2,el:.06,sx:.23,sy:-.01,aw:.5,ah:.8,elastic:1,wire:.36,glow:.42,spin:t=>Math.sin(t*.32)*.13,
+    live(s,t,o){if(s.free)return;const d=cards[s.q],e=ss(d.f),th=(1-e)*Math.PI,c=Math.cos(th),n=Math.sin(th),x=s.x*c,z=s.x*n+Math.sin(e*Math.PI)*3.2+d.lit*2.4,k=1+d.lit*.07,ct=Math.cos(s.tilt),nt=Math.sin(s.tilt),bob=Math.sin(t*.9+s.q*1.7)*.22;
+      o.p.set(s.at[0]+(x*ct-s.y*nt)*k,s.at[1]+(x*nt+s.y*ct)*k+bob,z);const face=c>0;o.a=s.edge?.56+.24*d.lit:face?.13+s.ink*(.5+.34*d.lit):.2+s.weave*.3;o.s=s.s*(face?.62+.42*s.ink+(s.edge?.2:0):s.weave||s.edge?.86:.56)*(1+.06*d.lit)}});
+}
+function deal(dt){const i=secs.indexOf(notes[0].closest('section')),d=tv.cur===F.upfront||tv.nxt===F.upfront?0:Math.abs(sm-i);if(d>.95){shown=0;picked=0;if(!still)cards.forEach(c=>c.f=c.lit=0);return}
+  if(d<.32||shown)shown+=dt;cards.forEach((c,j)=>{if(!still)c.f=cl((shown-.15-j*.26)/.8)});if(shown>2.4&&held<0&&!still)picked=(shown-2.4)/2.6%5|0;const on=held>=0?held:shown>2.4||still?picked:-1;
+  cards.forEach((c,j)=>c.lit=mix(c.lit,j===on?1:0,still?1:1-Math.exp(-dt*7)));notes.forEach((n,j)=>n.classList.toggle('lit',j===on))}
+
+/* ---------- Terminal: a screen of neurons that writes what the visitor types ---------- */
+const TI=secs.indexOf(document.getElementById('terminal')),tv={cur:null,nxt:null,want:null,t:1,side:1};
+const SCR={nx:small?52:72,ny:small?40:50,text:'',ask:true,caret:null,idle:!still,clock:0,step:0};SCR.to=new Float32Array(SCR.nx*SCR.ny);SCR.ink=new Float32Array(SCR.nx*SCR.ny);SCR.hot=new Float32Array(SCR.nx*SCR.ny);
+{
+  const {nx,ny}=SCR,st=small?.52:.42,P=[],E=[];
+  for(let r=0;r<ny;r++)for(let i=0;i<nx;i++){const x=(i-(nx-1)/2)*st,y=((ny-1)/2-r)*st,edge=!i||!r||i===nx-1||r===ny-1,n=r*nx+i;P.push({p:[x,16+y,x*x*.013],n,i,r,edge,j:rnd(),s:st*.8,v:(i<1||i>nx-2)&&(r<1||r>ny-2)?0:1});if(i)E.push([n-1,n,edge&&(!r||r===ny-1)?1.5:.45]);if(r)E.push([n-nx,n,edge&&(!i||i===nx-1)?1.5:.45])}
+  add('terminal',P,E,{hw:nx*st/2+.6,hh:ny*st/2+.8,cy:16,az:-.26,el:.05,sx:.232,sy:0,aw:.49,ah:.74,elastic:1,wire:.34,glow:.36,spin:t=>Math.sin(t*.3)*.09,
+    live(s,t,o){if(s.free)return;if(s.edge){o.a=.52;o.s=s.s*.95;return}const c=SCR.caret,on=c&&s.i>=c[0]&&s.i<c[2]&&s.r>=c[1]&&s.r<c[3]&&(still||t%1.1<.62)?.8:0,k=Math.max(SCR.ink[s.n],on),h=SCR.hot[s.n];
+      o.a=.1+.05*Math.sin(s.i*.16+s.r*.11-t*1.3)+k*.7+h*.35;o.s=s.s*(.5+.52*k+.3*h);o.p.z+=k*.7+h*2.2}});
+  const Z=6,c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});c.width=nx*Z;c.height=ny*Z;
+  /* the largest size at which the words fit; if even the smallest is too long, the start scrolls off */
+  SCR.write=()=>{const pad=5,w=nx-pad*2,h=ny-pad*2,m=q=>g.measureText(q).width/Z;let words=((SCR.ask?'> ':'')+SCR.text).split(/(?<= )/),rows=[],size=0;
+    for(size=SCR.ask?17:small?22:26;;size--){g.font=`700 ${size*Z}px "Funnel Display", sans-serif`;rows=[''];for(let q of words){if(rows.at(-1)&&m((rows.at(-1)+q).trimEnd())>w)rows.push('');for(const ch of q){if(rows.at(-1).trim()&&m(rows.at(-1)+ch)>w&&ch!==' ')rows.push('');rows[rows.length-1]+=ch}}if(rows.length*size*1.02<=h||size<=9)break}
+    const lh=size*1.02,fit=Math.max(1,Math.floor(h/lh));rows=rows.slice(-fit);g.clearRect(0,0,c.width,c.height);g.fillStyle='#fff';const top=SCR.ask?pad:(ny-rows.length*lh)/2;let ex=pad,ey=top;
+    rows.forEach((q,i)=>{const x=SCR.ask?pad:(nx-m(q.trimEnd()))/2;g.fillText(q,x*Z,(top+i*lh+size*.8)*Z);ex=x+m(q);ey=top+i*lh});
+    SCR.caret=SCR.ask?[Math.min(nx-4,ex+1),ey+size*.1,Math.min(nx-1,ex+1+size*.42),ey+size*.84]:null;
+    const d=g.getImageData(0,0,c.width,c.height).data;for(let r=0;r<ny;r++)for(let i=0;i<nx;i++){let k=0;for(const y of [1,4])for(const x of [1,4])k+=d[((r*Z+y)*c.width+i*Z+x)*4+3]/1020;const n=r*nx+i;if(k>.4&&SCR.to[n]<.4)SCR.hot[n]=still?0:1;SCR.to[n]=k}
+    if(still)SCR.ink.set(SCR.to)};
+  tv.cur=tv.nxt=F.terminal;SCR.write();
+  const put=(text,ask)=>{SCR.idle=false;SCR.text=text;SCR.ask=ask;SCR.write()};
+  window.neurons={type(t){put(t,true);if(!t)tv.want=F.terminal},say(t){put(t,false);tv.want=F.terminal},show(id){SCR.idle=false;tv.want=F[id]}};
+}
+/* moves the neurons between the screen and whatever shape was asked for */
+const view=f=>{const s=shot(f);if(f===F.top&&W>860){s.d*=1.2;s.sx=.24;s.sy=0}return s};
+function screen(dt){const d=Math.abs(sm-TI),away=Math.abs(where()-TI)>.2;
+  if(d>1.15&&tv.cur!==F.terminal){tv.cur=tv.nxt=F.terminal;tv.want=null;tv.t=1}
+  if(tv.t<1){tv.t=still?1:Math.min(1,tv.t+dt/(away||tv.want&&tv.want!==tv.nxt?.45:1.35));sm=Math.max(TI-.04,Math.min(TI+.18,sm));if(tv.t===1)tv.cur=tv.nxt}
+  else if(tv.want&&d<.04){if(tv.want!==tv.cur){tv.nxt=tv.want;tv.t=still?1:0;tv.side=-tv.side;if(still)tv.cur=tv.nxt}tv.want=null}
+  BR.hold=mix(BR.hold,tv.cur===F.top&&d<.3?1:0,1-Math.exp(-dt*4));if(d>1.3)return;
+  /* until someone types, the screen tries a few commands on its own */
+  if(SCR.idle&&d<.3){SCR.clock+=dt;const L=['help','say hi','show brain','projects'],w=L[SCR.step%L.length],n=Math.floor((SCR.clock-.7)/.11);if(SCR.clock>.7+w.length*.11+1.7){SCR.clock=0;SCR.step++;SCR.text='';SCR.write()}else if(n>=0&&n<=w.length&&SCR.text!==w.slice(0,n)){SCR.text=w.slice(0,n);SCR.write()}}
+  const q=1-Math.exp(-dt*13),z=Math.exp(-dt*4.2);for(let i=0;i<SCR.ink.length;i++){SCR.ink[i]+=(SCR.to[i]-SCR.ink[i])*q;SCR.hot[i]*=z}}
+
+/* ---------- motion ---------- */
+const rain=Array.from({length:N},()=>[rr(-50,50),rr(50,125),rr(-30,30)]);
+const nc=Math.ceil(N/CH),frag=Array.from({length:nc},()=>({ax:new V3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),turn:rnd()<.5?-1:1,arc:new V3((rnd()-.5)*1.7,(rnd()-.35)*1.5,rnd()*1.7-.4).multiplyScalar(rr(8,17)),e:0,e0:0,q:new THREE.Quaternion(),c:new V3()}));
+const one=Array.from({length:N},()=>({j:rnd(),dx:rr(-1,1),dy:rr(-1,1),dz:rr(-1,1),lift:0})), eOf=new Float32Array(N);
+const mk=()=>({p:new V3(),s:1,a:0,v:1}),A=mk(),B=mk(),T=new V3(),UP=new V3(0,1,0);
+const ptr={x:0,y:0,sx:0,sy:0,seen:-9,ray:new THREE.Raycaster(),hit:new V3(1e3,1e3,1e3),flat:new V3(1e3,0,0)},pz=new THREE.Plane(new V3(0,0,1),0),py=new THREE.Plane(UP,-6);
+let now=0; addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth*2-1;ptr.y=1-e.clientY/innerHeight*2;ptr.seen=now},{passive:true});
+
+function place(f,i,t,o,sp){const s=f.slot[i];o.p.set(s.p[0],s.p[1],s.p[2]);o.s=s.s;o.a=s.a;o.v=s.v;
+  if(s.free){o.p.x+=Math.sin(t*.12+s.w)*2.5;o.p.y+=Math.cos(t*.1+s.w*2)*2;return}
+  if(f.live)f.live(s,t,o,sp); if(sp){const c=Math.cos(sp),n=Math.sin(sp),x=o.p.x;o.p.x=x*c+o.p.z*n;o.p.z=o.p.z*c-x*n}}
+for(let i=0;i<L;i++)trail[i].copy(auto(-i*.042));
+for(let i=L-2;i>=0;i--)frame(trail[i+1].w,trail[i].clone().sub(trail[i+1]).normalize(),trail[i].w);
+function draw(dt){const mine=now-ptr.seen<1.6&&!still;au+=dt*.95;const goal=mine?T.copy(ptr.hit):T.copy(auto(au));if(mine)goal.z=4*Math.sin(now*1.3);if(Math.abs(goal.x)<200){const ox=head.x;head.lerp(goal,1-Math.exp(-dt*(mine?9:14)));head.x=Math.max(-20,Math.min(20,head.x));head.y=Math.max(13,Math.min(29,head.y));tilt+=(Math.max(-.5,Math.min(.5,-(head.x-ox)/Math.max(dt,.004)*.018))-.12-tilt)*(1-Math.exp(-dt*5))}
+  let g=0;while(head.distanceTo(trail[0])>.62&&g++<14){const l=trail.pop(),d=head.clone().sub(trail[0]).normalize();l.copy(trail[0]).addScaledVector(d,.62);frame(trail[0].w,d,l.w);trail.unshift(l)}}
+
+const hand=F.aircanvas,face=F.steganography,valley=F.skills;let W,H,sm=0,intro=still?1:0;
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,small?1.75:2);R.setPixelRatio(d);R.setSize(W,H,false);U.uPx.value=H*d/(2*Math.tan(cam.fov*Math.PI/360));U.uRes.value.set(W*d,H*d);U.uW.value=.85*d}
+size();addEventListener('resize',size);
+const where=()=>Math.max(0,Math.min(forms.length-1,scrollY/secs[0].offsetHeight));
+function shot(f){const asp=W/H,ph=W<=860,h0=f===F.top,aw=ph?.95:f.aw,ah=ph?(h0?.44:.42):f.ah,tn=Math.tan(cam.fov*Math.PI/360);return{d:Math.max(f.hh/ah,f.hw/(aw*asp))/tn,az:f.az,el:f.el,cy:f.cy,sx:ph?0:f.sx,sy:ph?(h0?.16:f===valley?.28:f===F.upfront?.3:f===face?.212:.235):f.sy}}
+sm=where();
+
+/* ---------- the opening: turning the brain by hand, and the pins on it ---------- */
+const pins=[...document.querySelectorAll('.lobes li')].map((li,i)=>({li,a:li.firstElementChild,i,w:0,h:0,o:0,push:0,v:new V3(),c:new V3()})),title=document.querySelector('h1');let want=-1,hot=1,box=null;
+pins.forEach(({a},i)=>{a.addEventListener('pointerenter',()=>want=i);a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))want=i});for(const e of ['pointerleave','blur'])a.addEventListener(e,()=>want=-1)});
+addEventListener('resize',()=>{box=null;pins.forEach(g=>g.w=0)});
+const over=e=>(sm<.3||BR.hold>.5)&&Math.hypot((e.clientX-BR.px)/(BR.r*1.02),(e.clientY-BR.py)/(BR.r*.9))<1;
+canvas.addEventListener('pointerdown',e=>{if(e.button||!over(e))return;BR.grab={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now()};BR.vy=BR.vp=0;canvas.setPointerCapture(e.pointerId);canvas.classList.add('has')});
+canvas.addEventListener('mousedown',e=>{if(over(e))e.preventDefault()});
+canvas.addEventListener('pointermove',e=>{const g=BR.grab;if(!g){canvas.classList.toggle('can',over(e));return}
+  const n=performance.now(),dt=Math.max(.004,(n-g.t)/1000),dx=(e.clientX-g.x)/BR.r,dy=(e.clientY-g.y)/BR.r;BR.yaw+=dx;BR.pitch=Math.max(-1.15,Math.min(1.25,BR.pitch+dy));BR.vy=mix(BR.vy,dx/dt,.4);BR.vp=mix(BR.vp,dy/dt,.4);g.x=e.clientX;g.y=e.clientY;g.t=n});
+for(const e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,()=>{const g=BR.grab;if(!g)return;BR.grab=null;canvas.classList.remove('has');if(still||performance.now()-g.t>90)BR.vy=BR.vp=0;BR.vy=Math.max(-7,Math.min(7,BR.vy));if(Math.abs(BR.vy)>.3)BR.way=Math.sign(BR.vy);BR.vp=Math.max(-4,Math.min(4,BR.vp))});
+function turnBrain(dt){const B=BR,g=B.grab;
+  if(!g){if(want>=0&&sm<.3){const p=spots[want].p;let d=(-Math.atan2(p.x,p.z)-B.yaw)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;const q=still?1:1-Math.exp(-dt*3.4);B.yaw+=d*q;B.pitch+=(Math.max(-.35,Math.min(.75,Math.atan2(p.y-B.cy,Math.hypot(p.x,p.z))*.75-.1))-B.pitch)*q;B.vy=B.vp=0}
+    else{const rest=still?0:.17*B.way;B.vy+=(rest-B.vy)*(1-Math.exp(-dt*1.5));B.yaw+=B.vy*dt}
+    B.pitch=Math.max(-1.15,Math.min(1.25,B.pitch+B.vp*dt));B.vp*=Math.exp(-dt*3);if(!still&&want<0)B.pitch*=Math.exp(-dt*(Math.abs(B.vp)<.1?.45:0))}
+  /* held, it also comes a little way with the hand, then springs back */
+  const far=g?Math.hypot(g.x-g.x0,g.y-g.y0):0,pull=far?H*.2*(1-Math.exp(-far/(H*.55)))/far:0,gx=g&&!still?(g.x-g.x0)*pull:0,gy=g&&!still?(g.y-g.y0)*pull:0;
+  B.ux+=((gx-B.tx)*(g?150:70)-B.ux*(g?22:9))*dt;B.uy+=((gy-B.ty)*(g?150:70)-B.uy*(g?22:9))*dt;B.tx+=B.ux*dt;B.ty+=B.uy*dt}
+function pinUp(dt,here){const B=BR,c=Math.cos(B.yaw),n=Math.sin(B.yaw),hand=B.heat[6];
+  B.view.copy(cam.position).sub(T.set(0,B.cy,0)).normalize();const spinBack=v=>v.set(v.x*c-v.z*n,v.y,v.z*c+v.x*n);
+  B.sun.set(-.42,.68,.6).normalize().transformDirection(cam.matrixWorld);spinBack(B.sun);spinBack(B.view);
+  const on=here&&intro>=.97?1:0;B.full=still?on:mix(B.full,on,1-Math.exp(-dt*(on?2.6:10)));BU.uFull.value=B.full;BU.uYaw.value.set(c,n);BU.uNow.value=still?0:now;cortex.visible=B.full>.01||warm>0;
+  /* where the brain is on screen, for grabbing it */
+  T.set(0,B.cy,0).project(cam);B.px=(T.x*.5+.5)*W;B.py=(.5-T.y*.5)*H;B.r=17.5*U.uPx.value/R.getPixelRatio()/U.uD.value;
+  /* neurons fire under the pointer */
+  let touch=0;if(on&&!still&&now-ptr.seen<1.5&&!small){const o=spinBack(T.copy(ptr.ray.ray.origin).sub(P0.set(0,B.cy,0))).clone(),d=spinBack(T.copy(ptr.ray.ray.direction)).clone(),q=[17.6,14.6,13.8];const O=o.set(o.x/q[0],o.y/q[1],o.z/q[2]),D=d.set(d.x/q[0],d.y/q[1],d.z/q[2]),a=D.dot(D),b=O.dot(D),k=b*b-a*(O.dot(O)-1);if(k>0){const t=(-b-Math.sqrt(k))/a;hand.x=(O.x+D.x*t)*q[0];hand.y=(O.y+D.y*t)*q[1]+B.cy;hand.z=(O.z+D.z*t)*q[2];touch=.62}}hand.w=mix(hand.w,touch,1-Math.exp(-dt*7));
+  /* the region turned most towards you is the one that lights up */
+  let best=-9;pins.forEach(g=>{const s=spots[g.i];g.f=s.n.dot(B.view)*.7+s.p.clone().setY(s.p.y-B.cy).normalize().dot(B.view)*.3;const v=g.f+(g.i===hot?.12:0);if(v>best){best=v;g.top=1;pins.best=g.i}});hot=want>=0?want:pins.best;
+  pins.forEach(g=>{const q=B.heat[g.i];q.w=mix(q.w,g.i===hot&&on?1:0,still?1:1-Math.exp(-dt*3))});
+  if(sm>.7||no3d)return;const ph=W<=860;box??=title.getBoundingClientRect();
+  const show=[];pins.forEach(g=>{if(!g.w){g.w=g.a.offsetWidth;g.h=g.a.offsetHeight}const s=spots[g.i],x=s.p.x,z=s.p.z;g.v.set(x*c+z*n,s.p.y,z*c-x*n).project(cam);g.X=(g.v.x*.5+.5)*W;g.Y=(.5-g.v.y*.5)*H;
+    const seen=ph?(g.i===hot?1:0):g.i===want||g.f>(g.up?.28:.36)?1:0;g.up=seen;g.o=still?seen*on:mix(g.o,seen*on,1-Math.exp(-dt*7));
+    let ex=g.X-B.px,ey=g.Y-B.py-B.r*.25;const l=Math.hypot(ex,ey)||1,out=ph?46:Math.min(96,H*.1);let lx=g.X+ex/l*(out+g.w*.32),ly=g.Y+ey/l*out*.9-8;
+    lx=Math.max(g.w/2+10,Math.min(document.documentElement.clientWidth-g.w/2-12,lx));ly=Math.max((ph?64:74)+g.h/2,ly);if(lx-g.w/2<box.right+14&&ly+g.h/2>box.top-10)ly=box.top-10-g.h/2;g.lx=lx;g.ly=ly;if(g.o>.02)show.push(g)});
+  /* names that would touch move apart */
+  show.sort((a,b)=>a.ly-b.ly);for(let i=1;i<show.length;i++)for(let j=0;j<i;j++){const a=show[j],b=show[i];if(Math.abs(a.lx-b.lx)<(a.w+b.w)/2+8){const gap=(a.h+b.h)/2+8-(b.ly-a.ly);if(gap>0)b.want=Math.max(b.want||0,gap)}}
+  pins.forEach(g=>{g.push=mix(g.push,g.want||0,still?1:1-Math.exp(-dt*6));g.want=0;const x=g.lx-g.X,y=g.ly+g.push-g.Y,st=g.li.style;st.opacity=g.o.toFixed(3);g.a.style.pointerEvents=g.o<.4?'none':'';st.transform=`translate(${g.X.toFixed(1)}px,${g.Y.toFixed(1)}px)`;st.setProperty('--x',x.toFixed(1)+'px');st.setProperty('--y',y.toFixed(1)+'px');st.setProperty('--len',Math.hypot(x,y).toFixed(1)+'px');st.setProperty('--ang',Math.atan2(y,x).toFixed(4)+'rad');g.li.classList.toggle('lit',g.i===hot)})}
+const P0=new V3(),turnOf=f=>f===F.top?BR.yaw:!still&&f.spin?f.spin(now):0;
+
+function wires(f,n,phase){const e=f.e;for(let q=0;q<e.n;q++){const i=e.i[q],j=e.j[q],ei=eOf[i],ej=eOf[j];
+    let k=phase<0?1-ss((Math.max(ei,ej)-.4)/.45):phase>0?ss((Math.min(ei,ej)-.62)/.34):1;if(k<=.004)continue;k*=e.k[q]*Math.min(dat[i*3+2],dat[j*3+2]);if(k<=.003)continue;
+    const a=i*3,b=j*3;if(e.r[q]){const l=Math.hypot(pos[a]-pos[b],pos[a+1]-pos[b+1],pos[a+2]-pos[b+2])/e.r[q];if(l>1.6){k*=1-ss((l-1.6)/3);if(k<=.003)continue}}
+    const n3=n*3,n4=n*4;eA[n3]=pos[a];eA[n3+1]=pos[a+1];eA[n3+2]=pos[a+2];eB[n3]=pos[b];eB[n3+1]=pos[b+1];eB[n3+2]=pos[b+2];eC[n4]=dat[a+1];eC[n4+1]=dat[b+1];eC[n4+2]=k;eC[n4+3]=e.f[q];if(++n>=EC)break}return n}
+
+function render(dt){
+  now+=dt;U.uT.value=still?0:now;const t=still?0:now;sm=still?where():sm+(where()-sm)*(1-Math.exp(-dt*6));
+  if(intro<1)intro=sm>.25?1:Math.min(1,intro+dt/2.9);
+  turnBrain(dt);screen(dt);const k=Math.min(forms.length-2,Math.floor(sm)),fr=sm-k,aT=forms[k]===F.terminal,bT=forms[k+1]===F.terminal;let go=still?(fr>.6?1:0):cl((fr-.25)/.68),a=aT?tv.cur:forms[k],b=bT?tv.cur:forms[k+1],c0=aT?view(a):shot(a),c1=bT?view(b):shot(b);const ct=still?go:ss((fr-.18)/.78),m=q=>mix(c0[q],c1[q],ct),op=1-ss(intro);
+  if(tv.t<1&&(aT||bT)){const p=view(tv.cur),q=view(tv.nxt),h=ss(tv.t),w=Math.sin(h*Math.PI);for(const n in p)p[n]=mix(p[n],q[n],h);p.az+=tv.side*.42*w;p.d*=1-.1*w;c0=c1=p;a=tv.cur;b=tv.nxt;go=tv.t}else if(a===b)go=0;
+  U.uG.value=mix(a.glow,b.glow,go);
+  ptr.sx+=(ptr.x-ptr.sx)*(1-Math.exp(-dt*4));ptr.sy+=(ptr.y-ptr.sy)*(1-Math.exp(-dt*4));
+  /* between two shapes the camera swings round and moves in through the fragments */
+  const own=k?1-BR.hold:ct,mid=Math.sin(ct*Math.PI),az=m('az')+(k%2?-.55:.55)*mid+(still?0:(ptr.sx*.2+Math.sin(now*.23)*.06)*own)-op*.8,el=m('el')+mid*.12+(still?0:-ptr.sy*.08*own)+BR.pitch*(1-own),d=m('d')*(1-mid*.13+op*.3),cy=m('cy');
+  cam.position.set(Math.sin(az)*Math.cos(el)*d,cy+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.aspect=W/H;cam.lookAt(0,cy,0);cam.setViewOffset(W,H,-m('sx')*W-BR.tx*(1-own),m('sy')*H-BR.ty*(1-own),W,H);cam.updateMatrixWorld();U.uD.value=d;
+  const sa=turnOf(a),sb=turnOf(b),near=go<.5?a:b;
+  const sharp=(a===face&&go<=0)||(b===face&&go>.955)?1:0;rev=still?sharp:rev+(sharp-rev)*(1-Math.exp(-dt*(sharp?3:11)));PIC.value=rev;PQ.value=still?-1:now%12;{const q=a===face?sa:sb;PS.value.set(Math.cos(q),Math.sin(q))}pic.visible=rev>.01||warm-->0;
+  if(!still){ptr.ray.setFromCamera({x:ptr.x,y:ptr.y},cam);if(!ptr.ray.ray.intersectPlane(pz,ptr.hit))ptr.hit.set(1e3,1e3,1e3);if(ptr.ray.ray.intersectPlane(py,ptr.flat)){const s=near===a?sa:sb,x=ptr.flat.x,z=ptr.flat.z;ptr.flat.x=x*Math.cos(s)-z*Math.sin(s);ptr.flat.z=z*Math.cos(s)+x*Math.sin(s)}else ptr.flat.set(1e3,0,0)}
+  pinUp(dt,a===F.top&&go<=0||b===F.top&&go>=1);deal(dt);
+  const dd=Math.min(dt,.05);if(!still&&((go<1&&a===hand)||(go>0&&b===hand)))draw(dd);if((go<1&&a===valley)||(go>0&&b===valley)){const h=ptr.flat;descend(still?0:dd,Math.abs(h.x)<23&&Math.abs(h.z)<23?h:null)}
+  const opening=intro<1&&k===0;
+  /* each fragment is a patch of joined neurons that turns over as it flies */
+  if(go>0&&go<1)for(let c=0;c<nc;c++){const f=frag[c],e=ss(go*1.62-b.del[c]*.62);f.e=e;const p=a.cen[c],q=b.cen[c],ca=Math.cos(sa),na=Math.sin(sa),cb=Math.cos(sb),nb=Math.sin(sb);f.c.set(mix(p[0]*ca+p[2]*na,q[0]*cb+q[2]*nb,e),mix(p[1],q[1],e),mix(p[2]*ca-p[0]*na,q[2]*cb-q[0]*nb,e));f.q.setFromAxisAngle(f.ax,TAU*f.turn*e)}
+  const live=now-ptr.seen<4&&!still;
+  for(let i=0;i<N;i++){const z=one[i],c=i/CH|0;let o=A,e=0;
+    if(opening){place(a,i,t,A,sa);const r=rain[i];e=ss(intro*1.65-(i/N*.62+z.j*.38)*.65);const q=1-e;if(e<1){A.p.set(mix(r[0],A.p.x,e)+Math.sin(e*9+z.j*6)*q*6,mix(r[1],A.p.y,e),mix(r[2],A.p.z,e)+Math.cos(e*9+z.j*6)*q*6);A.a=mix(.95,A.a,e);A.v=mix(1,A.v,e)}}
+    else if(go<=0)place(a,i,t,A,sa);
+    else if(go>=1){place(b,i,t,B,sb);o=B;e=1}
+    else{const f=frag[c],fa=a.slot[i].free,fb=b.slot[i].free;place(a,i,t,A,sa);place(b,i,t,B,sb);e=fa||fb?ss(go*1.62-(b.del[c]*.6+z.j*.4)*.62):cl(f.e+(z.j-.5)*.1*Math.sin(f.e*Math.PI));const u=Math.sin(e*Math.PI);
+      A.p.lerp(B.p,e);if(!fa&&!fb){A.p.sub(f.c).applyQuaternion(f.q).add(f.c)}A.p.addScaledVector(f.arc,u*(fa||fb?.35:1));A.p.x+=z.dx*u*2.4;A.p.y+=z.dy*u*2.4;A.p.z+=z.dz*u*2.4;
+      A.s=mix(A.s,B.s,e)*(1+u*.12);A.a=Math.min(1,mix(A.a,B.a,e)+u*.22*(fa&&fb?0:1)*z.j*1.6);A.v=mix(A.v,B.v,e)}
+    /* neurons near the pointer fire and lean away from it */
+    if(near.push&&live&&!(o===B?b:a).slot[i].free){const x=o.p.x-ptr.hit.x,y=o.p.y-ptr.hit.y,l=Math.hypot(x,y),g=l<8?(1-l/8)**2:0;z.lift+=(g-z.lift)*(1-Math.exp(-dt*(g>z.lift?16:2.6)))}else z.lift*=Math.exp(-dt*3);
+    if(z.lift>.002){const x=o.p.x-ptr.hit.x,y=o.p.y-ptr.hit.y,l=Math.hypot(x,y)||1;o.p.x+=x/l*z.lift*1.5;o.p.y+=y/l*z.lift*1.5;o.p.z+=z.lift*4.5*(z.j+.3);o.a=Math.min(1,o.a+z.lift*.7)}
+    eOf[i]=e;const q=i*3;pos[q]=o.p.x;pos[q+1]=o.p.y;pos[q+2]=o.p.z;dat[q]=o.s;dat[q+1]=o.a>1?1:o.a;dat[q+2]=o.v}
+  let n=0;if(opening)n=wires(a,0,1);else{if(go<1)n=wires(a,0,go>0?-1:0);if(go>0)n=wires(b,n,go<1?1:0)}
+  lg.instanceCount=n;aP.needsUpdate=aD.needsUpdate=true;for(const x of [iA,iB,iC]){x.clearUpdateRanges();x.addUpdateRange(0,n*x.itemSize);x.needsUpdate=true}
+  txs.forEach((x,i)=>{const v=1-ss((Math.abs(sm-i)-.28)/.32);x.style.opacity=v;x.classList.toggle('off',v<.05)});
+  R.render(scene,cam);
+  if(no3d){clearTimeout(no3d);no3d=0;document.documentElement.classList.remove('plain')}
+}
+let last=performance.now();R.setAnimationLoop(n=>{const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;render(dt)});
+</script>
 </body>
 </html>
